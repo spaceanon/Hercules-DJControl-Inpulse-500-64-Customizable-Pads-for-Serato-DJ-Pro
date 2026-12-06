@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <title>Inpulse Extended</title>
+  <defs>
+    <linearGradient id="panel" x1="0" x2="0.7" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#242d42"/>
+      <stop offset="1" stop-color="#0b101a"/>
+    </linearGradient>
+    <linearGradient id="green" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#87f4aa"/>
+      <stop offset="1" stop-color="#39cd87"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#91d3ff"/>
+      <stop offset="1" stop-color="#5997ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#panel)" stroke="#667b98" stroke-width="2"/>
+  <g fill="url(#green)">
+    <rect x="8" y="12" width="8" height="12" rx="2"/>
+    <rect x="20" y="12" width="8" height="12" rx="2"/>
+    <rect x="8" y="28" width="8" height="12" rx="2"/>
+    <rect x="20" y="28" width="8" height="12" rx="2"/>
+  </g>
+  <g fill="url(#blue)">
+    <rect x="36" y="12" width="8" height="12" rx="2"/>
+    <rect x="48" y="12" width="8" height="12" rx="2"/>
+    <rect x="36" y="28" width="8" height="12" rx="2"/>
+  </g>
+  <rect x="48" y="28" width="8" height="12" rx="2" fill="#ffb571"/>
+  <path d="M22 48h20l-4 3H18z" fill="#9ab7df"/>
+  <path d="M22 53h20l-4 3H18z" fill="#6781aa"/>
+</svg>

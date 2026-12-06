@@ -1,0 +1,1141 @@
+<midi app=" 5.0.0.1278">
+    <!--Inpulse Extended experimental library. Test with disposable tracks.-->
+    <control channel="15" event_type="Control Change" control="20" data_type="Relative 2's Complement">
+        <userio event="click">
+            <loop_length_half_double deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="rotate_counterclockwise" behaviour="static" static_value="half" />
+            </loop_length_half_double>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="21" data_type="Relative 2's Complement">
+        <userio event="click">
+            <loop_length_half_double deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="rotate_clockwise" behaviour="static" static_value="double" />
+            </loop_length_half_double>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="22" data_type="Absolute 7">
+        <userio event="click">
+            <deck_filter_auto deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </deck_filter_auto>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="23" data_type="Absolute 7">
+        <userio event="click">
+            <deck_filter_auto deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </deck_filter_auto>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="24" data_type="Absolute 7">
+        <userio event="click">
+            <deck_filter_auto deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </deck_filter_auto>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="25" data_type="Relative 2's Complement">
+        <userio event="click">
+            <loop_length_half_double deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="rotate_counterclockwise" behaviour="static" static_value="half" />
+            </loop_length_half_double>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="26" data_type="Relative 2's Complement">
+        <userio event="click">
+            <loop_length_half_double deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="rotate_clockwise" behaviour="static" static_value="double" />
+            </loop_length_half_double>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="27" data_type="Absolute 7">
+        <userio event="click">
+            <deck_filter_auto deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </deck_filter_auto>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="28" data_type="Absolute 7">
+        <userio event="click">
+            <deck_filter_auto deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </deck_filter_auto>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="29" data_type="Absolute 7">
+        <userio event="click">
+            <deck_filter_auto deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </deck_filter_auto>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="30">
+        <userio event="click">
+            <effect_scroll deck_set="DJ Effects" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </effect_scroll>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="31">
+        <userio event="click">
+            <effect_scroll deck_set="DJ Effects" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </effect_scroll>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="85">
+        <userio event="click">
+            <effect_scroll deck_set="DJ Effects" deck_id="1" slot_id="1">
+                <translation action_on="any" behaviour="explicit" />
+            </effect_scroll>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="86">
+        <userio event="click">
+            <effect_scroll deck_set="DJ Effects" deck_id="1" slot_id="1">
+                <translation action_on="any" behaviour="explicit" />
+            </effect_scroll>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="87" data_type="Relative 2's Complement">
+        <userio event="click">
+            <midi_library_scroll deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </midi_library_scroll>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="102" data_type="Relative 2's Complement">
+        <userio event="click">
+            <zoom_level_adjust deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </zoom_level_adjust>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="103" data_type="Relative 2's Complement">
+        <userio event="click">
+            <midi_library_scroll deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </midi_library_scroll>
+        </userio>
+    </control>
+    <control channel="15" event_type="Control Change" control="104" data_type="Relative 2's Complement">
+        <userio event="click">
+            <zoom_level_adjust deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </zoom_level_adjust>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="0">
+        <userio event="click">
+            <play deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="toggle" />
+            </play>
+        </userio>
+        <userio event="output">
+            <play deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </play>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="1">
+        <userio event="click">
+            <censor deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </censor>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="2">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="3">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="4">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="0" slot_id="1">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="5">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="0" slot_id="1">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="6">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="0" slot_id="2">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="7">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="0" slot_id="2">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="8">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="0" slot_id="3">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="9">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="0" slot_id="3">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="10">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="0" slot_id="4">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="11">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="0" slot_id="4">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="12">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="0" slot_id="5">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="13">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="0" slot_id="5">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="14">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="0" slot_id="6">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="15">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="0" slot_id="6">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="16">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="0" slot_id="7">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="17">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="0" slot_id="7">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="18">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="5">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="5">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="19">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="6">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="6">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="32">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="7">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="7">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="33">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="8">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="8">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="34">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="9">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="9">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="35">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="10">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="10">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="36">
+        <userio event="click">
+            <beat_jump deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="static" static_value="forward" />
+            </beat_jump>
+        </userio>
+        <userio event="output">
+            <beat_jump deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any">
+                    <alias name="none" value="0" />
+                    <alias name="backward" value="0" />
+                    <alias name="forward" value="127" />
+                </translation>
+            </beat_jump>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="37">
+        <userio event="click">
+            <beat_jump deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="static" static_value="backward" />
+            </beat_jump>
+        </userio>
+        <userio event="output">
+            <beat_jump deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any">
+                    <alias name="none" value="0" />
+                    <alias name="backward" value="127" />
+                    <alias name="forward" value="0" />
+                </translation>
+            </beat_jump>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="38">
+        <userio event="click">
+            <auto_loop_enable deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="toggle" />
+            </auto_loop_enable>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="39">
+        <userio event="click">
+            <auto_loop_specific_length deck_set="Default" deck_id="0" slot_id="6">
+                <translation action_on="any" behaviour="explicit" />
+            </auto_loop_specific_length>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="40">
+        <userio event="click">
+            <auto_loop_specific_length deck_set="Default" deck_id="0" slot_id="7">
+                <translation action_on="any" behaviour="explicit" />
+            </auto_loop_specific_length>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="41">
+        <userio event="click">
+            <auto_loop_specific_length deck_set="Default" deck_id="0" slot_id="8">
+                <translation action_on="any" behaviour="explicit" />
+            </auto_loop_specific_length>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="42">
+        <userio event="click">
+            <auto_loop_specific_length deck_set="Default" deck_id="0" slot_id="9">
+                <translation action_on="any" behaviour="explicit" />
+            </auto_loop_specific_length>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="43">
+        <userio event="click">
+            <auto_loop_roll deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </auto_loop_roll>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="44">
+        <userio event="click">
+            <codfather_st deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="toggle" />
+            </codfather_st>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="45">
+        <userio event="click">
+            <codfather_st deck_set="Default" deck_id="0" slot_id="1">
+                <translation action_on="press" behaviour="toggle" />
+            </codfather_st>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="46">
+        <userio event="click">
+            <codfather_st deck_set="Default" deck_id="0" slot_id="2">
+                <translation action_on="press" behaviour="toggle" />
+            </codfather_st>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="47">
+        <userio event="click">
+            <codfather_st deck_set="Default" deck_id="0" slot_id="3">
+                <translation action_on="press" behaviour="toggle" />
+            </codfather_st>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="48">
+        <userio event="click">
+            <absolute_key_shift deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="static" static_value="0" />
+            </absolute_key_shift>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="49">
+        <userio event="click">
+            <absolute_key_shift deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="static" static_value="-4" />
+            </absolute_key_shift>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="50">
+        <userio event="click">
+            <keylock deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="toggle" />
+            </keylock>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="51">
+        <userio event="click">
+            <load_track deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="explicit" />
+            </load_track>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="52">
+        <userio event="click">
+            <instant_double deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="explicit" />
+            </instant_double>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="53">
+        <userio event="click">
+            <next_track deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="explicit" />
+            </next_track>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="54">
+        <userio event="click">
+            <play deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="press" behaviour="toggle" />
+            </play>
+        </userio>
+        <userio event="output">
+            <play deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </play>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="55">
+        <userio event="click">
+            <censor deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </censor>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="56">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="57">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="58">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="1" slot_id="1">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="59">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="1" slot_id="1">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="60">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="1" slot_id="2">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="61">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="1" slot_id="2">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="62">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="1" slot_id="3">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="63">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="1" slot_id="3">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="64">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="1" slot_id="4">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="65">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="1" slot_id="4">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="66">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="1" slot_id="5">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="67">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="1" slot_id="5">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="68">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="1" slot_id="6">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="69">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="1" slot_id="6">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="70">
+        <userio event="click">
+            <cue_point deck_set="Default" deck_id="1" slot_id="7">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="71">
+        <userio event="click">
+            <cue_point_delete deck_set="Default" deck_id="1" slot_id="7">
+                <translation action_on="any" behaviour="explicit" />
+            </cue_point_delete>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="72">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="5">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="5">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="73">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="6">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="6">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="74">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="7">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="7">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="75">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="8">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="8">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="76">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="9">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="9">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="77">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="10">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="10">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="78">
+        <userio event="click">
+            <beat_jump deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="press" behaviour="static" static_value="forward" />
+            </beat_jump>
+        </userio>
+        <userio event="output">
+            <beat_jump deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any">
+                    <alias name="none" value="0" />
+                    <alias name="backward" value="0" />
+                    <alias name="forward" value="127" />
+                </translation>
+            </beat_jump>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="79">
+        <userio event="click">
+            <beat_jump deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="press" behaviour="static" static_value="backward" />
+            </beat_jump>
+        </userio>
+        <userio event="output">
+            <beat_jump deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any">
+                    <alias name="none" value="0" />
+                    <alias name="backward" value="127" />
+                    <alias name="forward" value="0" />
+                </translation>
+            </beat_jump>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="80">
+        <userio event="click">
+            <auto_loop_enable deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="press" behaviour="toggle" />
+            </auto_loop_enable>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="81">
+        <userio event="click">
+            <auto_loop_specific_length deck_set="Default" deck_id="1" slot_id="6">
+                <translation action_on="any" behaviour="explicit" />
+            </auto_loop_specific_length>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="82">
+        <userio event="click">
+            <auto_loop_specific_length deck_set="Default" deck_id="1" slot_id="7">
+                <translation action_on="any" behaviour="explicit" />
+            </auto_loop_specific_length>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="83">
+        <userio event="click">
+            <auto_loop_specific_length deck_set="Default" deck_id="1" slot_id="8">
+                <translation action_on="any" behaviour="explicit" />
+            </auto_loop_specific_length>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="84">
+        <userio event="click">
+            <auto_loop_specific_length deck_set="Default" deck_id="1" slot_id="9">
+                <translation action_on="any" behaviour="explicit" />
+            </auto_loop_specific_length>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="88">
+        <userio event="click">
+            <auto_loop_roll deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </auto_loop_roll>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="89">
+        <userio event="click">
+            <codfather_st deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="press" behaviour="toggle" />
+            </codfather_st>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="90">
+        <userio event="click">
+            <codfather_st deck_set="Default" deck_id="1" slot_id="1">
+                <translation action_on="press" behaviour="toggle" />
+            </codfather_st>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="91">
+        <userio event="click">
+            <codfather_st deck_set="Default" deck_id="1" slot_id="2">
+                <translation action_on="press" behaviour="toggle" />
+            </codfather_st>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="92">
+        <userio event="click">
+            <codfather_st deck_set="Default" deck_id="1" slot_id="3">
+                <translation action_on="press" behaviour="toggle" />
+            </codfather_st>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="93">
+        <userio event="click">
+            <absolute_key_shift deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="press" behaviour="static" static_value="0" />
+            </absolute_key_shift>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="94">
+        <userio event="click">
+            <absolute_key_shift deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="press" behaviour="static" static_value="-4" />
+            </absolute_key_shift>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="95">
+        <userio event="click">
+            <keylock deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="press" behaviour="toggle" />
+            </keylock>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="96">
+        <userio event="click">
+            <load_track deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="press" behaviour="explicit" />
+            </load_track>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="97">
+        <userio event="click">
+            <instant_double deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="press" behaviour="explicit" />
+            </instant_double>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="98">
+        <userio event="click">
+            <next_track deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="press" behaviour="explicit" />
+            </next_track>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="99">
+        <userio event="click">
+            <effect_level_1_slot_enable deck_set="DJ Effects" deck_id="0" slot_id="1">
+                <translation action_on="press" behaviour="toggle" />
+            </effect_level_1_slot_enable>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="100">
+        <userio event="click">
+            <effect_level_1_slot_enable deck_set="DJ Effects" deck_id="0" slot_id="2">
+                <translation action_on="press" behaviour="toggle" />
+            </effect_level_1_slot_enable>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="101">
+        <userio event="click">
+            <effect_level_1_slot_enable deck_set="DJ Effects" deck_id="0" slot_id="3">
+                <translation action_on="press" behaviour="toggle" />
+            </effect_level_1_slot_enable>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="105">
+        <userio event="click">
+            <effect_level_1_slot_enable deck_set="DJ Effects" deck_id="1" slot_id="1">
+                <translation action_on="press" behaviour="toggle" />
+            </effect_level_1_slot_enable>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="106">
+        <userio event="click">
+            <effect_level_1_slot_enable deck_set="DJ Effects" deck_id="1" slot_id="2">
+                <translation action_on="press" behaviour="toggle" />
+            </effect_level_1_slot_enable>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="107">
+        <userio event="click">
+            <effect_level_1_slot_enable deck_set="DJ Effects" deck_id="1" slot_id="3">
+                <translation action_on="press" behaviour="toggle" />
+            </effect_level_1_slot_enable>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="108">
+        <userio event="click">
+            <sample_player_slot_play deck_set="Sample Player" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </sample_player_slot_play>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="109">
+        <userio event="click">
+            <sample_player_slot_play deck_set="Sample Player" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </sample_player_slot_play>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="110">
+        <userio event="click">
+            <sample_player_slot_play deck_set="Sample Player" deck_id="2" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </sample_player_slot_play>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="111">
+        <userio event="click">
+            <sample_player_slot_play deck_set="Sample Player" deck_id="3" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </sample_player_slot_play>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="112">
+        <userio event="click">
+            <sample_player_slot_play deck_set="Sample Player" deck_id="4" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </sample_player_slot_play>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="113">
+        <userio event="click">
+            <sample_player_slot_play deck_set="Sample Player" deck_id="5" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </sample_player_slot_play>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="114">
+        <userio event="click">
+            <sample_player_slot_play deck_set="Sample Player" deck_id="6" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </sample_player_slot_play>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="115">
+        <userio event="click">
+            <sample_player_slot_play deck_set="Sample Player" deck_id="7" slot_id="0">
+                <translation action_on="any" behaviour="explicit" />
+            </sample_player_slot_play>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="116">
+        <userio event="click">
+            <channel_effects_select deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="static" static_value="on" />
+            </channel_effects_select>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="117">
+        <userio event="click">
+            <channel_effects_select deck_set="Default" deck_id="0" slot_id="1">
+                <translation action_on="press" behaviour="static" static_value="on" />
+            </channel_effects_select>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="118">
+        <userio event="click">
+            <channel_effects_select deck_set="Default" deck_id="0" slot_id="2">
+                <translation action_on="press" behaviour="static" static_value="on" />
+            </channel_effects_select>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="119">
+        <userio event="click">
+            <channel_effects_select deck_set="Default" deck_id="0" slot_id="3">
+                <translation action_on="press" behaviour="static" static_value="on" />
+            </channel_effects_select>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="120">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="121">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="1">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="1">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="122">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="2">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="2">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="123">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="3">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="3">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="124">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="4">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="0" slot_id="4">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="125">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="126">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="1">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="1">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="15" event_type="Note On" control="127">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="2">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="2">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="14" event_type="Note On" control="0">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="3">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="3">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+    <control channel="14" event_type="Note On" control="1">
+        <userio event="click">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="4">
+                <translation action_on="press" behaviour="explicit" />
+            </beat_jump_step>
+        </userio>
+        <userio event="output">
+            <beat_jump_step deck_set="Default" deck_id="1" slot_id="4">
+                <translation action_on="any">
+                    <alias name="on" value="127" />
+                    <alias name="off" value="0" />
+                </translation>
+            </beat_jump_step>
+        </userio>
+    </control>
+</midi>

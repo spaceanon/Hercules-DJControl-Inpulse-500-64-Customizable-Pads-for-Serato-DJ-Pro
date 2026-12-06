@@ -1,0 +1,95 @@
+{
+  "hold_seconds": 1.0,
+  "colors": {
+    "9": "green",
+    "10": "white",
+    "11": "orange",
+    "12": "blue"
+  },
+  "bindings": {
+    "1": {
+      "9": [
+        "reverse",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "10": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "11": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "12": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "2": {
+      "9": [
+        "reverse",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "10": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "11": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "12": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  }
+}

@@ -31,7 +31,7 @@ No hardware or firmware modifications required.
 - **Automatic Setup Wizard** – Guided MIDI configuration.
 - **Portable application** – No separate Python installation required.
 
-<p align="center">
+<p align="left">
   <img src="screenshots/01-pad-banks.png" width="850" alt="Inpulse Extended - Performance Pad Editor">
 </p>
 

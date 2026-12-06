@@ -441,6 +441,8 @@ def standalone_preset(experimental=False, *, fx_selection=False):
 if __name__ == "__main__":
     import argparse
 
+    from app_paths import MAPPINGS_DIR, PROJECT_ROOT
+
     parser = argparse.ArgumentParser(description="Generate or compare Serato presets in the Inpulse Extended workspace.")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--play-probe", nargs=2, type=Path, metavar=("SOURCE", "OUTPUT"))
@@ -452,7 +454,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.play_probe or args.beat_probe:
         source, destination = args.play_probe or args.beat_probe
-        if not destination.resolve().is_relative_to(Path(__file__).resolve().parent):
+        if not destination.resolve().is_relative_to(PROJECT_ROOT):
             parser.error("Choose an output path inside the Inpulse Extended workspace.")
         recipe = "play/0/0/" if args.play_probe else "beat_jump/0/0/forward"
         try:
@@ -467,6 +469,6 @@ if __name__ == "__main__":
             channel, number, cc = route_address(key)
             print(f"{state} | MIDI channel {channel}, {'CC' if cc else 'Note'} {number} | {label}")
     else:
-        Path(__file__).with_name(PRESET_NAME).write_bytes(standalone_preset())
-        Path(__file__).with_name(EXPERIMENTAL_NAME).write_bytes(standalone_preset(experimental=True))
-        Path(__file__).with_name(FX_SELECTION_NAME).write_bytes(standalone_preset(fx_selection=True))
+        (MAPPINGS_DIR / PRESET_NAME).write_bytes(standalone_preset())
+        (MAPPINGS_DIR / EXPERIMENTAL_NAME).write_bytes(standalone_preset(experimental=True))
+        (MAPPINGS_DIR / FX_SELECTION_NAME).write_bytes(standalone_preset(fx_selection=True))

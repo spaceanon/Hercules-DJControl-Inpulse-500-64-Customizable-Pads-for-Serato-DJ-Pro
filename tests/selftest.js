@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
-const {Modes,COLORS}=require('./modes.js');
-const cfg=JSON.parse(JSON.stringify(require('./farben.json')));cfg.demo=true;
+const {Modes,COLORS}=require('../src/modes.js');
+const cfg=JSON.parse(JSON.stringify(require('../mappings/farben.json')));cfg.demo=true;
 for(const deck of Object.values(cfg.bindings))for(const bank of Object.values(deck))bank.fill(null);
 let sent=[],logs=[];const m=new Modes(cfg,(...a)=>{sent.push(a);return true;},x=>logs.push(x),()=>0);
 for(let d=0;d<2;d++)for(let n=0;n<128;n++)assert.equal(m.output(0x96+d,n,0x24),false);
@@ -55,7 +55,7 @@ assert.equal(extWrites.length,8);
 assert.equal(ext.input(0x96,0,127,1400),false);
 console.log('PASS: separater LED-Ausgang, erneute Ausgabe beim Loslassen und Original-Rueckgabe');
 
-const reverseCfg=require('./farben.json');reverseCfg.external_led=true;
+const reverseCfg=require('../mappings/farben.json');reverseCfg.external_led=true;
 const actions=[];const r=new Modes(reverseCfg,()=>true,x=>actions.push(x),()=>0);
 for(let d=0;d<2;d++)for(let n=0;n<128;n++)r.output(0x96+d,n,0x24);
 for(let d=0;d<2;d++){const b=10000*d;
@@ -126,8 +126,8 @@ console.log('PASS: Hercules-Farbwerte, Live-Farbwechsel, belegungsabhängige Hel
 
 // The MIDI hooks target the system implementation before WinMM's first call.
 const fs=require('node:fs'),vm=require('node:vm');
-const filterSource=fs.readFileSync(require.resolve('./modes.js'),'utf8')+'\n'+
-  fs.readFileSync(require.resolve('./hooks.js'),'utf8');
+const filterSource=fs.readFileSync(require.resolve('../src/modes.js'),'utf8')+'\n'+
+  fs.readFileSync(require.resolve('../src/hooks.js'),'utf8');
 const midiModule={name:'winmmbase.dll',getExportByName:name=>name};
 function loadFilter(alreadyLoaded, replaceError) {
   const listeners=new Map(),replacements=new Map(),winEvents=[];

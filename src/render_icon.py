@@ -1,18 +1,16 @@
 """Regenerate inpulse.ico from the editable SVG using the build venv."""
 
-from pathlib import Path
 from struct import pack
-import sys
 
 from PySide6.QtCore import QByteArray, QBuffer, QIODevice, QRectF
 from PySide6.QtGui import QImage, QPainter
 from PySide6.QtSvg import QSvgRenderer
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app_icon import ICON_SIZES
+from app_paths import ASSETS_DIR
 
 
-source = Path(__file__).with_name("inpulse.svg")
+source = ASSETS_DIR / "inpulse.svg"
 renderer = QSvgRenderer(str(source))
 if not renderer.isValid():
     raise SystemExit("Invalid SVG icon")

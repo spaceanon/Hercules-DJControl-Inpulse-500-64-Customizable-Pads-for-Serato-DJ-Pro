@@ -60,7 +60,8 @@ def audit(package):
         "shiboken6/Shiboken.pyd", "shiboken6/shiboken6.abi3.dll",
         "frida/_frida.pyd", "rtmidi/_rtmidi.cp310-win_amd64.pyd", "docs/licenses/CPython/LICENSE.txt",
         "hooks.js", "modes.js", "farben.json", "assets/inpulse.ico", "assets/inpulse.svg",
-        "SERATO_FUNCTION_CATALOG.json", "INPULSE_EXTENDED_HELP_EN.md", "docs/LICENSING.md",
+        "SERATO_FUNCTION_CATALOG.json", "INPULSE_EXTENDED_HELP_EN.md", "LICENSE", "docs/README.md",
+        "docs/LICENSING.md",
         "docs/THIRD_PARTY_NOTICES.md", "docs/RELEASE_LICENSE_REVIEW.md",
     )
     for path in (package / "Inpulse Extended.exe", root.parent / "Inpulse Extended Runtime.exe",

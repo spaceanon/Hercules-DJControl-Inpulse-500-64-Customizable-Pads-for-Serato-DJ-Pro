@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+rollback/
+MIDI Exports/
+installer-output/
+.inpulse-git/
+release/
+AUTO_SAVE*.xml
+profiles.json
+window.ini
+app.lock
+*.log
+*.log.[12]
+.env
+.env.*
+*.pfx
+*.p12
+profile-backups/
+Learned MIDI Candidates/
+*.zip
+*.bak

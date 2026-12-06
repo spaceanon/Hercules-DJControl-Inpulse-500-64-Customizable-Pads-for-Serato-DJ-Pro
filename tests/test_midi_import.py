@@ -20,7 +20,7 @@ from profiles import (
     input_signature, mapping_signature, read_assignments, read_preset_xml,
 )
 from service import Service
-from test_extended_library import MANUAL
+from .test_extended_library import MANUAL
 
 
 class SeratoSaveTests(unittest.TestCase):

@@ -2,12 +2,12 @@
 
 from dataclasses import dataclass
 import json
-from pathlib import Path
 
+from app_paths import MAPPINGS_DIR
 from prepared_functions import BEAT_JUMP_SIZES, auto_loop_label, beat_jump_size_label
 
 
-CATALOG = json.loads(Path(__file__).with_name("SERATO_FUNCTION_CATALOG.json").read_text(encoding="utf-8"))
+CATALOG = json.loads((MAPPINGS_DIR / "SERATO_FUNCTION_CATALOG.json").read_text(encoding="utf-8"))
 DEFINITIONS = {entry["id"]: entry for entry in CATALOG["entries"] if entry["id"]}
 RESEARCH_ONLY = frozenset(
     identifier for identifier, entry in DEFINITIONS.items() if entry["status"] in {"feedback", "experimental"}

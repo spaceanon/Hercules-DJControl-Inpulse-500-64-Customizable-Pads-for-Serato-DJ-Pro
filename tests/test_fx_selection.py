@@ -11,7 +11,7 @@ from prepared_functions import FX_SELECTION_PROBES, RELATIVE
 from prepared_preset import create_prepared_preset, snapshot_differences
 from profiles import FX_SELECTION_FORMAT, Profile, fx_selection_signature, read_assignments, save_profiles, load_profiles
 from service import Service
-from test_extended_library import MANUAL
+from .test_extended_library import MANUAL
 
 
 class FxSelectionTests(unittest.TestCase):

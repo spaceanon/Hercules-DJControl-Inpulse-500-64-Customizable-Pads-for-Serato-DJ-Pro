@@ -161,7 +161,7 @@ Create separate profiles for Beat Jump, FX, sampling, live mixing or your own in
 
 ## 📸 Screenshots
 
-Application screenshots showcase the performance pad editor, Function Library, FX selection, Setup Wizard and integrated help.
+Application screenshots showcase the performance pad editor, Function Library, FX selection, Setup Wizard and integrated help. [Screenshot gallery](screenshots/)
 
 ---
 
@@ -240,6 +240,10 @@ Local settings and profiles are stored in:
 
 ## ✅ Testing & Development
 
+The application lives in [src/](src/), with regressions in [tests/](tests/) and the MIDI definitions in [mappings/](mappings/).
+
+[Build and test instructions](docs/BUILD.md) · [English quick start](docs/README.en.md) · [Deutsche Kurzanleitung](docs/README.de.md) · [Project status](docs/PROJECT_STATUS.md)
+
 | Validation | Result |
 |---|---|
 | Python regression tests | 115 passed |
@@ -271,11 +275,11 @@ Please include your Windows version, Serato version, controller firmware and Inp
 
 ## 📄 License
 
-The project's original source code is intended for release under the MIT License, subject to completion of the outstanding license review.
+The project's original source code is available under the [MIT License](LICENSE).
 
-Third-party components remain subject to their respective licenses.
+Third-party components remain subject to their respective licenses. [Third-party notices](docs/THIRD_PARTY_NOTICES.md) · [License texts](licenses/)
 
-Public distribution is pending completion of the outstanding license review.
+The portable package and any new publication still require clearance of the outstanding third-party obligations and owner approval. [Licensing](docs/LICENSING.md) · [Release license review](docs/RELEASE_LICENSE_REVIEW.md)
 
 ---
 

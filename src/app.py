@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 )
 
 from app_icon import application_icon
+from app_paths import ASSETS_DIR, PROJECT_ROOT
 from help_dialog import HelpDialog, MAIN_HELP
 from library_dialog import FunctionLibraryDialog
 from loopmidi import DOWNLOAD_URL
@@ -121,7 +122,7 @@ QScrollBar::handle { background: #7d8ba5; border-radius: 4px; min-height: 22px; 
 QScrollBar::handle:hover { background: #b7c9e8; }
 QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
 QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
-""".replace("@assets@", Path(__file__).with_name("assets").resolve().as_posix())
+""".replace("@assets@", ASSETS_DIR.as_posix())
 
 
 def add_action(menu, title, tip, callback):
@@ -153,8 +154,7 @@ class Window(QMainWindow):
         self.offered_setup = False
         self.setup_after = monotonic() + 3
         self.setup_dialog = self.assign_dialog = self.library_dialog = None
-        project = Path(sys.executable).resolve().parent.parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
-        self.export_folder = project / "MIDI Exports"
+        self.export_folder = PROJECT_ROOT / "MIDI Exports"
         self.pending_learn = {}
         self.mapping_clipboard = None
         self.selected_pads = set()

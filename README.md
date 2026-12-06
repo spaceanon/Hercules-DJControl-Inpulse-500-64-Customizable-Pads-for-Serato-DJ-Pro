@@ -6,36 +6,34 @@
 
 `v1.4.0 Beta` · `Windows x64` · `Serato DJ Pro` · `Free Community Project`
 
----
-
 ## 🚀 About
 
-Inpulse Extended is an unofficial Windows utility that significantly expands the functionality of the Hercules DJControl Inpulse 500.
+Inpulse Extended is an unofficial Windows utility that expands the functionality of the Hercules DJControl Inpulse 500 with 64 additional freely assignable performance pad slots, integrated MIDI Learn, advanced Beat Jump controls, FX selection and 220 prepared MIDI mappings.
 
-Add **64 freely assignable performance pad slots**, create your own MIDI mappings, customize pad colors and names, access 220 prepared MIDI mappings and build your personal DJ workflow — without losing the original controller functionality.
+Customize your pad colors, names and assignments without losing the original controller functionality.
 
 No hardware or firmware modifications required.
 
 ## ✨ Key Features
 
 - **64 additional pad slots** – 32 per deck across four additional banks.
-- **MIDI Learn** – Create your own mappings for MIDI-mappable Serato functions.
-- **220 MIDI mappings** – Integrated, searchable function library.
-- **Custom pad colors** – Customize individual RGB pads and entire banks.
-- **Custom pad names** – Create your own recognizable layouts.
-- **Advanced FX control** – Select effects, navigate effect lists and create individual FX presets.
-- **Long-press switching** – Easily switch between original and extended pad modes.
-- **Multiple profiles** – Save different performance configurations.
+- **MIDI Learn** – Create your own individual MIDI mappings.
+- **Advanced Beat Jump** – Eleven selectable jump sizes from 1/32 to 32 beats, with forward and backward controls.
+- **220 MIDI mappings** – Integrated, searchable Serato Function Library.
+- **Advanced FX control** – Direct effect selection, Next / Previous and custom FX calibrations.
+- **Custom pad colors** – Change individual RGB pad colors and entire bank colors.
+- **Custom pad names** – Personalize every additional pad.
+- **Long-press switching** – Switch between original and extended pad modes.
+- **Multiple profiles** – Save individual performance layouts.
 - **Pad management** – Copy, cut, paste, move, disable and reset assignments.
-- **Group editing** – Select and customize multiple pads simultaneously.
-- **Undo / Redo** – Easily revert local configuration changes.
-- **Automatic Setup Wizard** – Guided installation and MIDI configuration.
-- **System tray integration** – Keep the application running in the background.
-- **Portable application** – No separate application installation or Python installation required.
+- **Group editing** – Customize multiple pads simultaneously.
+- **Undo / Redo** – Revert local configuration changes.
+- **Automatic Setup Wizard** – Guided MIDI configuration.
+- **Portable application** – No separate Python installation required.
 
 ---
 
-## 🎹 Extended Performance Pads
+## 🎹 64 Additional Performance Pads
 
 Access four additional pad banks on each deck using the existing controller mode buttons.
 
@@ -46,54 +44,57 @@ Access four additional pad banks on each deck using the existing controller mode
 | SLICER | Bank 11 | 🟠 Orange |
 | SAMPLER | Bank 12 | 🔵 Blue |
 
-**Short press:** Original controller functionality.
+- Short press: Original controller functionality.
+- Long press: Extended performance pad bank.
 
-**Long press:** Extended performance pad bank.
+Adjustable activation time: 500–3000 ms.
 
-The long-press activation time is adjustable between 500 and 3000 ms, with a default of 1000 ms.
+Default activation time: 1000 ms.
 
-All additional pad colors and names are individually customizable.
+All additional pad colors, names and assignments are individually customizable.
 
 ---
 
-## 🎛️ MIDI Learn & Function Library
+## 🎛️ Integrated MIDI Learn
 
-Assign functions directly from the integrated library or create your own mappings using MIDI Learn.
-
-The prepared library contains **220 MIDI mappings**, including:
-
-| Category | Functions |
-|---|---|
-| Hot Cues | Trigger and delete cue points |
-| Beat Jump | Forward, backward and size selection |
-| Loops | Auto Loop, Loop Roll, Loop Shift |
-| Playback | Play, Pause, Cue, Reverse |
-| Sync | Synchronization controls |
-| Key & Pitch | Key Shift, Key Lock, Pitch Bend |
-| FX | Effect selection, activation and parameters |
-| Stems FX | Stems effect mappings |
-| Sampler | Sample playback and bank selection |
-| Filters | Deck filter controls |
-| Library | Navigation and scrolling |
-| Waveform | Zoom controls |
-
-### Create Your Own Mappings
+Create your own mappings without being limited to the prepared Function Library.
 
 1. Select an extended performance pad.
 2. Activate MIDI Learn in Serato.
 3. Select the desired Serato function.
-4. Send the MIDI command using Inpulse Extended.
+4. Send the corresponding MIDI command.
 5. Save your mapping.
 
-You are not limited to the prepared function library. Additional MIDI-mappable Serato functions can be assigned manually.
+Any additional function supported by Serato's MIDI mapping system can potentially be assigned.
 
-The library includes 122 standard and 98 experimental definitions. Experimental functions can be assigned directly and optionally tested and marked as verified.
+---
+
+## ⏩ Advanced Beat Jump
+
+Build your own dedicated Beat Jump performance banks with independently assignable jump sizes and directional controls.
+
+| Fractional jumps | Standard jumps |
+|---|---|
+| 1/32 Beat | 1 Beat |
+| 1/16 Beat | 2 Beats |
+| 1/8 Beat | 4 Beats |
+| 1/4 Beat | 8 Beats |
+| 1/2 Beat | 16 Beats |
+| | 32 Beats |
+
+- Forward and backward navigation
+- Independent jump size selection
+- Separate controls for both decks
+- Freely assignable performance pads
+- Custom pad names and colors
+
+Ideal for creative mixing, precise track navigation and rhythmic performance.
 
 ---
 
 ## 🎚️ Advanced FX Control
 
-Create custom effect banks and access your favorite effects directly from the performance pads.
+Create dedicated FX banks and access your favorite effects directly from the controller.
 
 - Direct FX selection
 - Next / Previous effect
@@ -106,33 +107,59 @@ Create custom effect banks and access your favorite effects directly from the pe
 - Custom effect names
 - MIDI value testing from 0 to 127
 
-Effect selections can be saved locally and assigned to any available extended pad.
+Effect selections can be saved locally and assigned to extended performance pads.
 
-Some FX functions are experimental and may require calibration or verification depending on the Serato version.
+Some FX functions are experimental and may require calibration or verification.
+
+---
+
+## 📚 220 MIDI Function Mappings
+
+The integrated searchable Function Library provides prepared mappings across numerous Serato function categories.
+
+| Category | Available controls |
+|---|---|
+| Hot Cues | Trigger and delete cue points |
+| Beat Jump | Direction and jump size selection |
+| Loops | Auto Loop, Loop Roll, Loop Shift |
+| Playback | Play, Pause, Cue, Reverse |
+| Sync | Synchronization controls |
+| Key & Pitch | Key Shift, Key Lock, Pitch Bend |
+| FX | Selection, activation and parameters |
+| Stems FX | Stems effect mappings |
+| Sampler | Sample playback and bank selection |
+| Filters | Deck filter controls |
+| Library | Navigation and scrolling |
+| Waveform | Zoom controls |
+
+The library includes 122 standard and 98 experimental definitions.
+
+All 220 prepared MIDI inputs matched the saved Serato DJ Pro reference configuration without conflicts. Individual experimental functions may still require practical testing.
 
 ---
 
 ## 🎨 Customize Your Controller
 
-Design your own performance layout with individually configurable pad colors, names and assignments.
+Design your own performance layout:
 
-Create separate profiles for Beat Jump, FX, sampling, live mixing or any other workflow.
+- Individual RGB pad colors
+- Custom pad names
+- Entire bank colors
+- Multiple pad selection
+- Copy, cut and paste
+- Enable and disable individual pads
+- Undo and redo
+- Multiple independent profiles
 
 Assigned and unassigned pads can be distinguished by their illumination brightness.
 
-The original controller modes remain available through normal short presses.
+Create separate profiles for Beat Jump, FX, sampling, live mixing or your own individual workflow.
 
 ---
 
 ## 📸 Screenshots
 
-Application screenshots demonstrate:
-
-- Main interface and customizable performance pads
-- Searchable Serato Function Library
-- Advanced FX selection and calibration
-- Automatic Setup Wizard
-- Integrated help and configuration tools
+Application screenshots showcase the performance pad editor, Function Library, FX selection, Setup Wizard and integrated help.
 
 ---
 
@@ -145,7 +172,7 @@ Application screenshots demonstrate:
 | Serato DJ Pro 5.0.0.1278 | ✅ Tested |
 | Windows 10 22H2 x64 | ✅ Tested |
 | loopMIDI 1.0.16.27 | ✅ Tested |
-| Windows 11 | ⚪ Not yet tested |
+| Windows 11 | ⚪ Not yet validated |
 | Serato DJ Lite | ⚪ Not tested |
 | Other Serato versions | ⚪ Not validated |
 | Traktor / Mixxx | ❌ Not supported |
@@ -159,7 +186,7 @@ A valid Serato DJ Pro license or entitlement is required.
 
 Once the public release is available:
 
-1. Download the latest portable ZIP from the Releases section.
+1. Download the portable ZIP from the Releases section.
 2. Extract the complete archive.
 3. Connect your Hercules DJControl Inpulse 500.
 4. Start `Inpulse Extended.exe`.
@@ -173,7 +200,7 @@ Keep the executable and the `_app` folder together.
 - [Hercules DJControl Inpulse 500 Driver](https://support.hercules.com/en/product/djcontrolinpulse500-en/)
 - [loopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html)
 
-The Setup Wizard automatically detects missing prerequisites and guides you through the required configuration.
+The Setup Wizard automatically detects missing prerequisites.
 
 **Important:** Start Inpulse Extended before Serato DJ Pro and disable **Enable Output Lighting** for the virtual Inpulse Extended MIDI device in Serato.
 
@@ -181,14 +208,14 @@ The Setup Wizard automatically detects missing prerequisites and guides you thro
 
 ## ⚙️ Setup & Settings
 
-- Automatic detection of installed software and connected hardware
-- Guided import of the complete MIDI Function Library
-- Support for existing 130- and 210-input libraries
-- Automatic detection of saved Serato mappings
+- Automatic prerequisite detection
+- Guided Function Library import
+- Automatic detection of saved MIDI mappings
 - MIDI diagnostics and conflict detection
 - Backup and restoration tools
 - loopMIDI connection recovery
-- Optional automatic Serato startup
+- Adjustable long-press activation time
+- Automatic Serato startup
 - Optional Windows startup
 - System tray integration
 - Integrated English offline help
@@ -197,13 +224,13 @@ The Setup Wizard automatically detects missing prerequisites and guides you thro
 
 ## 🛠️ Technology
 
-Inpulse Extended is built using Python, PySide6 / Qt, Frida, Mido, RtMidi and Windows Multimedia MIDI APIs.
+Built using Python, PySide6 / Qt, Frida, Mido, RtMidi and Windows Multimedia MIDI APIs.
 
-The application uses runtime MIDI instrumentation and a virtual MIDI connection to extend the controller's existing functionality.
+Inpulse Extended uses runtime MIDI instrumentation and a virtual MIDI connection to expand the controller's existing functionality.
 
-It does not modify Serato executable files, controller firmware, audio processing or licensing mechanisms.
+No modifications to Serato executable files, controller firmware, audio processing or licensing mechanisms.
 
-User profiles, settings and diagnostic logs are stored locally in:
+Local settings and profiles are stored in:
 
 `%LOCALAPPDATA%\Inpulse Extended\`
 
@@ -220,7 +247,7 @@ User profiles, settings and diagnostic logs are stored locally in:
 | Portable package verification | Passed |
 | Download size | 81.7 MB |
 
-Beat Jump, FX selection and extended controller functionality have been tested on the reference system.
+Beat Jump, FX selection and extended controller functionality have been successfully tested on the reference system.
 
 Not all experimental MIDI functions have been individually verified. Complete second-PC hardware testing and Windows 11 validation remain open.
 
@@ -231,22 +258,22 @@ Not all experimental MIDI functions have been individually verified. Complete se
 Community contributions are welcome.
 
 - Report bugs and compatibility issues.
-- Share your custom pad configurations.
+- Share custom pad configurations.
 - Test experimental MIDI functions.
 - Suggest improvements.
 - Contribute to the source code.
 
-When reporting an issue, please include your Windows version, Serato version, controller firmware and Inpulse Extended version.
+Please include your Windows version, Serato version, controller firmware and Inpulse Extended version when reporting issues.
 
 ---
 
 ## 📄 License
 
-The original project source is intended for release under the MIT License, subject to completion of the outstanding license review.
+The project's original source code is intended for release under the MIT License, subject to completion of the outstanding license review.
 
 Third-party components remain subject to their respective licenses.
 
-Public release preparation is currently pending completion of the third-party license review.
+Public distribution is pending completion of the outstanding license review.
 
 ---
 
@@ -264,6 +291,6 @@ Future Serato updates may affect compatibility. Always test your configuration b
 
 If you find Inpulse Extended useful, consider giving this repository a star!
 
-**64 additional pads. 220 MIDI mappings. Endless combinations.**
+**64 additional pads · MIDI Learn · Advanced Beat Jump · 220 MIDI mappings · Advanced FX · Full customization**
 
 **More control. More creativity. Same hardware.**

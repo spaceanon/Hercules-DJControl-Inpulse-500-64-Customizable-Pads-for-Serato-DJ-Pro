@@ -1,11 +1,9 @@
 """English in-app guides using the existing Qt widgets."""
 
+from pathlib import Path
 import re
 
 from PySide6.QtWidgets import QDialog, QDialogButtonBox, QHBoxLayout, QListWidget, QTextBrowser, QVBoxLayout
-
-
-from app_paths import HELP_PATH
 
 
 class HelpDialog(QDialog):
@@ -42,4 +40,4 @@ def read_help(path):
     return tuple((title.strip(), content.strip()) for title, content in zip(chapters[1::2], chapters[2::2], strict=True))
 
 
-MAIN_HELP = read_help(HELP_PATH)
+MAIN_HELP = read_help(Path(__file__).with_name("INPULSE_EXTENDED_HELP_EN.md"))

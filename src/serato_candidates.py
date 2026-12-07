@@ -155,7 +155,5 @@ if __name__ == "__main__":
     payload = {"format": VERSION, "release": "1.4.0", "serato_reference": REFERENCE, "stable_count": len(RECIPES),
                "address_scope": "Standalone template; additive exports allocate against saved presets and keep their own manifest.",
                "candidates": [*prepared_entries(), *pending_entries()]}
-    from app_paths import MAPPINGS_DIR
-
-    (MAPPINGS_DIR / "serato_midi_candidates.json").write_text(
+    Path(__file__).with_name("serato_midi_candidates.json").write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

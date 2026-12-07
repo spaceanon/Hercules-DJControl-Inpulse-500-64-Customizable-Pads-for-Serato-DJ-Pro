@@ -11,9 +11,12 @@ from uuid import uuid4
 from xml.etree import ElementTree as ET
 
 from midi_address import control_address, route_address, route_key
-from prepared_functions import EXPERIMENTAL_RECIPES, FX_SELECTION_PROBES, PRESET_NAME, RECIPES
+from prepared_functions import (EXPANSION_PROBES, EXPERIMENTAL_RECIPES, FX_INVESTIGATION_PROBES, FX_INVESTIGATION_RECIPES,
+                                FX_SELECTION_PROBES, FX_SELECTION_RECIPES, PRESET_NAME, RECIPES, RETIRED_FX_ADDRESSES,
+                                STANDARD_RECIPES, RETIRED_ADDRESSES)
 from profiles import (
-    EXPERIMENTAL_FORMAT, FX_SELECTION_FORMAT, PREPARED_FORMAT, PREPARED_ROSTERS, V130_FORMAT, EXTENDED_NOTES, export_path, input_signature,
+    EXPANSION_FORMAT, EXPERIMENTAL_FORMAT, FX_INVESTIGATION_FORMAT, FX_SELECTION_FORMAT, PREPARED_FORMAT, PREPARED_ROSTERS,
+    STANDARD_FORMAT, V130_FORMAT, EXTENDED_NOTES, export_path, input_signature,
     mapping_signature, prepared_bindings, prepared_record, read_assignment_snapshot,
     read_assignments, read_preset_xml,
 )
@@ -22,6 +25,9 @@ from profiles import (
 EXPORT_NAME = "Inpulse Extended Function Library 1.2.5.xml"
 EXPERIMENTAL_NAME = "Inpulse Extended Function Library 1.3.1 Experimental.xml"
 FX_SELECTION_NAME = "Inpulse Extended Function Library 1.4.0.xml"
+FX_INVESTIGATION_NAME = "Inpulse Extended Function Library 1.4.1 FX Investigation.xml"
+EXPANSION_NAME = "Inpulse Extended Function Library 1.5.0 Expansion.xml"
+STANDARD_NAME = "Inpulse Extended Function Library 1.5.2.xml"
 CC_NUMBERS = (*range(20, 32), *range(85, 88), *range(102, 120))
 
 
@@ -32,6 +38,10 @@ class PreparedPreset:
     backup: Path
     count: int
     format: int
+
+    @property
+    def active_count(self):
+        return sum(not recipe.retired for recipe in PREPARED_ROSTERS[self.format].values())
 
 
 def occupied_addresses(controls):
@@ -47,8 +57,9 @@ def occupied_addresses(controls):
     return seen
 
 
-def append_library(root, controls, retained=None, preferred=None, *, pin=False):
+def append_library(root, controls, retained=None, preferred=None, *, pin=False, reserved=()):
     occupied = occupied_addresses(controls)
+    occupied.update(address[:2] for address in reserved)
     retained = retained or {}
     preferred = preferred or {}
     typed = {address for control in controls if (address := control_address(control)) is not None}
@@ -86,7 +97,8 @@ def append_experiments(root, reserved, retained, preferred, *, recipes=EXPERIMEN
     used = reserved | {address for control in root.iter("control")
                        if (address := control_address(control)) is not None}
     current = {address for control in root.iter("control") if (address := control_address(control)) is not None}
-    pinned = {(*address, recipes[key].cc) for key, address in preferred.items() if key in recipes}
+    pinned = {(*address, recipes[key].cc) for key, address in preferred.items()
+              if key in recipes and key not in retained}
     bindings = []
     for recipe in recipes.values():
         if recipe.id in retained:
@@ -151,13 +163,22 @@ def nearby_manifests(export_folder, known=()):
         release_root = next((p for p in location.resolve().parents if p.name.casefold() == "dist"), None)
         if release_root is not None:
             roots.append(release_root.parent / "MIDI Exports")
-            roots.extend(path / "Inpulse Extended" / "MIDI Exports" for path in release_root.glob("[0-9]*"))
+            for path in release_root.glob("[0-9]*"):
+                package = path / "Inpulse Extended"
+                roots.extend((package / "MIDI Exports", package / "Local MIDI Expansion"))
+    roots.extend(child for root in tuple(roots) if root.is_dir() for child in root.glob("v[0-9]*") if child.is_dir())
     return tuple(dict.fromkeys((*known, *(m for root in dict.fromkeys(roots) for m in find_exports(root)))))
 
 
-def export_candidates(export):
+def export_candidates(export, *, active=False):
     return {key: prepared_record(key, recipe)
-            for key, recipe in prepared_bindings(export.manifest, saved=True).values()}
+            for key, recipe in prepared_bindings(export.manifest, saved=True).values()
+            if not active or not recipe.retired}
+
+
+def factory_bindings():
+    rows = json.loads(Path(__file__).with_name("SERATO_STANDARD_MIDI_ADDRESSES.json").read_bytes())
+    return {key: (channel, number) for key, channel, number in rows if key in STANDARD_RECIPES}
 
 
 def has_source_inputs(source, export):
@@ -177,10 +198,14 @@ def has_source_inputs(source, export):
 
 
 def create_prepared_preset(source, destination, existing=None, *, experimental=False, fx_selection=False,
-                           collision_sources=(), reserved_routes=()):
+                           fx_investigation=False, expansion=False, standard=False, collision_sources=(), reserved_routes=()):
     source, destination = Path(source), export_path(destination)
+    fx_investigation = fx_investigation or expansion or standard
+    fx_selection = fx_selection or fx_investigation
     experimental = experimental or fx_selection
-    format_version = FX_SELECTION_FORMAT if fx_selection else EXPERIMENTAL_FORMAT if experimental else PREPARED_FORMAT
+    format_version = STANDARD_FORMAT if standard else EXPANSION_FORMAT if expansion else FX_INVESTIGATION_FORMAT if fx_investigation else (
+        FX_SELECTION_FORMAT if fx_selection else EXPERIMENTAL_FORMAT if experimental else PREPARED_FORMAT
+    )
     recipes = PREPARED_ROSTERS[format_version]
     if source.name.startswith(Path(PRESET_NAME).stem) and source.with_suffix(".json").is_file():
         old = existing_export(source)
@@ -190,6 +215,7 @@ def create_prepared_preset(source, destination, existing=None, *, experimental=F
     original, root, controls = read_preset_xml(source)
     retained = {}
     preferred = {}
+    preferred_format = 0
     manifests = find_exports(destination)
     if existing is not None:
         manifests = [existing.manifest, *(path for path in manifests if path != existing.manifest)]
@@ -198,26 +224,35 @@ def create_prepared_preset(source, destination, existing=None, *, experimental=F
             result = existing_export(manifest.with_suffix(".xml"))
             if result.format > format_version:
                 continue
-            if result.format == format_version and result.backup.read_bytes() == original:
+            if not fx_investigation and result.format == format_version and result.backup.read_bytes() == original:
                 return result
             matches = {
                 row.prepared.id: route_address(key)[:2]
                 for key, row in read_assignments(source, result.manifest, snapshot=True).items()
-                if row.prepared is not None
+                if row.prepared is not None and (not standard or not row.prepared.retired)
             }
             if (result.format == format_version or experimental and result.format == V130_FORMAT) and (
                 len(matches) == len(recipes) and has_source_inputs(source, result)
             ):
                 return result
-            if len(matches) > len(retained) or not preferred:
+            better_match = len(matches) > len(retained)
+            newer_match = standard and len(matches) == len(retained) and result.format > preferred_format
+            if better_match or newer_match or not preferred:
                 retained = matches
                 preferred = {recipe_id: (channel, number) for recipe_id, channel, number in
                              json.loads(result.manifest.read_text(encoding="utf-8"))["bindings"]}
+                preferred_format = result.format
         except (OSError, ValueError, KeyError, TypeError, ET.ParseError, RecursionError):
             continue
+    if expansion and not FX_INVESTIGATION_RECIPES.keys() <= retained.keys():
+        raise ValueError("The expansion requires all 236 active library inputs at their saved addresses. Open the validated v1.4.1 export first.")
+    if fx_investigation and not standard and not FX_SELECTION_RECIPES.keys() <= retained.keys():
+        raise ValueError("The FX investigation requires all 220 existing library inputs at their saved MIDI addresses.")
     suffix = uuid4().hex[:8]
     destination.mkdir(parents=True, exist_ok=True)
-    target = destination / (FX_SELECTION_NAME if fx_selection else EXPERIMENTAL_NAME if experimental else EXPORT_NAME)
+    target = destination / (STANDARD_NAME if standard else EXPANSION_NAME if expansion else FX_INVESTIGATION_NAME if fx_investigation else (
+        FX_SELECTION_NAME if fx_selection else EXPERIMENTAL_NAME if experimental else EXPORT_NAME
+    ))
     if target.exists() or target.with_suffix(".json").exists():
         target = destination / f"{target.stem} {suffix}.xml"
     result = PreparedPreset(target, target.with_suffix(".json"),
@@ -226,7 +261,39 @@ def create_prepared_preset(source, destination, existing=None, *, experimental=F
            and control not in controls for control in root.iter()):
         raise ValueError("The source uses namespaced MIDI controls. Export a standard preset from Serato.")
     original_structure = tuple(mapping_signature(control) for control in controls)
-    if experimental and not preferred:
+    if standard:
+        reserved = scan_presets(collision_sources, reserved_routes) | RETIRED_ADDRESSES
+        # Old manifests may have allocated these retired recipes at other addresses.
+        for manifest in manifests:
+            try:
+                for address, (_, recipe) in prepared_bindings(manifest).items():
+                    if recipe.retired:
+                        reserved.add(address)
+            except (OSError, ValueError, KeyError, TypeError, ET.ParseError):
+                continue
+        current = {control_address(control) for control in controls}
+        signatures = {}
+        direct = set(root.findall("control"))
+        for control in controls:
+            signature = input_signature(control)
+            if signature[2] or signature[3]:
+                signatures.setdefault(control_address(control), set()).add((control in direct, json.dumps(signature)))
+        for key, address in factory_bindings().items():
+            recipe = recipes[key]
+            typed = (*address, recipe.cc)
+            if key in preferred:
+                continue
+            signature = json.dumps(input_signature(recipe.control(route_key(*typed))))
+            if signatures.get(typed) == {(True, signature)}:
+                retained[key] = preferred[key] = address
+            elif typed not in reserved | current:
+                preferred[key] = address
+        bindings = append_library(root, controls, retained, preferred, pin=True,
+                                  reserved=reserved | {(*address, recipes[key].cc)
+                                                        for key, address in preferred.items() if key in recipes})
+        bindings += append_experiments(root, reserved, retained, preferred,
+                                       recipes={key: recipe for key, recipe in recipes.items() if key not in RECIPES})
+    elif experimental and not preferred:
         # A factory-address import without its local manifest can still be recognized.
         original_nodes = {json.dumps(input_signature(control)) for control in root.findall("control")}
         reference = ET.Element("midi")
@@ -235,10 +302,19 @@ def create_prepared_preset(source, destination, existing=None, *, experimental=F
             canonical = recipe.control(route_key(channel, number, recipe.cc))
             if json.dumps(input_signature(canonical)) in original_nodes:
                 retained[recipe_id] = (channel, number)
-    bindings = append_library(root, controls, retained, preferred, pin=experimental)
-    if experimental:
+    if not standard:
+        bindings = append_library(root, controls, retained, preferred, pin=experimental)
+    if experimental and not standard:
         reserved = scan_presets(collision_sources, reserved_routes)
         additions = EXPERIMENTAL_RECIPES | FX_SELECTION_PROBES if fx_selection else EXPERIMENTAL_RECIPES
+        if fx_investigation:
+            additions |= FX_INVESTIGATION_PROBES
+            # Missing probes are allocated afresh if their former addresses are reserved.
+            preferred = {key: address for key, address in preferred.items() if key not in FX_INVESTIGATION_PROBES}
+        if expansion:
+            additions |= EXPANSION_PROBES
+            reserved |= RETIRED_FX_ADDRESSES
+            preferred = {key: address for key, address in preferred.items() if key not in EXPANSION_PROBES}
         bindings += append_experiments(root, reserved, retained, preferred, recipes=additions)
     payload = document_bytes(root)
     metadata = {
@@ -362,15 +438,15 @@ def compare_snapshot(path, export):
     return snapshot_differences(path, export)
 
 
-def snapshot_differences(path, export):
+def snapshot_differences(path, export, *, active=False):
     _, states = read_assignment_snapshot(path, export.manifest, snapshot=True)
-    expected = export_candidates(export)
-    return {key: (state, expected[key].label) for key, state in states.items()}
+    expected = export_candidates(export, active=active)
+    return {key: (states[key], row.label) for key, row in expected.items()}
 
 
-def mismatch_diagnostics(path, export):
+def mismatch_diagnostics(path, export, *, active=False):
     _, _, controls = read_preset_xml(path)
-    mismatches = snapshot_differences(path, export)
+    mismatches = snapshot_differences(path, export, active=active)
     candidates = export_candidates(export)
     rows = []
     for key, (state, label) in mismatches.items():
@@ -438,23 +514,66 @@ def standalone_preset(experimental=False, *, fx_selection=False):
     return document_bytes(root)
 
 
+def export_fx_investigation(source, destination, baseline=None):
+    from profiles import autosave_preset, data_dir, load_profiles
+
+    _, profiles = load_profiles(data_dir() / "profiles.json")
+    paths = [*autosave_preset().parent.glob("*.xml")]
+    routes = []
+    for profile in profiles.values():
+        if profile.preset:
+            paths.append(Path(profile.preset))
+        if profile.prepared_manifest:
+            paths.append(Path(profile.prepared_manifest).with_suffix(".xml"))
+        routes.extend(route[0] for route in profile.routes.values())
+    paths.extend(manifest.with_suffix(".xml") for manifest in find_exports(destination))
+    if baseline is not None:
+        return create_prepared_preset(source, destination, existing_export(baseline), fx_investigation=True,
+                                      collision_sources=paths, reserved_routes=routes)
+
+    # Validate canonical 1.4.0 addresses before using them to identify a live source.
+    with TemporaryDirectory() as work:
+        blank = Path(work) / "Empty MIDI Source.xml"
+        blank.write_bytes(b'<midi app=" 5.0.0.1278"/>\n')
+        canonical = create_prepared_preset(blank, blank.parent, fx_selection=True)
+        return create_prepared_preset(source, destination, canonical, fx_investigation=True,
+                                      collision_sources=paths, reserved_routes=routes)
+
+
+def export_expansion(source, destination, baseline=None):
+    from profiles import autosave_preset, data_dir, load_profiles
+    from research_capture import captured_files
+
+    active, profiles = load_profiles(data_dir() / "profiles.json")
+    reference = baseline or Path(profiles[active].prepared_manifest).with_suffix(".xml")
+    old = existing_export(reference)
+    paths = [*autosave_preset().parent.glob("*.xml")]
+    paths.extend(manifest.with_suffix(".xml") for manifest in nearby_manifests(Path(destination),
+                 (profile.prepared_manifest for profile in profiles.values())))
+    paths.extend(Path(profile.preset) for profile in profiles.values() if profile.preset)
+    routes = [route[0] for profile in profiles.values() for route in profile.routes.values()]
+    routes.extend(record["key"] for _, record in captured_files(data_dir() / "Learned MIDI Candidates"))
+    return create_prepared_preset(source, destination, old, expansion=True, collision_sources=paths, reserved_routes=routes)
+
+
 if __name__ == "__main__":
     import argparse
-
-    from app_paths import MAPPINGS_DIR, PROJECT_ROOT
 
     parser = argparse.ArgumentParser(description="Generate or compare Serato presets in the Inpulse Extended workspace.")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--play-probe", nargs=2, type=Path, metavar=("SOURCE", "OUTPUT"))
     modes.add_argument("--beat-probe", nargs=2, type=Path, metavar=("SOURCE", "OUTPUT"))
     modes.add_argument("--compare", nargs=2, type=Path, metavar=("EXPORT", "ROUNDTRIP"))
+    modes.add_argument("--fx-investigation", nargs=2, type=Path, metavar=("SOURCE", "OUTPUT_FOLDER"))
+    modes.add_argument("--expansion", nargs=2, type=Path, metavar=("SOURCE", "OUTPUT_FOLDER"))
+    parser.add_argument("--baseline", type=Path, help="Validated previous export for the selected upgrade.")
     parser.add_argument("--channel", choices=(15, 16), default=16, type=int)
     parser.add_argument("--input-only", action="store_true")
     parser.add_argument("--additive", action="store_true", help="Keep the source controls and add exactly one probe input.")
     args = parser.parse_args()
     if args.play_probe or args.beat_probe:
         source, destination = args.play_probe or args.beat_probe
-        if not destination.resolve().is_relative_to(PROJECT_ROOT):
+        if not destination.resolve().is_relative_to(Path(__file__).resolve().parent):
             parser.error("Choose an output path inside the Inpulse Extended workspace.")
         recipe = "play/0/0/" if args.play_probe else "beat_jump/0/0/forward"
         try:
@@ -463,12 +582,22 @@ if __name__ == "__main__":
         except (OSError, ValueError, ET.ParseError) as error:
             parser.error(str(error))
         print(f"{RECIPES[recipe].title} probe uses MIDI channel {args.channel} (Mido channel {args.channel - 1}), Note {note}.")
+    elif args.fx_investigation or args.expansion:
+        source, destination = args.fx_investigation or args.expansion
+        if not destination.resolve().is_relative_to(Path(__file__).resolve().parent):
+            parser.error("Choose an output path inside the Inpulse Extended workspace.")
+        try:
+            prepare = export_expansion if args.expansion else export_fx_investigation
+            result = prepare(source, destination, args.baseline)
+        except (OSError, ValueError, ET.ParseError) as error:
+            parser.error(str(error))
+        print(f"Validated {result.count} inputs and a byte-exact source backup: {result.preset}")
     elif args.compare:
         preset, snapshot = args.compare
         for key, (state, label) in snapshot_differences(snapshot, existing_export(preset)).items():
             channel, number, cc = route_address(key)
             print(f"{state} | MIDI channel {channel}, {'CC' if cc else 'Note'} {number} | {label}")
     else:
-        (MAPPINGS_DIR / PRESET_NAME).write_bytes(standalone_preset())
-        (MAPPINGS_DIR / EXPERIMENTAL_NAME).write_bytes(standalone_preset(experimental=True))
-        (MAPPINGS_DIR / FX_SELECTION_NAME).write_bytes(standalone_preset(fx_selection=True))
+        Path(__file__).with_name(PRESET_NAME).write_bytes(standalone_preset())
+        Path(__file__).with_name(EXPERIMENTAL_NAME).write_bytes(standalone_preset(experimental=True))
+        Path(__file__).with_name(FX_SELECTION_NAME).write_bytes(standalone_preset(fx_selection=True))

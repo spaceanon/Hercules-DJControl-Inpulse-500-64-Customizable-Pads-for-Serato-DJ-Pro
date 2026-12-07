@@ -1,11 +1,32 @@
-# Hardware validation · Inpulse Extended 1.4.0
+# Hardware validation · Inpulse Extended 1.3.2
 
-## v1.4.0 follow-up
+## v1.5.2 checks
 
-The reference Serato DJ Pro 5.0.0.1278 saved XML matched all 220 inputs. A user confirmed FX selection on the reference setup and startup and prerequisite detection on a second PC.
+- [ ] Build and launch the new portable Windows package; check fresh setup and legacy upgrade at 255/255.
+- [ ] Confirm original control behavior, all six FX slots, and existing profile routes. Verify that nine retired factory addresses are not available for assignment.
+- [ ] Test remaining experimental commands on hardware before using them in a performance.
 
-- [ ] Verify remaining experimental functions individually with disposable tracks.
-- [ ] Complete controller and Serato hardware validation on the second PC and on Windows 11.
+## v1.5.1 checks
+
+- [ ] Prepare the full library, confirm placement and load it with the reference controller attached. Record the saved import count and exact diagnostics.
+- [ ] Capture the Serato-saved XML for any mismatch and keep it local. Check the four retired FX slot 0 addresses and all 28 expansion inputs on hardware.
+
+## v1.5.0 expansion checks
+
+- [x] Operator verified FX Next and Previous on all six visible effects. XML slots 1, 2 and 3 correspond in order to the three effects in each FX unit.
+- [ ] Load the separate 264-input preset and confirm Serato readback, preserved v1.4.1 assignments and the four reserved CC addresses. Measure each new input and verify CC press/release, alias values, typed MIDI Learn and rollback. [Expansion checklist](SERATO_MIDI_EXPANSION.md#practical-checks-and-rollback)
+
+## Serato MIDI discovery capture
+
+- [ ] Verify ordinary click, Ctrl+Click and Alt+Click in the expanded **Show MIDI Panel**. Save the reference-build XML for pitch reset, Loop Trigger, per-size Loop Roll, and library navigation.
+- [ ] Capture and test Cue Loop reuse, saved-loop commands, the six FX selectors, Beats controls, Stems, Sampler, Beatgrid and enabled Flip or Key controls. Inspect feedback on a separate receiver. [Capture priorities and verification criteria](SERATO_MIDI_DISCOVERY.md#important-gaps-and-test-priorities)
+
+## v1.4.1 FX slot investigation
+
+- [x] Operator observed Next and Previous changing only the first visible slot in both units at XML `slot_id=1`. The corresponding `slot_id=0` inputs produced no response.
+- [ ] Confirm Serato readback at 236/236 and one step from a middle selection for the reference inputs. Test the new absolute and relative XML slot 2 and 3 probes on both units.
+- [ ] Capture MIDI Learn for the six dropdowns. Verify repeatable direct values and a saved calibration per responsive slot. Record any separately learnable Depth controls.
+- [ ] Test absolute beat divisions and one-step relative Beats changes on both units. [FX matrix, readback and rollback](SERATO_FX_SLOT_INVESTIGATION.md)
 
 ## v1.3.2 FX selection tests
 
@@ -30,7 +51,7 @@ The reference Serato DJ Pro 5.0.0.1278 saved XML matched all 220 inputs. A user 
 - [ ] Use **Next Experimental** between tests and verify that it sends no MIDI. Use **Mark Verified** only after observing the expected response. Check that the mark survives restart and the verified function can be assigned and released from a pad.
 
 - [ ] With the user's imported library on Serato 5.0.0.1278, confirm 120 imported inputs, choose a disposable track, and set Beat Jump to one beat. Run **Test Function** once for Jump Forward and record whether Serato moves one or two beats. Test an absolute Filter CC and check the before/after positions. Confirm both can be assigned and that an assigned physical pad lights up.
-- [ ] Run the one-input Play / Pause roundtrip with a generated Play / Pause probe. Check that Serato preserves the input and responds at the generated MIDI address. [Probe instructions](SERATO_PREPARED_PRESET.md)
+- [ ] Run the one-input Play / Pause roundtrip with `SERATO_PLAY_PROBE.xml`. Check that Serato preserves the input and responds to channel 16, note 99. [Probe instructions](SERATO_PREPARED_PRESET.md)
 - [ ] Run the matching single-control Beat Jump test and independent channel/feedback variants. [Controlled comparison](SERATO_PREPARED_PRESET.md)
 - [ ] With disposable tracks, prepare a library from a named preset containing legacy bindings. Copy the merged XML from MIDI Exports into the Serato MIDI folder, then load it once in Serato. Save a separate roundtrip XML. Record the input count, confirm prior mappings, test input visibility in Inpulse Extended, and check rollback by loading the exact backup.
 - [ ] Test prepared Play / Pause, a cue, Loop Roll press/release and a CC probe on the labeled target. Mark only working inputs verified. Repeat with both decks and check overlapping note releases and no MIDI feedback.

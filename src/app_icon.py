@@ -1,14 +1,12 @@
 """Use the Windows icon's PNG frames through Qt's built-in PNG decoder."""
 
+from pathlib import Path
 from struct import iter_unpack, unpack_from
 
 from PySide6.QtGui import QIcon, QPixmap
 
 
-from app_paths import ASSETS_DIR
-
-
-ICON_PATH = ASSETS_DIR / "inpulse.ico"
+ICON_PATH = Path(__file__).resolve().with_name("assets") / "inpulse.ico"
 ICON_SIZES = (16, 24, 32, 48, 64, 128, 256)
 
 

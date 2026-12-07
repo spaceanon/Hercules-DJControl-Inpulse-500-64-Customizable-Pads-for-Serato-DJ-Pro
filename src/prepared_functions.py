@@ -4,9 +4,24 @@ from dataclasses import dataclass, replace
 from xml.etree import ElementTree as ET
 
 from midi_address import route_address
+from expansion_library import recipes as expansion_recipes
 
 
 RELATIVE = "Relative 2's Complement"
+BINARY_OFFSET = "Relative Binary Offset"
+RELATIVE_STEPS = {RELATIVE: (1, 127), BINARY_OFFSET: (65, 63), "Relative Signed Bit": (1, 65)}
+RETIRED_FX_ADDRESSES = frozenset((12, cc, True) for cc in (20, 21, 25, 26))
+# Five v1.5.1 inputs differed in the reference Serato saved snapshot.
+RETIRED_EXPANSION_IDS = frozenset({
+    "expansion/None/modifier_2/34193e93edbe8b7c0bae",
+    "expansion/None/modifier_3/1b6fe0ddfe2cd77b6b74",
+    "expansion/0/touch_seek/5f4df14521afd45a205d",
+    "expansion/1/touch_seek/94230ae3ff78973417c8",
+    "expansion/0/record_gain/80b0ce89e412a3698147",
+})
+RETIRED_EXPANSION_ADDRESSES = frozenset({(13, 51, False), (13, 52, False),
+                                        (11, 29, True), (11, 30, True), (13, 56, False)})
+RETIRED_ADDRESSES = RETIRED_FX_ADDRESSES | RETIRED_EXPANSION_ADDRESSES
 PRESET_NAME = "Inpulse Extended Function Library.xml"
 WHOLE_BEAT_JUMP_SIZES = {5: "1", 6: "2", 7: "4", 8: "8", 9: "16", 10: "32"}
 # The published MCX8000 mapping ties notes 24–27 to slots 0–3. The Rane
@@ -31,8 +46,8 @@ class Recipe:
     title: str
     caption: str
     scope: str
-    target: int
-    slot: int
+    target: int | None
+    slot: int | None
     action: str
     behaviour: str
     source: str
@@ -43,6 +58,11 @@ class Recipe:
     source_url: str = ""
     source_version: str = ""
     conditions: tuple = ()
+    variable_cc: bool = False
+    release_value: int | None = None
+    target_set: str | None = None
+    message_options: tuple = ()
+    ranges: tuple = ()
 
     @property
     def deck(self):
@@ -64,22 +84,56 @@ class Recipe:
 
     @property
     def absolute_fx(self):
-        return (self.identifier == "effect_scroll" and self.scope == "fx"
+        return self.identifier == "effect_scroll" and self.variable_fx
+
+    @property
+    def variable_fx(self):
+        return (self.identifier in {"effect_scroll", "effect_bank_beats_multiplier"} and self.scope == "fx"
                 and self.cc and self.data_type in ("", "Absolute 7"))
+
+    @property
+    def adjustable_cc(self):
+        return self.cc and (self.variable_cc or self.variable_fx or (
+            self.action == "any" and self.behaviour == "explicit" and self.data_type == "Absolute 7"
+        ))
+
+    @property
+    def step_values(self):
+        if self.id.startswith("learned/") and self.cc and (self.action, self.behaviour) == ("any", "explicit"):
+            return RELATIVE_STEPS.get(self.data_type, ())
+        return ()
+
+    def accepts_cc_value(self, value):
+        return type(value) is int and (value in self.step_values or self.adjustable_cc and 0 <= value <= 127)
+
+    @property
+    def retired(self):
+        return self.id in RETIRED_EXPANSION_IDS or (self.id.startswith("fx-relative/") and self.slot == 0)
+
+    @property
+    def hardware_verified(self):
+        return (self.identifier == "effect_scroll" and self.slot in (1, 2, 3)
+                and self.data_type == RELATIVE and self.id.startswith(("fx-relative/", "fx-investigation/scroll/")))
 
     @property
     def experimental(self):
         # The original library already distinguished its FX/hardware probes from standard inputs.
         return (self.id in EXPERIMENTAL_RECIPES or self.id in FX_SELECTION_PROBES
+                or self.id in FX_INVESTIGATION_PROBES
+                or self.id.startswith(("expansion/", "learned/"))
                 or self.identifier == "effect_scroll" or self.scope == "hardware")
 
     @property
     def deck_set(self):
-        return {"fx": "DJ Effects", "sampler": "Sample Player"}.get(self.scope, "Default")
+        if self.target is None:
+            return self.target_set
+        return self.target_set or {"fx": "DJ Effects", "sampler": "Sample Player"}.get(self.scope, "Default")
 
     @property
     def parameters(self):
-        parts = [f'{self.deck_set}, deck_id={self.target}', f"{self.action}/{self.behaviour}"]
+        parts = [f'{self.deck_set}, deck_id={self.target}'] if self.deck_set is not None else []
+        if self.action or self.behaviour:
+            parts.append(f"{self.action}/{self.behaviour}")
         if self.static:
             parts.append(f'static_value="{self.static}"')
         if self.data_type:
@@ -95,6 +149,7 @@ class Recipe:
                           control=str(number))
         if self.data_type:
             node.set("data_type", self.data_type)
+        node.attrib.update(self.message_options)
         deck_set = self.deck_set
         parent = node
         if self.conditions:
@@ -104,11 +159,15 @@ class Recipe:
                 ET.SubElement(condition, name, deck_set=deck_set, deck_id=str(self.target), slot_id=str(slot),
                               operator="equal", cmp_value=value)
         click = ET.SubElement(parent, "userio", event="click")
-        function = ET.SubElement(click, self.identifier, deck_set=deck_set, deck_id=str(self.target),
-                                 slot_id=str(self.slot))
-        translation = ET.SubElement(function, "translation", action_on=self.action, behaviour=self.behaviour)
+        attrs = {key: str(value) for key, value in (("deck_set", deck_set), ("deck_id", self.target),
+                                                    ("slot_id", self.slot)) if value is not None}
+        function = ET.SubElement(click, self.identifier, attrs)
+        translation = ET.SubElement(function, "translation", {key: value for key, value in (
+            ("action_on", self.action), ("behaviour", self.behaviour)) if value})
         if self.static:
             translation.set("static_value", self.static)
+        for bounds in self.ranges:
+            ET.SubElement(translation, "range", dict(bounds))
         if feedback and self.identifier in {"play", "beat_jump_step", "beat_jump"}:
             output = ET.SubElement(node, "userio", event="output")
             target = ET.SubElement(output, self.identifier, function.attrib)
@@ -312,3 +371,30 @@ def fx_selection_probes():
 
 FX_SELECTION_PROBES = {item.id: item for item in fx_selection_probes()}
 FX_SELECTION_RECIPES = EXTENDED_RECIPES | FX_SELECTION_PROBES
+
+
+def fx_investigation_probes():
+    for unit in (0, 1):
+        for slot in (2, 3):
+            expected = "Record which visible effect slot responds and check the other slots for changes."
+            for value, name, data_type in ((0, "FX Absolute", "Absolute 7"), (1, "FX Next", RELATIVE),
+                                           (127, "FX Previous", RELATIVE)):
+                yield Recipe(f"fx-investigation/scroll/{unit}/{slot}/{value}", "effect_scroll", "Effects",
+                             f"{name} Probe", name, "fx", unit, slot, "any", "explicit",
+                             "Serato 5.0.0.1278 slot investigation", value=value, data_type=data_type, expected=expected)
+        for value, name in ((63, "FX Beats Decrease"), (65, "FX Beats Increase")):
+            yield Recipe(f"fx-investigation/beats/{unit}/{value}", "effect_bank_beats_multiplier", "Effects",
+                         f"{name} Probe", name, "fx", unit, 0, "any", "explicit", "Behringer CMD DC-1 mapping",
+                         value=value, data_type=BINARY_OFFSET, expected="Check for one displayed beat-division step.",
+                         source_url="https://gist.github.com/mathieuaime/7be3d51931b6fe65b6909bd8211878a3",
+                         source_version="2.0.1.736")
+
+
+FX_INVESTIGATION_PROBES = {item.id: item for item in fx_investigation_probes()}
+FX_INVESTIGATION_RECIPES = FX_SELECTION_RECIPES | FX_INVESTIGATION_PROBES
+EXPANSION_PROBES = {item.id: item for item in expansion_recipes(Recipe)}
+EXPANSION_RECIPES = FX_INVESTIGATION_RECIPES | EXPANSION_PROBES
+# Retain the exact 1.5.1 roster to validate old format-9 manifests.
+V151_RECIPES = {key: recipe for key, recipe in EXPANSION_RECIPES.items()
+                if not (recipe.id.startswith("fx-relative/") and recipe.slot == 0)}
+STANDARD_RECIPES = {key: recipe for key, recipe in EXPANSION_RECIPES.items() if not recipe.retired}

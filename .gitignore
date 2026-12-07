@@ -11,14 +11,8 @@ release/
 AUTO_SAVE*.xml
 profiles.json
 window.ini
-app.lock
 *.log
-*.log.[12]
 .env
 .env.*
 *.pfx
 *.p12
-profile-backups/
-Learned MIDI Candidates/
-*.zip
-*.bak

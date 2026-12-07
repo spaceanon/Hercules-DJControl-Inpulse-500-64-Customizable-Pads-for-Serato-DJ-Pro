@@ -2,7 +2,7 @@
 
 **Inpulse Extended v1.4.0 — First Public Beta. Private candidate for release review.**
 
-In the portable package the included license texts reside in `_app/_internal/docs/licenses/`. The source checkout carries available verbatim copies under `licenses/` at the repository root. Wheel metadata remains alongside the packaged runtime. The notices below do not grant rights to the independent Inpulse Extended project or provide a substitute for missing native component notices.
+In the portable package the included license texts reside in `_app/_internal/docs/licenses/`. A separate release staging folder may carry copies under `licenses/`. Wheel metadata remains alongside the packaged runtime. The notices below do not grant rights to the independent Inpulse Extended project or provide a substitute for missing native component notices.
 
 ## Included runtime
 

@@ -5,16 +5,16 @@ The stable export contains 130 candidate inputs on addresses separate from the 6
 ## Controlled one-input test
 
 1. Stop regular playback and prepare a disposable track on Deck 1. In Serato, save your current mappings under a new name. In **Serato Setup → MIDI**, enable the virtual Inpulse Extended MIDI device and leave **Enable Output Lighting** off.
-2. Generate a Play / Pause probe with `src/prepared_preset.py --play-probe` and copy the resulting XML to Serato's MIDI XML folder yourself under a new name. Load it in **Serato Setup → MIDI**. Then save under another new name such as **Inpulse Play Roundtrip**. Look for a `click` input for `play` with `deck_id="0"`, `slot_id="0"`, `action_on="press"` and `behaviour="toggle"` at the channel and note printed by the generator. A remaining output block by itself means the input did not survive.
-3. Leave MIDI Assign mode in Serato. Send the printed address twice separately. For channel 16, note 99, use Deck 2, Mode 12, Pad 8 and choose **Advanced → MIDI Learn → Send MIDI Note**. Record whether the disposable track on Deck 1 starts and pauses. The deck in the XML is the target, independent of the pad used to send the test.
-4. Repeat with a probe generated using `src/prepared_preset.py --beat-probe` and a new roundtrip name. At the printed MIDI address, the expected click target is `beat_jump` on Deck 1, slot 0, with `press/static/forward`. Set a known Beat Jump size in Serato and check that one press jumps that distance. Reload your saved original when finished.
+2. Copy the packaged `SERATO_PLAY_PROBE.xml` to Serato's MIDI XML folder yourself under a new name. Load it in **Serato Setup → MIDI**. Then save under another new name such as **Inpulse Play Roundtrip**. Look for a `click` input for `play` with `deck_id="0"`, `slot_id="0"`, `action_on="press"` and `behaviour="toggle"` at channel 16, note 99. A remaining output block by itself means the input did not survive.
+3. Leave MIDI Assign mode in Serato. Right-click Deck 2, Mode 12, Pad 8 in Inpulse Extended and choose **Advanced → MIDI Learn → Send MIDI Note** twice separately. This sends channel 16, note 99. Record whether the disposable track on Deck 1 starts and pauses. The deck in the XML is the target, independent of the pad used to send the test.
+4. Repeat with `SERATO_BEAT_JUMP_PROBE.xml` and a new roundtrip name. At the same MIDI address, the expected click target is `beat_jump` on Deck 1, slot 0, with `press/static/forward`. Set a known Beat Jump size in Serato and check that one press jumps that distance. Reload your saved original when finished.
 
 To isolate a single variable, create the following local copies from the same reference. With `--additive`, each copy preserves the reference controls and adds only one input. All three choose the same free note on MIDI channels 15 and 16 and print that address. Copy and load them individually and save each under a new name. Compare which parts survive before trying the next variant.
 
 ```powershell
-.\.venv\Scripts\python.exe src/prepared_preset.py --beat-probe .\KnownGood.xml .\Probe-Paired.xml --additive
-.\.venv\Scripts\python.exe src/prepared_preset.py --beat-probe .\KnownGood.xml .\Probe-InputOnly.xml --additive --input-only
-.\.venv\Scripts\python.exe src/prepared_preset.py --beat-probe .\KnownGood.xml .\Probe-Channel15.xml --additive --channel 15
+.\.venv\Scripts\python.exe prepared_preset.py --beat-probe .\KnownGood.xml .\Probe-Paired.xml --additive
+.\.venv\Scripts\python.exe prepared_preset.py --beat-probe .\KnownGood.xml .\Probe-InputOnly.xml --additive --input-only
+.\.venv\Scripts\python.exe prepared_preset.py --beat-probe .\KnownGood.xml .\Probe-Channel15.xml --additive --channel 15
 ```
 
 Use a manually saved reference with one Deck 1 forward-jump input on channel 16. The command can read it directly from the Serato folder and writes the new XML in the project folder. Use `--play-probe` with a learned Deck 1 Play / Pause input for the same comparison. On channel 15, send the printed note from a MIDI sender using the same loopMIDI port and Mido channel 14. The app's native Send MIDI Note button sends channel 16.
@@ -49,6 +49,6 @@ Keep its local XML, JSON manifest and original backup. Inpulse Extended can disc
 2. If needed, copy the backup XML to the Serato MIDI folder with a new filename.
 3. Load that XML in **Serato Settings → MIDI**, then confirm the restore in Inpulse Extended.
 
-Use `src/prepared_preset.py --compare EXPORT ROUNDTRIP` in the development workspace to inspect each prepared MIDI address. The export needs its JSON manifest and original backup. This compares saved inputs; Serato's practical response still needs a test.
+Use `prepared_preset.py --compare EXPORT ROUNDTRIP` in the development workspace to inspect each prepared MIDI address. The export needs its JSON manifest and original backup. This compares saved inputs; Serato's practical response still needs a test.
 
 [Hardware validation](HARDWARE_TEST.md) · [Compatibility](SERATO_MAPPING_COMPATIBILITY.md)

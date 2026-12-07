@@ -4,20 +4,17 @@ import sys
 from PyInstaller.utils.hooks import copy_metadata
 
 
-src = Path(SPECPATH)
-root = src.parent
-mappings = root / "mappings"
-docs = root / "docs"
-data = [(str(src / name), ".") for name in ("modes.js", "hooks.js")]
-data += [(str(mappings / name), ".") for name in ("farben.json", "SERATO_FUNCTION_CATALOG.json")]
-data += [(str(docs / "INPULSE_EXTENDED_HELP_EN.md"), "."), (str(root / "LICENSE"), ".")]
+root = Path(SPECPATH)
+data = [(str(root / name), ".") for name in (
+    "modes.js", "hooks.js", "farben.json", "SERATO_FUNCTION_CATALOG.json", "INPULSE_EXTENDED_HELP_EN.md",
+    "SERATO_MIDI_DISCOVERY_CATALOG.json", "SERATO_MIDI_DISCOVERY_UI.json", "SERATO_STANDARD_MIDI_ADDRESSES.json",
+)]
 data += [(str(root / "assets" / name), "assets")
          for name in ("inpulse.ico", "inpulse.svg", "check.png", "arrow-up.png", "arrow-down.png")]
-data += [(str(docs / name), "docs") for name in (
-    "portable/README.md", "LICENSING.md", "THIRD_PARTY_NOTICES.md", "RELEASE_LICENSE_REVIEW.md",
-    "RELEASE_NOTES.md", "INPULSE_EXTENDED_HELP_EN.md", "SERATO_PREPARED_REFERENCES.md",
+data += [(str(root / name), "docs") for name in (
+    "README.md", "LICENSING.md", "THIRD_PARTY_NOTICES.md", "RELEASE_LICENSE_REVIEW.md",
+    "RELEASE_NOTES.md", "INPULSE_EXTENDED_HELP_EN.md", "CHANGELOG.md", "serato_midi_candidates.json",
 )]
-data += [(str(root / "CHANGELOG.md"), "docs"), (str(mappings / "serato_midi_candidates.json"), "docs")]
 runtime = ("frida", "mido", "python-rtmidi", "PySide6-Essentials", "shiboken6", "packaging", "typing-extensions")
 for package in runtime:
     data += copy_metadata(package)
@@ -32,13 +29,11 @@ python_license = Path(sys.base_prefix) / "LICENSE.txt"
 if not python_license.is_file():
     raise SystemExit("The Python distribution must supply LICENSE.txt.")
 data += [(str(python_license), "docs/licenses/CPython")]
-for name in ("CPython/Expat.txt", "CPython/zlib.txt", "Qt/GPL-3.0.txt", "Qt/LGPL-3.0.txt"):
-    path = root / "licenses" / name
-    data.append((str(path), f"docs/licenses/{path.parent.name}"))
+data += [(str(path), f"docs/licenses/{path.parent.name}") for path in (root / "licenses").glob("*/*.txt")]
 
 analysis = Analysis(
-    [str(src / "portable_entry.py")],
-    pathex=[str(src)],
+    [str(root / "portable_entry.py")],
+    pathex=[str(root)],
     binaries=[],
     datas=data,
     hiddenimports=[],
@@ -78,7 +73,7 @@ pyz = PYZ(analysis.pure)
 exe = EXE(
     pyz, analysis.scripts, [], exclude_binaries=True,
     name="Inpulse Extended Runtime", icon=str(root / "assets" / "inpulse.ico"),
-    version=str(src / "portable_version_info.txt"), console=False, upx=False,
+    version=str(root / "portable_version_info.txt"), console=False, upx=False,
 )
 bundle = COLLECT(
     exe, analysis.binaries, analysis.datas,

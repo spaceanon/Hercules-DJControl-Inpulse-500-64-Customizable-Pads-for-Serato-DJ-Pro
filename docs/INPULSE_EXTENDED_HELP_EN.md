@@ -1,8 +1,8 @@
-# Inpulse Extended 1.4.0 — First Public Beta
+# Inpulse Extended 1.5.2 — Full MIDI Function Library
 
 ## 1. Getting Started
 
-**Inpulse Extended 1.4.0 · First Public Beta**
+**Inpulse Extended 1.5.2 · Full MIDI Function Library**
 
 Inpulse Extended adds 64 configurable pad positions to the Hercules DJControl Inpulse 500: four extra banks with eight pads on each deck. Original Serato controls remain available. No controller firmware modification is required.
 
@@ -37,7 +37,9 @@ The prepared Function Library allows you to assign functions without learning ea
 5. Return to Inpulse Extended and check the imported count. If Serato has not written the change, save a new copy in Serato.
 6. If automatic detection is delayed, select **Advanced → Check Serato Saved Copy** and follow the instructions. Select the new copy written by Serato. The wizard needs saved input evidence.
 
-New setups get the full 220-input library with FX selection in one preset. An imported 130- or 210-input library still works. To add the remaining inputs, choose **Advanced → Upgrade to Full Library**, place the new preset and load it once. The import bar counts matching saved MIDI inputs. Assignable and Verified are shown separately. Keep the export, manifest and original backup together.
+Choose **Prepare Full MIDI Library** for a new setup or **Upgrade to Full MIDI Library** when an older library is detected. Confirm **Place Preset in Serato**, then load the preset once. The wizard watches Serato's saved MIDI settings and shows how many of the 255 active inputs match. A matching v1.5.0 or v1.5.1 import can be reused. Keep the export, manifest and original backup together.
+
+In **Assign Function**, select **MIDI Research…** for MIDI Learn instructions and candidate evidence. For an adjustable CC, set a value or direction, explicitly test it, or assign it to the pad. Hardware Verified identifies the twelve confirmed Effect 1–3 Next and Previous inputs. Four retired FX slot 0 addresses and five mismatching expansion addresses stay reserved. Direct selection and timing remain experimental.
 
 Do not delete `AUTO_SAVE.xml` or use Serato's Restore Defaults as a routine setup step.
 
@@ -88,7 +90,7 @@ Identical XML duplicates are consolidated, not counted as additional functions. 
 
 ### Select and test effects
 
-1. Open a pad's **Assign Function** window. Search **FX Scroll** and choose the FX unit and slot shown in the entry. The full library includes absolute and relative inputs for both units. Upgrade an older library from Setup Wizard → Advanced if you need the additional inputs.
+1. Open a pad's **Assign Function** window. Search **FX Scroll** and choose the FX unit and slot shown in the entry. The full library includes absolute and relative inputs for both units. The Setup Wizard offers an upgrade when it detects an older library.
 2. Enter a value from 0 to 127 under **FX CC value** or use its arrows. Click **Test FX Value** to send it once. Check the effect name in Serato. The result shows the port, MIDI address and sent value.
 3. If you see the effect you want, choose **Save FX Selection** and enter its observed name. Search for that name or **Select FX** in the Function Library. Assign it like any other imported experimental input. These calibrations belong to your current profile. Names and values depend on your Serato effect list.
 4. To rename an entry, select it and choose **Edit FX Selection**. To change its value, test the new value and then save the observed name. Pads using the entry follow that change. **Remove FX Selection** removes the local entry and frees any pads using it.
@@ -180,7 +182,6 @@ Restore the window from the tray icon. Use **Exit** to quit completely. loopMIDI
 | Copy Paths | Copy the export, Serato MIDI folder and autosave paths. |
 | MIDI Diagnostics | Show import counts and the saved and expected definitions for an unmatched input. |
 | Restore Original | Locate the backup. Load it in Serato and confirm the restore in Inpulse Extended. |
-| Upgrade to Full Library | Extend an already working older library to 220 inputs with one import. |
 | Check Serato Saved Copy | Compare an actual saved mapping with the prepared library. |
 | Add Fractional Beat Jump Sizes (if offered) | Create an additive library upgrade while retaining existing mappings. |
 

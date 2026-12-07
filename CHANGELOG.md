@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.2
+
+- Retired five inputs that differed in the saved Serato 5.0.0.1278 snapshot: Modifier 2, Modifier 3, both Seek Track Position inputs and Recording Gain 70%.
+- Standard library: 255 active inputs. All nine retired addresses remain reserved.
+- Existing format-8 and format-9 manifests remain readable. Preserve existing mappings and profiles; do not rewrite Serato originals.
+- Verified all 255 active definitions against the previously supplied Serato-saved XML offline. Windows build and hardware verification remain required.
+
+## 1.5.1
+
+- Made the full 260-input MIDI Function Library standard for new setups and integrated the upgrade into the Setup Wizard.
+- Preserved existing MIDI addresses and manual mappings and reused compatible v1.5.0 imports. Four retired FX slot 0 addresses remain reserved.
+- Unified active-input counts across the wizard and main window. The wizard detects a matching Serato save automatically after loading.
+- Prepared a Windows x64 portable review package without local MIDI exports or backups.
+
 ## 1.4.0 · First Public Beta
 
 - The Setup Wizard prepares the full 220-input library in a single import. Previously imported 130- and 210-input libraries can be reused or upgraded in one step.

@@ -1,8 +1,20 @@
 # Serato mapping compatibility · Inpulse Extended
 
-The reference is Serato DJ Pro **5.0.0.1278** on Windows 10 x64. [Research and technical sources](SERATO_FUNCTION_RESEARCH.md) · [Function catalog and validation status](../mappings/SERATO_FUNCTION_CATALOG.json)
+## v1.5.2 standard library
 
-The library validates the export separately from the Serato-saved snapshot. Equivalent duplicate inputs, output feedback and the observed omitted Absolute 7 filter default do not block a match. Distinct input definitions at one prepared address block testing and assignment. FX Scroll and hardware Channel FX probes need a practical confirmation before pad assignment. [Prepared preset workflow and limits](SERATO_PREPARED_PRESET.md)
+The active standard roster has 255 inputs (format 10). Older formats 8 and 9 retain their original manifest definitions but exclude retired rows from active matching. In addition to the four retired FX CCs, Channel 13 Notes 51, 52 and 56 and Channel 11 CCs 29 and 30 are reserved. These five inputs differed in the supplied Serato snapshot. No broader XML equivalence was introduced.
+
+## v1.5.1 standard library
+
+The default roster has 260 active inputs. Legacy format-8 exports can be reused when the 260 active definitions match. Four retired Channel 12 CC addresses (20, 21, 25 and 26) are still reserved. The wizard and main window count the active roster. Existing evidenced normalization rules remain in force. The 259/264 source snapshot was unavailable, so the five reported discrepancies remain unclassified.
+
+The reference is Serato DJ Pro **5.0.0.1278** on Windows 10 x64. [Research and technical sources](SERATO_FUNCTION_RESEARCH.md) · [Function catalog and validation status](SERATO_FUNCTION_CATALOG.json)
+
+In v1.5.0 the user-confirmed relative FX slots 1–3 correspond to Effect 1–3. The four obsolete slot 0 relative addresses remain reserved in the manifest and blocked for testing and pad routing. New and learned inputs require a matching Serato-saved definition. [Expansion compatibility and evidence](SERATO_MIDI_EXPANSION.md)
+
+The discovery audit matched **236/236** addresses in the active v1.4.1 test manifest. Its independent research catalog preserves the distinction between XML presence, current import, earlier hardware evidence, and official UI targets that still need capture. Availability in the app continues to depend on the tracked saved input. [MIDI discovery and integration plan](SERATO_MIDI_DISCOVERY.md)
+
+Version 1.3.0 validates the export separately from the Serato-saved snapshot. Equivalent duplicate inputs, output feedback and the observed omitted Absolute 7 filter default do not block a match. Distinct input definitions at one prepared address block testing and assignment. FX Scroll and hardware Channel FX probes need a practical confirmation before pad assignment. [Prepared preset workflow and limits](SERATO_PREPARED_PRESET.md)
 
 ## What can be assigned
 
@@ -13,7 +25,7 @@ The library validates the export separately from the Serato-saved snapshot. Equi
 | LED feedback or a research-only selector | Feedback is excluded. The optional research list shows evidence for unavailable controls and disables **Assign** on those rows. |
 | Continuous CC, relative encoders, conditional XML and device-specific assignments | The research records their existence and known values. The library does not offer them as new pad routes. The established MIDI Learn path and saved route signatures retain their existing behavior. |
 | Target-deck copy | A copy or cut to another deck needs a unique saved counterpart with matching function, slot, message shape and translation. Explicit global and FX-unit mappings keep their scope. Unknown, ambiguous or unavailable counterparts stop the whole paste. |
-| Absolute beat sizes and advanced FX | Saved Beat Jump Size slots 5–10 correspond to 1, 2, 4, 8, 16 and 32. A separate directional input uses the current size. Generic FX next/previous, confirm, named selection and bank recall remain unverified. |
+| Absolute beat sizes and advanced FX | Saved Beat Jump Size slots 5–10 correspond to 1, 2, 4, 8, 16 and 32. A separate directional input uses the current size. FX Next and Previous at XML `slot_id=1` work for the first visible effect in both units. Additional slots, direct values and individual Beats behavior await practical tests. [FX matrix](SERATO_FX_SLOT_INVESTIGATION.md) |
 
 Availability refers to the current **readable XML snapshot**. Save MIDI Learn changes in Serato and either track the autosave or select the intended saved file in **Settings → MIDI Preset**. A file on disk does not confirm which preset is active. When a saved input changes, a pinned local route becomes unavailable until the correct input is present or the pad is assigned again. [Serato presets](https://support.serato.com/hc/en-us/articles/224914007-Presets)
 

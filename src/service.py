@@ -11,12 +11,14 @@ from xml.etree.ElementTree import ParseError
 from loopmidi import LoopMidi
 from midi_address import address_label, fx_selection_parts, route_address
 from midi_output import PadMidiOutput
-from prepared_preset import existing_export, export_candidates, import_summary
-from prepared_functions import FX_SELECTION_RECIPES
+from prepared_preset import existing_export, export_candidates, import_summary, scan_presets
+from prepared_functions import STANDARD_RECIPES, RETIRED_ADDRESSES
 from profiles import (
-    DEFAULT_PORT, PADS, PAD_TO_NOTE, autosave_preset, calibrated_fx, file_revision, pad_key, read_assignment_snapshot,
+    DEFAULT_PORT, PADS, PAD_TO_NOTE, assigned_cc_values, autosave_preset, calibrated_fx, file_revision, pad_key,
+    read_assignment_snapshot,
 )
 from reverse_keys import reverse
+from research_capture import captured_files, learned_assignments
 from serato_connection import (
     CLEANUP_TIMEOUT, SeratoConnection, SeratoConnectionError, find_serato, frida_deadline,
     request_serato_close, running_serato,
@@ -73,13 +75,15 @@ class Status:
     serato_running: bool = False
     tap_result: tuple | None = None
     recovered_port: bool = False
+    research_probe: tuple | None = None
 
 
 class Service(Thread):
-    def __init__(self, profile, known_manifests=()):
+    def __init__(self, profile, known_manifests=(), research_folder=None):
         super().__init__(name="Inpulse Extended", daemon=True)
         self.profile = profile
         self.known_manifests = known_manifests
+        self.research_folder = research_folder
         self.status = Status()
         self.queue = Queue()
         self.stop_requested = Event()
@@ -374,9 +378,11 @@ class Service(Thread):
                     if (previous.action(pad), previous.routes.get(key)) != (data.action(pad), data.routes.get(key)):
                         self.release_pad(pad)
             self.profile = data
+            previous_values = {route for route in previous.routes.values() if fx_selection_parts(route[0]) is not None}
+            new_values = {route for route in data.routes.values() if fx_selection_parts(route[0]) is not None}
             if (previous.preset, previous.prepared_manifest, previous.preset_confirmation,
-                previous.prepared_verified, previous.fx_selections) != (
-                data.preset, data.prepared_manifest, data.preset_confirmation, data.prepared_verified, data.fx_selections
+                previous.prepared_verified, previous.fx_selections, previous_values) != (
+                data.preset, data.prepared_manifest, data.preset_confirmation, data.prepared_verified, data.fx_selections, new_values
             ):
                 self.preset_stamp = None
                 self.preset_unreadable_since = None
@@ -408,6 +414,11 @@ class Service(Thread):
             self.request_loopmidi_restart()
         elif name == "tap":
             self.tap_pad(data)
+        elif name == "research_probe":
+            self.send_research_probe(*data)
+        elif name == "refresh_research":
+            self.preset_stamp = None
+            self.read_preset()
         elif name == "test_function":
             self.test_function(data)
         elif name == "test_fx_value":
@@ -457,7 +468,8 @@ class Service(Thread):
             stamp = (path, auto_revision, saved_revision,
                      file_revision(exported) if exported is not None else "",
                      file_revision(manifest) if manifest is not None else "",
-                     discovery, file_revision(self.export_backup) if self.export_backup else "")
+                     discovery, file_revision(self.research_folder) if self.research_folder else "",
+                     file_revision(self.export_backup) if self.export_backup else "")
             if stamp == self.preset_stamp:
                 return
             detail = ""
@@ -466,15 +478,15 @@ class Service(Thread):
                     export = existing_export(exported)
                     self.export_backup = export.backup
                     stamp = (*stamp[:-1], file_revision(export.backup))
-                    candidates = export_candidates(export)
+                    candidates = export_candidates(export, active=True)
                     active_manifest = str(export.manifest)
                 except PRESET_ERRORS as error:
                     detail = f" · Prepared export invalid: {error}"
             assignments, states = read_assignment_snapshot(path, manifest if candidates else None, snapshot=True)
             using_export = exported is not None and path.resolve() == exported.resolve()
-            if path == self.default_preset and len(candidates) < len(FX_SELECTION_RECIPES):
+            if path == self.default_preset and len(candidates) < len(STANDARD_RECIPES):
                 detected = self.detect_import(path, len(candidates) if states and all(
-                    state == "Matched input" for state in states.values()) else 0, manifest)
+                    states.get(key) == "Matched input" for key in candidates) else 0, manifest)
                 if detected:
                     export, candidates, assignments, states = detected
                     active_manifest = str(export.manifest)
@@ -495,8 +507,11 @@ class Service(Thread):
                           f" · {verified} verified in this profile")
                 if len(prepared) < len(candidates):
                     detail += " · Open Setup Wizard for import details"
-            detail = f"{source} · {manual} learned MIDI inputs{detail}"
+            captured = learned_assignments(path, self.research_folder, assignments, candidates)
+            assignments.update(captured)
+            detail = f"{source} · {manual + len(captured)} learned MIDI inputs{detail}"
             assignments.update(calibrated_fx(self.profile.fx_selections, assignments))
+            assignments.update(assigned_cc_values(self.profile.routes, assignments))
             ready = True
         except FileNotFoundError:
             assignments, detail = {}, f"{source} · File not found"
@@ -547,13 +562,14 @@ class Service(Thread):
                 continue
             try:
                 export = existing_export(manifest.with_suffix(".xml"))
-                if export.count <= minimum or export.preset.resolve() == path.resolve():
+                if export.active_count <= minimum or export.preset.resolve() == path.resolve():
                     continue
                 assignments, states = read_assignment_snapshot(path, export.manifest, snapshot=True)
-                if states and all(state == "Matched input" for state in states.values()):
-                    best = export, export_candidates(export), assignments, states
-                    minimum = export.count
-                    if minimum == len(FX_SELECTION_RECIPES):
+                candidates = export_candidates(export, active=True)
+                if candidates and all(states.get(key) == "Matched input" for key in candidates):
+                    best = export, candidates, assignments, states
+                    minimum = export.active_count
+                    if minimum == len(STANDARD_RECIPES):
                         break
             except PRESET_ERRORS:
                 continue
@@ -743,6 +759,34 @@ class Service(Thread):
         else:
             self.update_status(tap_result=(pad, "Release the physical pad before sending its MIDI note."))
 
+    def send_research_probe(self, token, key, value, paths, routes):
+        def finish(sent, message):
+            self.update_status(research_probe=(token, sent, message))
+
+        if (not self.status.midi_ready or self.output is None or not self.output.connected or self.learn
+                or self.testing_note is not None):
+            finish(False, "Connect the virtual MIDI output and finish any other test first.")
+            return
+        address = route_address(key)
+        try:
+            occupied = scan_presets(paths, routes) | RETIRED_ADDRESSES
+            if self.research_folder:
+                occupied.update(route_address(data["key"]) for _, data in captured_files(self.research_folder))
+            if address in occupied or self.output.holds(key):
+                finish(False, "The address was claimed after preparation. Choose a new spare address.")
+                return
+        except PRESET_ERRORS as error:
+            finish(False, str(error))
+            return
+        try:
+            self.output.press(TEST_PAD, 100, note=key, cc_value=value if address[2] else None)
+            self.output.lift(TEST_PAD)
+        except Exception as error:
+            self.recover_midi(error)
+            finish(False, "The probe could not be sent. Reconnect MIDI and try again.")
+            return
+        finish(True, f"Sent {address_label(key)}. Save the mapping in Serato, then read the saved definition.")
+
     def test_function(self, route, *, fx_value=None):
         self.read_preset()
         key, signature, *options = route
@@ -750,7 +794,7 @@ class Service(Thread):
         hold = options == [True]
         self.update_status(tested_route=None, tested_fx=None)
         assignment = self.status.assignments.get(key)
-        if not self.status.preset_ready or assignment is None or not assignment.matches_signature(signature) or (
+        if not self.status.preset_ready or assignment is None or not assignment.routable or not assignment.matches_signature(signature) or (
             not assignment.library_ready and assignment.prepared is None
         ):
             LOG.info("Function test blocked for %s: saved input unavailable or changed", address_label(key))
@@ -763,9 +807,8 @@ class Service(Thread):
             self.update_status(test_result="Release the held MIDI note or wait for the previous test to finish.")
             return
         recipe = assignment.prepared
-        if fx_value is not None and (not recipe or not recipe.absolute_fx or type(fx_value) is not int
-                                     or not 0 <= fx_value <= 127):
-            self.update_status(test_result="Select an imported absolute FX Scroll input and enter a CC value from 0 to 127.")
+        if fx_value is not None and (not recipe or not recipe.accepts_cc_value(fx_value)):
+            self.update_status(test_result="Choose a CC value or direction supported by this imported input.")
             return
         channel, _, cc = route_address(key)
         value = fx_value if fx_value is not None else recipe.value if cc else 100
@@ -774,20 +817,21 @@ class Service(Thread):
         LOG.info("Function test %s (Mido channel %d), %s value=%d, %s", detail, channel - 1,
                  "Control Change" if cc else "Note On", value, parameters)
         try:
-            self.output.press(TEST_PAD, value, note=key, cc_value=value if cc else None)
+            release = {"cc_release": recipe.release_value} if recipe and recipe.release_value is not None else {}
+            self.output.press(TEST_PAD, value, note=key, cc_value=value if cc else None, **release)
         except Exception as error:
             self.recover_midi(error)
             self.update_status(test_result=f"MIDI output failed · {detail} ({type(error).__name__})")
             return
-        if cc:
+        if cc and recipe.release_value is None:
             parts = fx_selection_parts(key)
             anchor = parts[0] if parts else key
-            tested_fx = (anchor, self.status.assignments[anchor].signature, value) if recipe.absolute_fx else None
+            tested_fx = (anchor, self.status.assignments[anchor].signature, value) if recipe.accepts_cc_value(value) else None
             self.update_status(test_result=f"Sent CC value {value} · {detail}. Check the response in Serato.",
                                tested_route=route if fx_value is None else None, tested_fx=tested_fx)
         else:
             self.testing_note = (monotonic() + (1.0 if hold else TEST_NOTE_SECONDS), route, self.output.name, detail)
-            self.update_status(test_result=f"Sent Note On value {value} · {detail}")
+            self.update_status(test_result=f"Sent {'CC press' if cc else 'Note On'} value {value} · {detail}")
 
     def finish_test(self):
         _, route, port, detail = self.testing_note
@@ -805,7 +849,7 @@ class Service(Thread):
         if self.output.holds(route[0]):
             LOG.info("Function test released; physical pad still holds %s", detail)
         else:
-            LOG.info("Function test released %s, Note Off value=0", detail)
+            LOG.info("Function test released %s", detail)
         self.update_status(test_result=f"Test finished · {detail}. Check the response in Serato.", tested_route=route)
 
     def event(self, name, data):
@@ -887,7 +931,8 @@ class Service(Thread):
                     assignment = self.status.assignments.get(note)
                     recipe = assignment.prepared if assignment is not None else None
                     if recipe is not None and recipe.cc:
-                        self.output.press(pad, event["velocity"], note=note, cc_value=recipe.value)
+                        release = {"cc_release": recipe.release_value} if recipe.release_value is not None else {}
+                        self.output.press(pad, event["velocity"], note=note, cc_value=recipe.value, **release)
                     else:
                         self.output.press(pad, event["velocity"], note=note)
             except Exception as error:

@@ -1,10 +1,10 @@
 # Licensing and distribution
 
-**Inpulse Extended v1.4.0 — First Public Beta is staged for review. Further distribution requires the outstanding third-party review and owner approval.** This is an independent community project. Its product names identify compatibility with hardware and software supplied separately by their owners.
+**Inpulse Extended v1.5.2 is staged for private review. Public distribution is pending.** This is an independent community project. Its product names identify compatibility with hardware and software supplied separately by their owners.
 
 ## Project code and resources
 
-The repository preserves the existing [MIT License](../LICENSE) for original project material. Third-party components and any material derived from external mappings retain their applicable terms. The scope of the MIT grant depends on ownership and provenance.
+The owner has yet to select a project license. MIT is a reasonable candidate for original code and artwork if their ownership and provenance are confirmed and the combined distribution satisfies its separate dependency obligations. The proposed MIT license would cover only material the project has the right to license. Owner approval is required before adding a project `LICENSE` or publishing source or binaries. [MIT license text](https://opensource.org/license/mit)
 
 The generated presets have their own MIDI address allocation. The release preparation references third-party mappings as evidence for control names and behavior. Review each generated mapping family for any protectable material retained from upstream and obtain permission or meet the original license as applicable. A public Gist and attribution alone supply no reuse grant. Review icon and color assets under the same ownership check. [External mapping inventory](SERATO_PREPARED_REFERENCES.md)
 
@@ -20,4 +20,4 @@ Install Serato DJ Pro, the Hercules driver and loopMIDI from their respective pr
 
 ## Public release gate
 
-Resolve the exact Serato DJ Pro installer EULA and its application to runtime MIDI attachment, the applicable Hercules driver terms, Qt and Frida native notice and source obligations, and the ownership and terms of sourced mapping material. Then obtain the owner's approval for the intended public artifact. The working functionality, locally staged ZIP and third-party dependency licenses do not constitute permission to publish the integration. [Detailed release blockers](RELEASE_LICENSE_REVIEW.md#open-release-blockers)
+Resolve the exact Serato DJ Pro installer EULA and its application to runtime MIDI attachment, the applicable Hercules driver terms, Qt and Frida native notice and source obligations, and the ownership and terms of sourced mapping material. Then obtain the owner's approval for the project license and the intended public artifact. The working functionality, locally staged ZIP and third-party dependency licenses do not constitute permission to publish the integration. [Detailed release blockers](RELEASE_LICENSE_REVIEW.md#open-release-blockers)

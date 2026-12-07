@@ -1,0 +1,22 @@
+# Inpulse Extended
+
+- Zielsystem ist Windows 10 x64 mit Hercules DJControl Inpulse 500 und Serato DJ Pro. Die Referenz-Firmware ist 1.66.
+- Die bestehende portable Architektur weiterverwenden. PySide6 Essentials 6.8.3, vorhandene Profile, `.venv` und PyInstaller-Spezifikation verwenden.
+- Je Deck gibt es vier Zusatzmodi mit jeweils acht Pads. Standard-Haltedauer 1000 ms, im Profil einstellbar von 500 bis 3000 ms in Schritten zu 100 ms. Kurzes Drücken wechselt zur Originalsteuerung. SHIFT und die Originalfunktionen bleiben benutzbar.
+- Die Modi 9 bis 12 verwenden standardmäßig Grün, Weiß, Orange und Blau. Individuelle Beschriftungen und offizielle Hercules-Padfarben im Profil speichern. Belegte Pads leuchten hell, unbelegte Pads dunkel. Der Funktionszustand bestimmt die Helligkeit nicht.
+- MIDI-Kanal 16 und Noten 36 bis 99 für bestehende Zuordnungen beibehalten. Weitere Noten und CC nur als ausdrücklich geladene experimentelle Bindungen mit Kollisionsprüfung, Sicherung und Manifest verwenden. Praxistests separat dokumentieren. loopMIDI ist eine externe Voraussetzung. Den eindeutigen Port automatisch erkennen oder im Profil auswählen.
+- Die Oberfläche und Hauptdokumentation auf Englisch halten. Eine deutsche Kurzanleitung mit Build-Schritten pflegen. Einfache Dialoge verwenden und keine Mehrsprachigkeitsarchitektur einführen.
+- Installiertes loopMIDI über Windows erkennen, eine laufende Instanz wiederverwenden und beim Schließen der App weiterlaufen lassen. Ausschließlich zur offiziellen Herstellerseite verlinken. Keine loopMIDI-Software, Treiber oder virtualMIDI-SDK-Dateien bündeln.
+- MIDI-Portverlust erkennen, Originalsteuerung wiederherstellen, gehaltene Noten freigeben und Wiederverbindungsversuche begrenzen. Einen nötigen Serato-Neustart nach Wiederverbindung bestätigen lassen.
+- MIDI-Verbindungen ab Serato-Start erfassen. Bei laufendem Serato nur reguläre WinMM-Portöffnungen beobachten. Einen nötigen regulären Neustart ausschließlich nach Benutzerbestätigung anfragen. Während eines Serato-Neustarts den Controller angeschlossen lassen.
+- Tray-Einstellungen einzeln speichern. Windows-Autostart standardmäßig deaktivieren, über einen HKCU-Run-Eintrag verwalten und bei geändertem Pfad korrigieren lassen. **Exit** führt die sichere Wiederherstellung aus.
+- Originalbeleuchtung beim Moduswechsel, beim Beenden und bei Fehlern soweit technisch möglich wiederherstellen. Gesendete MIDI-Noten korrekt freigeben. Die native ASIO-Audiosteuerung nicht verändern.
+- Vorhandene bewährte Logik weiterverwenden. Modular arbeiten, benutzerspezifische Pfade vermeiden und zusätzliche Abhängigkeiten begründen.
+- Serato-Binärdateien, Controller-Firmware, Original-Presets und `AUTO_SAVE.xml` unverändert lassen. Lizenzprüfungen nicht umgehen.
+- Die Funktionsbibliothek nur aus geeigneten Eingaben des verfolgten Presets als zuweisbar anzeigen lassen. Ausgabefunktionen ausblenden, experimentelle Eingaben kennzeichnen und generierte Bindungen gegen das Manifest prüfen. Beim deckübergreifenden Kopieren eine eindeutige gespeicherte Entsprechung verlangen.
+- **Clear Pad** und **Clear Bank** ändern ausschließlich das Inpulse-Profil. **Advanced → Clear Assignment in Serato** ist ein separater Vorgang. Für eindeutig reservierte MIDI-Noten nur separate validierte Preset-Kopien mit Sicherung erstellen. In Serato laden und die Übernahme bestätigen lassen. Seratos manuelle Löschschritte als Rückfall beibehalten.
+- Keine PowerShell-Signaltöne und kein Console.Beep.
+- Automatisierte Tests nach jeder Entwicklungsphase ausführen. Hardwaretests als offen führen, bis die konkrete Kombination tatsächlich getestet wurde.
+- PROJECT_STATUS.md, ROADMAP.md, HARDWARE_TEST.md sowie SERATO_FUNCTION_RESEARCH.md, SERATO_FUNCTION_CATALOG.json und SERATO_MAPPING_COMPATIBILITY.md aktuell halten. Deutsche und englische Kurzanleitungen mit Build-Schritten bereitstellen.
+- `build.ps1` und PyInstaller 6.22.3 für das lokale One-Folder-Paket und ZIP verwenden. Die EXE aus einem entpackten Paket starten und prüfen. Private Diagnoseprotokolle lokal und größenbegrenzt unter `%LOCALAPPDATA%\Inpulse Extended\` speichern.
+- Abhängigkeitslizenzen und Serato-Bedingungen vor öffentlicher Verteilung prüfen. Veröffentlichung nur nach ausdrücklicher Freigabe.

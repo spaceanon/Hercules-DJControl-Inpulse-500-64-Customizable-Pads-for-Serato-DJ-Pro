@@ -1,5 +1,23 @@
 # Serato DJ Pro function research
 
+## v1.5.2 readback
+
+The previously supplied Serato 5.0.0.1278 saved XML showed exactly five mismatching standard inputs. These are retained in the research data but retired from assignment. Offline readback of the remaining roster matched 255/255. This is saved-input evidence, not a practical hardware test.
+
+## v1.5.1 readback
+
+The full roster exposes 260 active inputs. The four previously retired FX slot 0 inputs remain reserved. The snapshot for the reported 259/264 result was unavailable. The available v1.5.0 export matches all 264 raw definitions. See [mapping compatibility](SERATO_MAPPING_COMPATIBILITY.md).
+
+The v1.5.0 expansion records a disposition for each of the 258 input candidates. Only source-pinned standalone definitions selected for the reference setup enter the separate experiment. [Per-variant decisions](SERATO_MIDI_EXPANSION_DECISIONS.json) · [Expansion results](SERATO_MIDI_EXPANSION.md)
+
+## MIDI discovery audit
+
+The discovery catalog adds normalized function and variant evidence from the readable installation inventory, local snapshots and public mappings. It includes a separately sourced register of documented UI actions that still need reference-build capture. [Discovery counts and scope](SERATO_MIDI_DISCOVERY.md) · [Machine-readable evidence](SERATO_MIDI_DISCOVERY_CATALOG.json)
+
+## Serato 5 FX slot investigation
+
+The operator confirmed four relative `effect_scroll` inputs at `DJ Effects` XML slot `1` for the first visible effect on each unit. The corresponding relative XML slot `0` inputs were inactive. The v1.4.1 addon probes XML slots `2` and `3` with absolute CC and separate relative directions. The historical Single/Multi mode case structure, present UI, MIDI Learn capture procedure and uncertain direct value mappings are documented with sources. [Investigation and matrix](SERATO_FX_SLOT_INVESTIGATION.md) · [Primary and firsthand mapping references](SERATO_FX_REFERENCES.md)
+
 ## Reference system and evidence
 
 The local executable's Windows version metadata and the saved MIDI snapshot both identify Serato DJ Pro **5.0.0.1278**. The project reference is Windows 10 x64, Hercules DJControl Inpulse 500 firmware 1.66 and loopMIDI 1.0.16.27. This phase read files and inspected executable version metadata. No new MIDI was sent, no preset was loaded, and no new hardware confirmations were obtained. The project's earlier user test confirmed Beat Jump and ordinary FX activation through MIDI Learn at the feature level. It did not verify every parameter variant or identify the FX input tag. [Serato 5.0.0 release](https://serato.com/dj/pro/downloads/5.0.0) · [Project history](PROJECT_STATUS.md) · [Hardware checklist](HARDWARE_TEST.md)
@@ -118,3 +136,4 @@ The existing virtual endpoint's channel 16 notes 36–99 remain compatibility ad
 For the Inpulse virtual port, leave Serato **Enable Output Lighting** off, as required by the project's reported feedback behavior. Hardware LED output and the existing paired Note On/Off logic remain the responsibility of the running app and installed Serato setup. The presence of an output alias such as 0 or 127 does not impose that value on a separate input. [Serato MIDI setup](https://support.serato.com/hc/en-us/articles/223446808-MIDI) · [MIDI 1.0 note semantics](https://midi.org/about-midi-part-3midi-messages)
 
 The accompanying catalog is original metadata. Links identify evidence even where a mapping has MIT or CC BY-SA terms. Third-party XML payloads, installed assets and community snippets are absent from the deliverables. The public website terms and official PC installation guide do not resolve the applicable installer EULA or public distribution clearance for this project. The existing [licensing review](LICENSING.md) remains the release gate. [Serato website terms](https://serato.com/legal/terms-of-use) · [Official Windows installation guide](https://support.serato.com/hc/en-us/articles/218488568-Installation-PC)
+

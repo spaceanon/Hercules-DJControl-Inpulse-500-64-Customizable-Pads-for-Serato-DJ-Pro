@@ -1,0 +1,2945 @@
+[
+  {
+    "id": "7dfb2aa785a30ad52440",
+    "family": "absolute_key_shift",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "c593792af642"
+    ]
+  },
+  {
+    "id": "ae84c32e4d4036ff29ca",
+    "family": "absolute_key_shift",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "c593792af642"
+    ]
+  },
+  {
+    "id": "7248edf0549b17627571",
+    "family": "audio_deck_setup_phono",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Hardware Dependent",
+    "reason": "The source describes a hardware-specific input or gesture.",
+    "sources": [
+      "002622fe543b"
+    ]
+  },
+  {
+    "id": "f4a70ce80c52fe086f67",
+    "family": "auto_loop_enable",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "6cd8c5ec35f9d02e5797",
+    "family": "auto_loop_enable",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "9367b4d3a6c78d22daa9",
+    "family": "auto_loop_roll_specific_length",
+    "target": 0,
+    "slot": 6,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "50ae04797529",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "13b2efbff269d1eca1f8",
+    "family": "auto_loop_roll_specific_length",
+    "target": 1,
+    "slot": 6,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "50ae04797529",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "2666dbd8d4995cf48d9f",
+    "family": "auto_loop_roll_specific_length",
+    "target": 2,
+    "slot": 3,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "8370b2b38c08339c5542",
+    "family": "auto_loop_roll_specific_length",
+    "target": 2,
+    "slot": 4,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "59f199bda89d612bf7b8",
+    "family": "auto_loop_roll_specific_length",
+    "target": 2,
+    "slot": 5,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "51a47536fe7fe15ea79f",
+    "family": "auto_loop_roll_specific_length",
+    "target": 2,
+    "slot": 6,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "1e00dfd9a1d281927ef1",
+    "family": "auto_loop_roll_specific_length",
+    "target": 3,
+    "slot": 3,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "230290b61a82981a53b3",
+    "family": "auto_loop_roll_specific_length",
+    "target": 3,
+    "slot": 4,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "0cd92fcb22e75f2a6ab2",
+    "family": "auto_loop_roll_specific_length",
+    "target": 3,
+    "slot": 5,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "5d316d3a797aeb2eb666",
+    "family": "auto_loop_roll_specific_length",
+    "target": 3,
+    "slot": 6,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "78cd7bed39bf52533955",
+    "family": "auto_loop_specific_length",
+    "target": 2,
+    "slot": 6,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "2cb96cb6e5523ba28b7b",
+    "family": "auto_loop_specific_length",
+    "target": 2,
+    "slot": 7,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "5ebe754198ff6c94c5f0",
+    "family": "auto_loop_specific_length",
+    "target": 2,
+    "slot": 8,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "c3f56f585c501b91c521",
+    "family": "auto_loop_specific_length",
+    "target": 2,
+    "slot": 9,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "8052ff7bdcf472221c67",
+    "family": "auto_loop_specific_length",
+    "target": 3,
+    "slot": 6,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "562a452ba910cfd886e5",
+    "family": "auto_loop_specific_length",
+    "target": 3,
+    "slot": 7,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "782d2a3f7210b4d9c0b7",
+    "family": "auto_loop_specific_length",
+    "target": 3,
+    "slot": 8,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "9c99c8861db2c23d295e",
+    "family": "auto_loop_specific_length",
+    "target": 3,
+    "slot": 9,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "da15125e66cbac99ada7",
+    "family": "beat_jump",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "210f67c996c2c1034b32",
+    "family": "beat_jump",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "b1197e5c153432252c0f",
+    "family": "beat_jump",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "cb4a227bf431ac10658d",
+    "family": "beat_jump",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "a3ce13a2905e2f90d1b1",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 5,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238"
+    ]
+  },
+  {
+    "id": "c4598c17483877ceb5d5",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 7,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238"
+    ]
+  },
+  {
+    "id": "67827e4448f35d71e0eb",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 9,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238"
+    ]
+  },
+  {
+    "id": "8e4a82ddcd0a87ecf659",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 5,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238"
+    ]
+  },
+  {
+    "id": "406adf14fbfc3dfd9adc",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 7,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238"
+    ]
+  },
+  {
+    "id": "3ea72e7231642bc0dbf6",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 9,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238"
+    ]
+  },
+  {
+    "id": "a6c509fc76c8af0b542e",
+    "family": "beat_jump_step",
+    "target": 0,
+    "slot": 10,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "f28dba7b276497b1f268",
+    "family": "beat_jump_step",
+    "target": 0,
+    "slot": 9,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "cf6dcc6d0d1d87deb3d1",
+    "family": "beat_jump_step",
+    "target": 0,
+    "slot": 8,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "75661071500dd66b052f",
+    "family": "beat_jump_step",
+    "target": 0,
+    "slot": 7,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "745d178c0ea00b2f4d07",
+    "family": "beat_jump_step",
+    "target": 0,
+    "slot": 9,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "339ecef205e4a275fa08",
+    "family": "beat_jump_step",
+    "target": 0,
+    "slot": 8,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "f3576bd6cd8301f4db29",
+    "family": "beat_jump_step",
+    "target": 0,
+    "slot": 7,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "31bb61c424b8ad1710cd",
+    "family": "beat_jump_step",
+    "target": 0,
+    "slot": 6,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "9b2b0794788239f22420",
+    "family": "beat_jump_step",
+    "target": 1,
+    "slot": 10,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "a2df51bd417f72848791",
+    "family": "beat_jump_step",
+    "target": 1,
+    "slot": 9,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "75d5e23613737e4e275d",
+    "family": "beat_jump_step",
+    "target": 1,
+    "slot": 8,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "28b6cbf2c15600213292",
+    "family": "beat_jump_step",
+    "target": 1,
+    "slot": 7,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "6027e1cde6d7a5006c78",
+    "family": "beat_jump_step",
+    "target": 1,
+    "slot": 9,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "f1577ff0a60b20d91f5b",
+    "family": "beat_jump_step",
+    "target": 1,
+    "slot": 8,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "e0e8d47a3b0f9f99aea1",
+    "family": "beat_jump_step",
+    "target": 1,
+    "slot": 7,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "b85fcf51361d5cb5a520",
+    "family": "beat_jump_step",
+    "target": 1,
+    "slot": 6,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "56d37090e58c8ee656fb",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 10,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "cc79b05a5c4566de1179",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 9,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "dd6311a1808f7fe63306",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 8,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "4e31027722baf5eb6900",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 7,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "51a490ad85556e8121d5",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 9,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "6a3d942d9e16fc13204e",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 8,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "dbdb03c64c6c70a88f9b",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 7,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "74b85aab7fdda8182d80",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 6,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "b30f6eef117d684eefa0",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 10,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "529ce02b2fdc0dac3bdb",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 9,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "cb7552b40a8636f6ed31",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 8,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "0446dc7ea4f4247120a3",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 7,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "00d8dd381d432b433cd6",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 9,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "207d9afc5ad23b4a8d20",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 8,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "f7167851a8a53265b3c6",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 7,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "39d3395ba507b2c178c6",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 6,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "eb4e485e26c6881a87be",
+    "family": "beat_jump_step",
+    "target": 0,
+    "slot": 6,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "ba1e399d3aa2952c4e1b",
+    "family": "beat_jump_step",
+    "target": 0,
+    "slot": 5,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "8706b6d8b0534cfa1c61",
+    "family": "beat_jump_step",
+    "target": 1,
+    "slot": 6,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "17fd720cb2d3d00523fb",
+    "family": "beat_jump_step",
+    "target": 1,
+    "slot": 5,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "d3f2594cf034da545c67",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 6,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "30adbf2503ef3d674db2",
+    "family": "beat_jump_step",
+    "target": 2,
+    "slot": 5,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "bb05e770555febace732",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 6,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "69769e288a43ea7c0263",
+    "family": "beat_jump_step",
+    "target": 3,
+    "slot": 5,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "ab94f1b1fa706b510d46",
+    "family": "codfather_ac",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "df501f254b43928c2e9b",
+    "family": "codfather_ac",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "05fac29823d5c19aae61",
+    "family": "codfather_fx",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "db3db3c0a614847ab66d",
+    "family": "codfather_fx",
+    "target": 2,
+    "slot": 1,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "8dd2f0741c590a2050f6",
+    "family": "codfather_fx",
+    "target": 2,
+    "slot": 2,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "7e0c7796ad6ead3c78a6",
+    "family": "codfather_fx",
+    "target": 2,
+    "slot": 3,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "6a79df5cc8e75aee551b",
+    "family": "codfather_fx",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "4bfcf1177c923714badc",
+    "family": "codfather_fx",
+    "target": 3,
+    "slot": 1,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "a91b6aa922fc7be64731",
+    "family": "codfather_fx",
+    "target": 3,
+    "slot": 2,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "1e259e979e2419b99ba7",
+    "family": "codfather_fx",
+    "target": 3,
+    "slot": 3,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "9a0a8af89a49f0151d29",
+    "family": "codfather_gain",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "2da2bb381356"
+    ]
+  },
+  {
+    "id": "5f4eab01062950c0aa64",
+    "family": "codfather_in",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "0a5d879a435c05ae1030",
+    "family": "codfather_in",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "2a8342ca3327622f4498",
+    "family": "codfather_st",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "917f4c56e2deb02471b0",
+    "family": "codfather_st",
+    "target": 2,
+    "slot": 1,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "01f8ef8361c7c8e1fbc8",
+    "family": "codfather_st",
+    "target": 2,
+    "slot": 2,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "747a8deb0de82c6ae2ff",
+    "family": "codfather_st",
+    "target": 2,
+    "slot": 3,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "f7fd76bb84d38bffc2b8",
+    "family": "codfather_st",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "d5e4762530fe6dbdf688",
+    "family": "codfather_st",
+    "target": 3,
+    "slot": 1,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "6f13f11c6e68f9431edf",
+    "family": "codfather_st",
+    "target": 3,
+    "slot": 2,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "73f35d926cd7500fabf2",
+    "family": "codfather_st",
+    "target": 3,
+    "slot": 3,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "1b2adfec649c",
+      "f75d5d07d3c7"
+    ]
+  },
+  {
+    "id": "fe2bb2f303517c51f55c",
+    "family": "cue",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238"
+    ]
+  },
+  {
+    "id": "a70dc19fbe592e3128dc",
+    "family": "cue",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238"
+    ]
+  },
+  {
+    "id": "959d8e08511115711d4b",
+    "family": "cue_point",
+    "target": 0,
+    "slot": 7,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "c593792af642"
+    ]
+  },
+  {
+    "id": "ab6ec7a897dbbbe83144",
+    "family": "cue_point",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "cdf9c60ba1ef",
+      "e90d608a924c"
+    ]
+  },
+  {
+    "id": "d7dc20872d3c5fb7ff9e",
+    "family": "cue_point",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "c593792af642"
+    ]
+  },
+  {
+    "id": "520ead3d318adeb0c6b0",
+    "family": "cue_point_delete",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "cdf9c60ba1ef"
+    ]
+  },
+  {
+    "id": "373b63c32976799165d0",
+    "family": "cue_point_delete",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "c593792af642"
+    ]
+  },
+  {
+    "id": "c79ef0e1951594b0bcd6",
+    "family": "deck_eq_hi",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "7e269bf6fea8"
+    ]
+  },
+  {
+    "id": "a16551637e90d1d19437",
+    "family": "deck_eq_hi",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "7e269bf6fea8"
+    ]
+  },
+  {
+    "id": "77826bc8c16a55664f39",
+    "family": "deck_eq_lo",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "7e269bf6fea8"
+    ]
+  },
+  {
+    "id": "4b8f9ab52d136286cd6c",
+    "family": "deck_eq_lo",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "7e269bf6fea8"
+    ]
+  },
+  {
+    "id": "52f0f693aa133306de1d",
+    "family": "deck_eq_mid",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "7e269bf6fea8"
+    ]
+  },
+  {
+    "id": "21dd497a3b6d7cf03a43",
+    "family": "deck_eq_mid",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "7e269bf6fea8"
+    ]
+  },
+  {
+    "id": "081b5aa2303a8bf806b7",
+    "family": "effect_bank_channel_assign",
+    "target": 0,
+    "slot": 1,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "64ec715c965b",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "1f9b3969079ddf03e8e5",
+    "family": "effect_bank_channel_assign",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "64ec715c965b",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "365b313c3f18f5b6540d",
+    "family": "effect_bank_channel_assign",
+    "target": 0,
+    "slot": 3,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "64ec715c965b",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "94d36f8b36267e2f0ec0",
+    "family": "effect_bank_channel_assign",
+    "target": 0,
+    "slot": 4,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "64ec715c965b",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "5bfd7d5df7b8e546bfb2",
+    "family": "effect_bank_channel_assign",
+    "target": 1,
+    "slot": 1,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "64ec715c965b",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "06538b64cf40fcddf25a",
+    "family": "effect_bank_channel_assign",
+    "target": 1,
+    "slot": 2,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "64ec715c965b",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "4cde1773fea07a372b5e",
+    "family": "effect_bank_channel_assign",
+    "target": 1,
+    "slot": 3,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "64ec715c965b",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "896b683824ea5cce64f9",
+    "family": "effect_bank_channel_assign",
+    "target": 1,
+    "slot": 4,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "64ec715c965b",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "3b5e44e67cd640687105",
+    "family": "effect_level_1_slot_enable",
+    "target": 0,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "c81c5ad5c1f00380ad6e",
+    "family": "effect_level_1_slot_enable",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "69a94a09426cd70b619c",
+    "family": "effect_level_1_slot_enable",
+    "target": 0,
+    "slot": 3,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "0fa35a0a3bfc79088acc",
+    "family": "effect_level_1_slot_enable",
+    "target": 0,
+    "slot": 3,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "d3834a7a9462a4287477",
+    "family": "effect_level_1_slot_enable",
+    "target": 1,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "1ca683461374dac97951",
+    "family": "effect_level_1_slot_enable",
+    "target": 1,
+    "slot": 3,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "1dedcf34a77ca385035e",
+    "family": "effect_level_1_slot_enable",
+    "target": 0,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "6bac9a3be5fd9afcfe2e",
+    "family": "effect_level_1_slot_enable",
+    "target": 0,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "9d943915db62e12a821d",
+    "family": "effect_level_1_slot_enable",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "419968d6a8da281f6223",
+    "family": "effect_level_1_slot_enable",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "be9aded76658d45ad114",
+    "family": "effect_level_1_slot_enable",
+    "target": 1,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "f0771213763620e7ed2f",
+    "family": "effect_level_1_slot_enable",
+    "target": 1,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "5d04993ce03d"
+    ]
+  },
+  {
+    "id": "0afe7622ddfda24044cf",
+    "family": "effect_level_1_slot_enable",
+    "target": 1,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "5d04993ce03d"
+    ]
+  },
+  {
+    "id": "fbae854a1670e76fa8a5",
+    "family": "effect_level_1_slot_enable",
+    "target": 0,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "9b4d9ddc0511fcbf290b",
+    "family": "effect_level_1_slot_enable",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "4bd9f34c4f78b4979b4f",
+    "family": "effect_level_1_slot_enable",
+    "target": 0,
+    "slot": 3,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b",
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "0e19636346b87df3d838",
+    "family": "effect_level_1_slot_enable",
+    "target": 1,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "f79dda14e308adf72b58",
+    "family": "effect_level_1_slot_enable",
+    "target": 1,
+    "slot": 3,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "0ef88885b7adfc346936",
+    "family": "effect_level_1_slot_enable",
+    "target": 1,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "70d2382e8995beae330e",
+    "family": "effect_level_1_slot_parameter_1",
+    "target": 0,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "5f701f067a573aadecdd",
+    "family": "effect_level_1_slot_parameter_1",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "989c7dd318b065a80b03",
+    "family": "effect_level_1_slot_parameter_1",
+    "target": 0,
+    "slot": 3,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "81974c3fb238",
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "adc7747ee3ab2d3d8193",
+    "family": "effect_level_1_slot_parameter_1",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "f5659a96950dbcb131f3",
+    "family": "effect_level_1_slot_parameter_1",
+    "target": 0,
+    "slot": 3,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "bea4f95f306eb69915d2",
+    "family": "effect_level_1_slot_parameter_1",
+    "target": 1,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "298465e6b0db",
+      "5d04993ce03d",
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "338ff7eae2adc22c6fbb",
+    "family": "effect_level_1_slot_parameter_1",
+    "target": 1,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "be8411c18de62edafb18",
+    "family": "effect_level_1_slot_parameter_1",
+    "target": 1,
+    "slot": 3,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "298465e6b0db",
+      "5d04993ce03d",
+      "81974c3fb238",
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "de51b3abf43c69292d3c",
+    "family": "effect_level_1_slot_parameter_1",
+    "target": 0,
+    "slot": 3,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "298465e6b0db"
+    ]
+  },
+  {
+    "id": "76047ec2527b288b1ed4",
+    "family": "effect_level_1_slot_parameter_1",
+    "target": 0,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "5c30813b1a5d72d2f99e",
+    "family": "effect_level_1_slot_parameter_1",
+    "target": 1,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "81974c3fb238"
+    ]
+  },
+  {
+    "id": "df272f25077d582b815a",
+    "family": "effect_level_1_slot_parameter_1",
+    "target": 1,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "5d04993ce03d"
+    ]
+  },
+  {
+    "id": "3f6e505101f42ce8d54d",
+    "family": "effect_scroll",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "c6ba0221c8495a06fb72",
+    "family": "effect_scroll",
+    "target": 1,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "5d04993ce03d"
+    ]
+  },
+  {
+    "id": "057a05126f0d84eabfe7",
+    "family": "effect_scroll",
+    "target": 0,
+    "slot": 1,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "1dac14b681e8be2094af",
+    "family": "effect_scroll",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "5d04993ce03d"
+    ]
+  },
+  {
+    "id": "f0b1df9790cdc7501c78",
+    "family": "effect_slot_enable",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "d4dfad68c7d6268ac6ee",
+    "family": "effect_slot_enable",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "92214e987deac0180f44",
+    "family": "effect_slot_enable",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "39e9d1b5f2ffeee0b51c",
+    "family": "effect_slot_enable",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "77cb224cfee38ac6617c",
+    "family": "effect_slot_enable",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "ab27210655eaf903898b",
+    "family": "effect_slot_enable",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "e13e66c6321bca311ddc",
+    "family": "effect_slot_enable",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "c0ebf5073ec3f320f86d",
+    "family": "effect_slot_enable",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "9242b065adb76bc02690",
+    "family": "effect_slot_enable",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "033b7ff949d63b56d3e6",
+    "family": "effect_slot_enable",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "5d04993ce03d"
+    ]
+  },
+  {
+    "id": "733c9e2e0b22571e94b6",
+    "family": "effect_slot_enable",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "5d04993ce03d"
+    ]
+  },
+  {
+    "id": "19886111ac5c82d49f4e",
+    "family": "effect_slot_parameter_1",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "9f6a0e11f46effc635fd",
+    "family": "effect_slot_parameter_1",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "81974c3fb238"
+    ]
+  },
+  {
+    "id": "ad145b400230654bcba1",
+    "family": "effect_slot_parameter_2",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "5d04993ce03d"
+    ]
+  },
+  {
+    "id": "1e87b1238fedc59dc61d",
+    "family": "effect_slot_parameter_2",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "9be32a56e4c51c670aa0",
+    "family": "effect_slot_parameter_3",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "298465e6b0db"
+    ]
+  },
+  {
+    "id": "ce0b1700e0257295b100",
+    "family": "effect_slot_parameter_3",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "14d702b871491947c4e6",
+    "family": "effect_slot_parameter_4",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "7d567b50c33e3907d776",
+    "family": "effect_slot_parameter_4",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "c66f3d097e67a00ddd9b",
+    "family": "effect_slot_parameter_5",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "5173ffca6ad920659a06",
+    "family": "effect_slot_parameter_5",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "cb04e3d73c055641b1ce",
+    "family": "layout_mode",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "fd91ae3d5d060b4524eb",
+    "family": "library_scroll",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Requires MIDI Learn",
+    "reason": "Capture the exact target and its independent response on Serato 5.0.0.1278.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "085d7d91be06a87f6d28",
+    "family": "library_scroll",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Requires MIDI Learn",
+    "reason": "Capture the exact target and its independent response on Serato 5.0.0.1278.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "fb8b09804c1e969cce83",
+    "family": "load_track",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "efcb25ffd01df49eff63",
+    "family": "load_track",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "4fd8050e39579601c05a",
+    "family": "load_track",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "741dc9526e83448fab06",
+    "family": "load_track",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "8b00d2ea6c23652f0ef7",
+    "family": "loop_length_half_double",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "d47d2e11d1fa89302191",
+    "family": "loop_length_half_double",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "950bbc48ff0f2913e7cf",
+    "family": "loop_length_half_double",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "57a0b786f0e4b653dfed",
+    "family": "loop_length_half_double",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "df34e56d69181d70a2c3",
+    "family": "loop_length_half_double",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "bca3f21451109986c32e",
+    "family": "loop_length_half_double",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "c9e70bca7616a2ef503d",
+    "family": "loop_length_half_double",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "2f60bbb909244b696b4d",
+    "family": "loop_length_half_double",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "e7a0dff72b30af99cb12",
+    "family": "midi_library_scroll",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "a07d6a11f9441eded4e5",
+    "family": "midi_library_scroll",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "81974c3fb238"
+    ]
+  },
+  {
+    "id": "8f26d843eb2c9b403563",
+    "family": "midi_library_scroll",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "f1b46a0041db9ca0cc98",
+    "family": "modifier_1",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "e90d608a924c"
+    ]
+  },
+  {
+    "id": "383d5ee0a9b3157e22f7",
+    "family": "modifier_1",
+    "target": null,
+    "slot": null,
+    "disposition": "Incomplete definition",
+    "reason": "The source does not establish a complete dispatch target for this variant.",
+    "sources": [
+      "cdf9c60ba1ef"
+    ]
+  },
+  {
+    "id": "1a7553e5621b80b3c559",
+    "family": "modifier_1",
+    "target": null,
+    "slot": null,
+    "disposition": "Incomplete definition",
+    "reason": "The source does not establish a complete dispatch target for this variant.",
+    "sources": [
+      "c593792af642"
+    ]
+  },
+  {
+    "id": "34193e93edbe8b7c0bae",
+    "family": "modifier_2",
+    "target": null,
+    "slot": null,
+    "disposition": "Retired after saved mismatch",
+    "reason": "Different input on Serato 5.0.0.1278; retain for future research, not active routing.",
+    "sources": [
+      "c593792af642"
+    ]
+  },
+  {
+    "id": "1b6fe0ddfe2cd77b6b74",
+    "family": "modifier_3",
+    "target": null,
+    "slot": null,
+    "disposition": "Retired after saved mismatch",
+    "reason": "Different input on Serato 5.0.0.1278; retain for future research, not active routing.",
+    "sources": [
+      "c593792af642"
+    ]
+  },
+  {
+    "id": "f9551434246327532bec",
+    "family": "multi_tab_flip",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "c593792af642"
+    ]
+  },
+  {
+    "id": "f32e7a8130a31c6a05ae",
+    "family": "multi_tab_flip",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "c593792af642"
+    ]
+  },
+  {
+    "id": "29374c335acfe8aa2057",
+    "family": "mute",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "865307978355",
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "cc23ca27e7dd4ca8b963",
+    "family": "mute",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "bac660bf8743a9b0c7fe",
+    "family": "per_deck_pitch_slider_pickup_position",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "d0fbfe4606560fdac732",
+    "family": "per_deck_pitch_slider_pickup_position",
+    "target": 0,
+    "slot": 2,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "298465e6b0db"
+    ]
+  },
+  {
+    "id": "3e66f4e5c814207060f0",
+    "family": "per_deck_pitch_slider_pickup_position",
+    "target": 1,
+    "slot": 2,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "a3a1715678fd57ba165c",
+    "family": "per_deck_pitch_slider_pickup_position",
+    "target": 1,
+    "slot": 2,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "298465e6b0db"
+    ]
+  },
+  {
+    "id": "691a4182a9bf089fb4a4",
+    "family": "per_deck_pitch_slider_pickup_position",
+    "target": 2,
+    "slot": 2,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db"
+    ]
+  },
+  {
+    "id": "ec2064fd277361457bc8",
+    "family": "per_deck_pitch_slider_pickup_position",
+    "target": 3,
+    "slot": 2,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db"
+    ]
+  },
+  {
+    "id": "81d5188896bc3fad2844",
+    "family": "pitch_bend_down",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "5e15772a00ffed7ed791",
+    "family": "pitch_bend_down",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "62e66d35712efe6b0b4c",
+    "family": "pitch_bend_down",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "a2c3f5fb4faf576400b1",
+    "family": "pitch_bend_down",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "d5d9eefe9b2264026420",
+    "family": "pitch_bend_up",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "11e0b619ecb11275df59",
+    "family": "pitch_bend_up",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "7b91d9487dfbd9779ef1",
+    "family": "pitch_bend_up",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "3e9ad4a8a8b878ce0e64",
+    "family": "pitch_bend_up",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "d15fb8cf284ae8952ef0",
+    "family": "pitch_slider",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "cad7ff189adb59022a1c",
+    "family": "pitch_slider",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "298465e6b0db",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "c3ab08c392dadf2eb318",
+    "family": "pitch_slider",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "4bdda8d69b009f31db0d",
+    "family": "pitch_slider",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "298465e6b0db",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "4178ee34926076a34dc6",
+    "family": "pitch_slider",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "c436729dbc7d50768ca3",
+    "family": "pitch_slider",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "ba141fb7c13e92e6c9fc",
+    "family": "platter_move",
+    "target": 1,
+    "slot": null,
+    "disposition": "Hardware Dependent",
+    "reason": "The source describes a hardware-specific input or gesture.",
+    "sources": [
+      "cdf9c60ba1ef"
+    ]
+  },
+  {
+    "id": "d078699d77bcb6a4b131",
+    "family": "platter_touch",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Hardware Dependent",
+    "reason": "The source describes a hardware-specific input or gesture.",
+    "sources": [
+      "cdf9c60ba1ef"
+    ]
+  },
+  {
+    "id": "3f6f83711a3be2b582f4",
+    "family": "play",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "bb8c5b7365eea5d53756",
+    "family": "play",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "c4aad3e1a482"
+    ]
+  },
+  {
+    "id": "bc1d519da7bf5160a6cb",
+    "family": "play",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "07cb912aa2f983068b4d",
+    "family": "play",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "32764388fcb902bea95c",
+    "family": "play",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "e90d608a924c"
+    ]
+  },
+  {
+    "id": "ddb6220079d6f0912aea",
+    "family": "play",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "c593792af642"
+    ]
+  },
+  {
+    "id": "0132cd55c654b622ce9b",
+    "family": "quantize",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "8381e4d5497e782481d3",
+    "family": "quantize",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "01ba978fdc368e54c4b2",
+    "family": "quantize",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "00751c63d0ec402fb280",
+    "family": "quantize",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "80b0ce89e412a3698147",
+    "family": "record_gain",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Retired after saved mismatch",
+    "reason": "Different input on Serato 5.0.0.1278; retain for future research, not active routing.",
+    "sources": [
+      "9e338f9e2cde"
+    ]
+  },
+  {
+    "id": "81dd43a7fee9597c9089",
+    "family": "reverse",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Conditional research",
+    "reason": "Retain the original case context for reference-build capture.",
+    "sources": [
+      "c593792af642"
+    ]
+  },
+  {
+    "id": "63e4341de00f2327792e",
+    "family": "sample_player_bank_select",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "4baaf3123a927171f125",
+    "family": "sample_player_bank_select",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "e68f8443f59bb34da770",
+    "family": "sample_player_bank_select",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "7831cbb36acf31444fdb",
+    "family": "sample_player_bank_select",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "8c9d6fcf012b"
+    ]
+  },
+  {
+    "id": "b484e063ed959132c9f3",
+    "family": "shift_loop",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "0febd8498cb14637ce59",
+    "family": "shift_loop",
+    "target": 2,
+    "slot": 1,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "f4d60510ecb2c92ff324",
+    "family": "shift_loop",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "b962248326a5a0b61bba",
+    "family": "shift_loop",
+    "target": 3,
+    "slot": 1,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "b65d76d4b9a2c35da4ef",
+    "family": "slip_mode",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "f152aa1b5562"
+    ]
+  },
+  {
+    "id": "2e20a4db21ddd7896695",
+    "family": "slot_reloop",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Incomplete definition",
+    "reason": "The source does not establish a complete dispatch target for this variant.",
+    "sources": [
+      "ee0ace87cf5a"
+    ]
+  },
+  {
+    "id": "96a71af4a4dfc5c90b77",
+    "family": "sync",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "c78ef5a72c873c02bba0",
+    "family": "sync",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "0cd0f926ccada922d453",
+    "family": "sync_off",
+    "target": 2,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "3f20e44dcd592c7985e1",
+    "family": "sync_off",
+    "target": 3,
+    "slot": 0,
+    "disposition": "Deck 3 or 4",
+    "reason": "Retained as research for a separate four-deck setup.",
+    "sources": [
+      "298465e6b0db",
+      "81974c3fb238",
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "1f90647553a336a8a870",
+    "family": "tab_library",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "456c35c97b9f5e4afad9",
+    "family": "toggle_library_mode",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "5f4df14521afd45a205d",
+    "family": "touch_seek",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Retired after saved mismatch",
+    "reason": "Different input on Serato 5.0.0.1278; retain for future research, not active routing.",
+    "sources": [
+      "7e269bf6fea8",
+      "cdf9c60ba1ef"
+    ]
+  },
+  {
+    "id": "94230ae3ff78973417c8",
+    "family": "touch_seek",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Retired after saved mismatch",
+    "reason": "Different input on Serato 5.0.0.1278; retain for future research, not active routing.",
+    "sources": [
+      "7e269bf6fea8"
+    ]
+  },
+  {
+    "id": "aaca4d207b37ed7fa681",
+    "family": "upfader",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "7e269bf6fea8"
+    ]
+  },
+  {
+    "id": "37bbb45df6869f017e80",
+    "family": "upfader",
+    "target": 1,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "7e269bf6fea8"
+    ]
+  },
+  {
+    "id": "1e0f83c198e02f1e252e",
+    "family": "widget_cycle",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Integrated experimentally",
+    "reason": "Observed standalone definition selected for the reference system.",
+    "sources": [
+      "a62764801f4e"
+    ]
+  },
+  {
+    "id": "f8b026926cc7bff7242e",
+    "family": "widget_mode",
+    "target": 0,
+    "slot": 3,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "ce3b4ec60418e5bda8e5",
+    "family": "widget_mode",
+    "target": 0,
+    "slot": 4,
+    "disposition": "Combined source",
+    "reason": "Capture the target independently before exporting a standalone input.",
+    "sources": [
+      "b2754c1173dc"
+    ]
+  },
+  {
+    "id": "e2e856aff4a8386de3bc",
+    "family": "zoom_level_adjust",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "7e269bf6fea8"
+    ]
+  },
+  {
+    "id": "1c079d82d2a8452c8e59",
+    "family": "zoom_level_adjust",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "7e269bf6fea8"
+    ]
+  },
+  {
+    "id": "caccb9ce81d9396a710e",
+    "family": "zoom_level_adjust",
+    "target": 0,
+    "slot": 0,
+    "disposition": "Existing-family alternative",
+    "reason": "Keep the installed input. This historical translation, target or MIDI encoding needs separate evidence.",
+    "sources": [
+      "7e269bf6fea8"
+    ]
+  }
+]

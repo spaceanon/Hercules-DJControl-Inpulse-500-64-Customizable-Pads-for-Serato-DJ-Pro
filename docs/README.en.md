@@ -10,19 +10,17 @@
 
 When updating, extract to a fresh folder and close the previous version before opening the new EXE. The app uses your existing Windows user's profiles and pad mappings.
 
-Select **Help** for the complete offline user guide. Reopen **Settings → Setup Wizard** anytime. The First-Time Setup Wizard checks prerequisites, reuses an imported library when possible, and prepares a validated copy of your saved mappings when needed. It asks before placing a new XML in Serato's MIDI folder. You can also copy the XML yourself. In **Serato Settings → MIDI**, enable the virtual **Inpulse Extended** port, leave **Enable Output Lighting** off, select the displayed preset, and click **Load**. The wizard checks the saved import automatically. If the autosave does not update, save a new copy in Serato and use **Advanced → Check Serato Saved Copy**. [Prepared preset, optional Beat Jump upgrade and restore](SERATO_PREPARED_PRESET.md)
+Select **Help** for the complete offline user guide. In **Settings → Setup Wizard**, choose **Prepare Full MIDI Library** or **Upgrade to Full MIDI Library**. Confirm **Place Preset in Serato** and click **Load** on the displayed preset in Serato. The wizard detects the saved import and shows up to 255 matching inputs. A fully matched v1.5.0 or v1.5.1 import can be reused. If the autosave does not update, save a new copy in Serato and use **Advanced → Check Serato Saved Copy**.
 
-## Optional experimental library
+## Run or build from source
 
-In **Settings → Setup Wizard → Advanced**, choose **Prepare Experimental Library**. The additive preset keeps the stable addresses and your saved inputs. Assign imported experimental inputs after accepting the first-use notice. Use **Test Function** or **Test Hold** and mark the result Verified after observing Serato if desired. **Next Experimental** selects the next row without sending MIDI. The full 220-input library is the default for new v1.4.0 setups. [Experimental setup and capture](SERATO_PREPARED_PRESET.md#optional-v130-experimental-library)
-
-Run these commands from the repository root with Windows x64, CPython 3.10, Node.js and the Windows .NET Framework C# compiler.
+Run from source or build the portable Windows x64 package with the existing CPython 3.10 `.venv`, Node.js and the Windows .NET Framework C# compiler.
 
 ```powershell
-py -3.10 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r docs/requirements-build.txt
-.\.venv\Scripts\python.exe src/app.py
+.\.venv\Scripts\python.exe app.py
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-The [build guide](BUILD.md) covers the test commands and output paths. See the [main English guide](../README.md) for all pad options, recovery steps, and file locations.
+The build creates `dist/1.5.2/Inpulse Extended/Inpulse Extended.exe` and `dist/Inpulse-Extended-1.5.2-portable-win-x64.zip`.
+
+See the [main English guide](README.md) for all pad options, recovery steps, and file locations.

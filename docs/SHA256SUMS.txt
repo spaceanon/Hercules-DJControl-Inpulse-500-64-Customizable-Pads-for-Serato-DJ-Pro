@@ -1,1 +1,1 @@
-c05d0a10974bf656425442a3d99b0d33798c639f0728330d669484c8765607a1  Inpulse-Extended-1.4.0-portable-win-x64.zip
+c7b6c2e85b049d21f47166437ef3b45746a3cbb5fb149fc4489d1ac038cc1d58  Inpulse-Extended-1.5.2-portable-win-x64.zip

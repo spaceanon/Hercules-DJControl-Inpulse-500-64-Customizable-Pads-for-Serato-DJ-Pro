@@ -17,19 +17,18 @@ Beim MIDI-Ausfall versucht die App eine Wiederverbindung. Weitere Versuche lasse
 
 Für ein Update das neue ZIP in einen frischen Ordner entpacken, die bisherige App beenden und die neue EXE starten. Profile und Pad-Belegungen liegen weiterhin im selben Ordner des Windows-Benutzerkontos.
 
-**Help** erklärt Bedienung und Fehlerbehebung. **Settings → Setup Wizard** prüft die Voraussetzungen und verwendet vorhandene gültige Bibliotheken. Bei Bedarf sichert der Assistent die Belegungen und bereitet ein neues Preset vor. Nach Freigabe legt er eine neue XML im Serato-MIDI-Ordner ab. Alternativ die XML selbst kopieren. In **Serato Settings → MIDI** den virtuellen Port aktivieren, **Enable Output Lighting** ausgeschaltet lassen und das angezeigte Preset mit **Load** laden. Der Assistent prüft die Übernahme automatisch. Unter **Advanced** stehen die Prüfung einer von Serato gespeicherten Kopie, die Erweiterung für kleine Beat-Jump-Größen und die Wiederherstellung bereit. [Setup und Wiederherstellung](SERATO_PREPARED_PRESET.md)
+
+Öffne **Settings → Setup Wizard** und wähle **Prepare Full MIDI Library** oder **Upgrade to Full MIDI Library**. Bestätige **Place Preset in Serato** und lade das angezeigte Preset über **Load** in Serato. Der Assistent erkennt die gespeicherte Übernahme automatisch. Er zählt bis zu 255 aktive MIDI-Eingänge. Eine bereits geladene v1.5.0- oder v1.5.1-Bibliothek kann bei vollständiger Übereinstimmung direkt weiterverwendet werden. **Help** erklärt Bedienung und Fehlerbehebung.
 
 ## Aus Quellcode starten und bauen
 
-Die Befehle im Hauptverzeichnis des Repositorys mit CPython 3.10 x64 ausführen. Die Anforderungen legen PySide6 Essentials 6.8.3 und PyInstaller 6.22.3 fest. Der Build nutzt den Windows-.NET-Framework-C#-Compiler für den Starter und Node.js für die Modustests.
+Die vorhandene Windows-x64-`.venv` mit CPython 3.10, PySide6 Essentials 6.8.3 und PyInstaller 6.22.3 verwenden. Der Build nutzt den Windows-.NET-Framework-C#-Compiler für den Starter und Node.js für die Modustests.
 
 ```powershell
-py -3.10 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r docs/requirements-build.txt
-.\.venv\Scripts\python.exe src/app.py
+.\.venv\Scripts\python.exe app.py
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-Der Build erzeugt `dist\1.4.0\Inpulse Extended\Inpulse Extended.exe` und `dist\Inpulse-Extended-1.4.0-portable-win-x64.zip`. Die EXE und ihren Ordner `_app` zusammenlassen. Profile und Diagnoseprotokoll liegen unter `%LOCALAPPDATA%\Inpulse Extended\`.
+Der Build erzeugt `dist\1.5.2\Inpulse Extended\Inpulse Extended.exe` und `dist\Inpulse-Extended-1.5.2-portable-win-x64.zip`. Die EXE und ihren Ordner `_app` zusammenlassen. Profile und Diagnoseprotokoll liegen unter `%LOCALAPPDATA%\Inpulse Extended\`.
 
-[Englische Hauptanleitung](../README.md) · [Hardwaretests](HARDWARE_TEST.md) · [Lizenzstatus](LICENSING.md)
+[Englische Hauptanleitung](README.md) · [Hardwaretests](HARDWARE_TEST.md) · [Lizenzstatus](LICENSING.md)

@@ -880,7 +880,7 @@ class PadMenuTests(unittest.TestCase):
             window.setup_after = 0
             window.refresh()
             self.assertIsNotNone(window.setup_dialog)
-            self.assertEqual(window.setup_dialog.heading.text(), "2. Place the validated preset")
+            self.assertEqual(window.setup_dialog.heading.text(), "2. Prepare the library")
             self.assertFalse(window.setup_actions["driver"].isVisible())
         self.assertEqual(self.path.read_text(encoding="utf-8"), '{"existing":true}')
 
@@ -889,7 +889,7 @@ class PadMenuTests(unittest.TestCase):
 
         window = self.window
         self.preset.write_text("<midi/>", encoding="utf-8")
-        export = create_prepared_preset(self.preset, self.preset.parent)
+        export = create_prepared_preset(self.preset, self.preset.parent, standard=True)
         window.service.default_preset.write_bytes(export.preset.read_bytes())
         self.assertTrue(window.select_prepared_preset(export.preset, export.manifest))
         window.service.handle_command("profile", self.saved_profile())
@@ -1118,14 +1118,14 @@ class PadMenuTests(unittest.TestCase):
         from prepared_preset import create_prepared_preset
 
         self.preset.write_text("<midi/>", encoding="utf-8")
-        result = create_prepared_preset(self.preset, self.preset.parent)
+        result = create_prepared_preset(self.preset, self.preset.parent, standard=True)
         autosave = self.preset.with_name("AUTO_SAVE.xml")
         update = Mock()
         setup = SetupWizard(self.window, autosave, self.window.export_folder,
                                      self.preset.parent, "", update, [str(result.manifest)])
         self.addCleanup(setup.close)
         self.assertIn("Waiting", setup.import_status.text())
-        self.assertEqual(setup.export, result)
+        self.assertIsNone(setup.export)
         autosave.write_bytes(result.preset.read_bytes())
         setup.refresh_autosave()
         self.assertEqual(setup.heading.text(), "Setup Complete")
@@ -1138,17 +1138,17 @@ class PadMenuTests(unittest.TestCase):
     def test_fresh_setup_builds_full_library_and_differentiates_standard_inputs(self):
         from library_dialog import saved_rows
         from prepared_dialog import SetupWizard
-        from prepared_functions import FX_SELECTION_RECIPES
-        from profiles import FX_SELECTION_FORMAT
+        from prepared_functions import STANDARD_RECIPES
+        from profiles import STANDARD_FORMAT
 
         self.preset.write_text("<midi/>", encoding="utf-8")
         auto = self.window.service.default_preset
         auto.write_bytes(self.preset.read_bytes())
         setup = SetupWizard(self.window, auto, self.window.export_folder, auto.parent, "", Mock())
         self.addCleanup(setup.close)
-        setup.refresh_autosave()
+        setup.prepare.click()
         result = setup.export
-        self.assertEqual((result.format, result.count), (FX_SELECTION_FORMAT, len(FX_SELECTION_RECIPES)))
+        self.assertEqual((result.format, result.count), (STANDARD_FORMAT, len(STANDARD_RECIPES)))
         self.assertEqual(setup.progress.value(), 0)
         self.assertEqual(auto.read_bytes(), self.preset.read_bytes())
         auto.write_bytes(result.preset.read_bytes())
@@ -1165,9 +1165,9 @@ class PadMenuTests(unittest.TestCase):
         self.assertIn("Imported", beat.title)
         self.assertFalse(beat.experimental)
         self.assertFalse(beat.verified)
-        self.assertIn("Experimental", probe.title)
+        self.assertIn("Hardware Verified", probe.title)
         self.assertTrue(probe.assignable)
-        self.assertEqual(sum(row.experimental for row in rows), 98)
+        self.assertEqual(sum(row.experimental and not row.hardware_verified for row in rows), 121)
 
     def test_fx_value_calibration_assigns_directly_without_verification(self):
         from PySide6.QtWidgets import QMessageBox
@@ -1230,24 +1230,24 @@ class PadMenuTests(unittest.TestCase):
         self.assertEqual(self.saved_profile().fx_selections, {})
         self.assertEqual(self.saved_profile().routes, {})
 
-    def test_setup_expansion_is_explicit_and_next_experimental_never_sends(self):
+    def test_setup_upgrade_is_explicit_and_next_experimental_never_sends(self):
         from prepared_dialog import SetupWizard
         from prepared_preset import create_prepared_preset
-        from profiles import FX_SELECTION_FORMAT
+        from profiles import STANDARD_FORMAT
 
         self.preset.write_text("<midi/>", encoding="utf-8")
-        export = create_prepared_preset(self.preset, self.window.export_folder)
+        export = create_prepared_preset(self.preset, self.window.export_folder, fx_selection=True)
         auto = self.window.service.default_preset
         auto.write_bytes(export.preset.read_bytes())
         activate = Mock(return_value=True)
         setup = SetupWizard(self.window, auto, self.window.export_folder, auto.parent, str(export.manifest), activate)
         self.addCleanup(setup.close)
-        self.assertEqual(setup.heading.text(), "Setup Complete")
+        self.assertEqual(setup.heading.text(), "2. Prepare the library")
         self.assertEqual(setup.export, export)
         activate.assert_not_called()
-        setup.upgrade.click()
+        setup.prepare.click()
         expanded = setup.export
-        self.assertEqual(expanded.format, FX_SELECTION_FORMAT)
+        self.assertEqual(expanded.format, STANDARD_FORMAT)
         self.assertGreater(expanded.count, export.count)
         self.assertEqual(auto.read_bytes(), export.preset.read_bytes())
         activate.assert_not_called()
@@ -1277,7 +1277,7 @@ class PadMenuTests(unittest.TestCase):
 
         source = self.preset
         source.write_text("<midi/>", encoding="utf-8")
-        export = create_prepared_preset(source, self.window.export_folder)
+        export = create_prepared_preset(source, self.window.export_folder, standard=True)
         serato = self.preset.parent / "_Serato_" / "MIDI" / "xml"
         serato.mkdir(parents=True)
         autosave = serato / "AUTO_SAVE.xml"
@@ -1288,6 +1288,7 @@ class PadMenuTests(unittest.TestCase):
             "prepared_dialog.QMessageBox.question", side_effect=[QMessageBox.StandardButton.No, QMessageBox.StandardButton.Yes]
         ) as question:
             wizard = SetupWizard(self.window, autosave, self.window.export_folder, serato, "", activate)
+            wizard.show_export(export)
             wizard.place_preset()
             self.assertTrue(wizard.manual_copy)
             self.assertEqual(set(serato.iterdir()), {autosave})

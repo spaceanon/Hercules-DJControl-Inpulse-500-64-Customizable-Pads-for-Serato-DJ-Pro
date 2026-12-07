@@ -8,11 +8,11 @@ using System.Security.Cryptography.X509Certificates;
 using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Inpulse Extended")]
-[assembly: AssemblyProduct("Inpulse Extended – First Public Beta")]
+[assembly: AssemblyProduct("Inpulse Extended – Local MIDI Library Expansion")]
 [assembly: AssemblyDescription("Independent community project")]
-[assembly: AssemblyVersion("1.4.0.0")]
-[assembly: AssemblyFileVersion("1.4.0.0")]
-[assembly: AssemblyInformationalVersion("1.4.0")]
+[assembly: AssemblyVersion("1.5.2.0")]
+[assembly: AssemblyFileVersion("1.5.2.0")]
+[assembly: AssemblyInformationalVersion("1.5.2")]
 
 internal static class PortableLauncher
 {

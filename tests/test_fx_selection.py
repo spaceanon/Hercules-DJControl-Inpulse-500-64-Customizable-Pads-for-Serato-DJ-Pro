@@ -5,13 +5,14 @@ import unittest
 from unittest.mock import Mock, call
 from xml.etree import ElementTree as ET
 
-from midi_address import fx_selection_key, route_address
+from midi_address import fx_selection_key, route_address, route_key
 from midi_output import PadMidiOutput
-from prepared_functions import FX_SELECTION_PROBES, RELATIVE
-from prepared_preset import create_prepared_preset, snapshot_differences
-from profiles import FX_SELECTION_FORMAT, Profile, fx_selection_signature, read_assignments, save_profiles, load_profiles
+from prepared_functions import BINARY_OFFSET, FX_INVESTIGATION_PROBES, FX_SELECTION_PROBES, RELATIVE
+from prepared_preset import create_prepared_preset, snapshot_differences, verify_export
+from profiles import (FX_INVESTIGATION_FORMAT, FX_SELECTION_FORMAT, Profile, fx_selection_signature, load_profiles,
+                      read_assignments, save_profiles)
 from service import Service
-from .test_extended_library import MANUAL
+from test_extended_library import MANUAL
 
 
 class FxSelectionTests(unittest.TestCase):
@@ -59,6 +60,62 @@ class FxSelectionTests(unittest.TestCase):
         worker.read_preset()
         return worker, backend.open_output.return_value.send
 
+    def investigation(self):
+        full = create_prepared_preset(self.autosave, self.folder / "full", self.experimental, fx_selection=True)
+        self.autosave.write_bytes(full.preset.read_bytes())
+        other = self.folder / "Reserved.xml"
+        other.write_bytes(b'<midi><control channel="12" event_type="Control Change" control="29"/></midi>')
+        out = create_prepared_preset(self.autosave, self.folder / "investigation", full, fx_investigation=True,
+                                     collision_sources=(other,), reserved_routes=(route_key(12, 30, True),))
+        return full, out
+
+    def test_investigation_preserves_all_220_controls_and_reserves_probe_addresses(self):
+        full, out = self.investigation()
+        self.assertEqual(out.format, FX_INVESTIGATION_FORMAT)
+        self.assertEqual(verify_export(out.preset, out.manifest), 236)
+        self.assertEqual(out.backup.read_bytes(), self.autosave.read_bytes())
+        before = read_assignments(self.autosave, full.manifest, snapshot=True)
+        after = read_assignments(out.preset, out.manifest)
+        self.assertEqual({key: after[key] for key in before}, before)
+        added = {key: after[key].prepared for key in after.keys() - before.keys()}
+        self.assertEqual({row.id for row in added.values()}, FX_INVESTIGATION_PROBES.keys())
+        self.assertTrue(all(row.experimental for row in added.values()))
+        self.assertFalse({route_key(12, cc, True) for cc in (29, 30)} & added.keys())
+        self.assertEqual({(row.target, row.slot, row.data_type, row.value) for row in added.values()},
+                         {(unit, slot, kind, value) for unit in (0, 1) for slot in (2, 3)
+                          for kind, value in (("Absolute 7", 0), (RELATIVE, 1), (RELATIVE, 127))}
+                         | {(unit, 0, BINARY_OFFSET, value) for unit in (0, 1) for value in (63, 65)})
+        with self.assertRaisesRegex(ValueError, "all 220 existing library inputs"):
+            create_prepared_preset(self.experimental.preset, self.folder / "incomplete", self.experimental,
+                                   fx_investigation=True)
+
+    def test_new_fx_probe_tests_send_single_values_and_expose_only_effect_calibration(self):
+        from library_dialog import saved_rows
+
+        _, out = self.investigation()
+        self.autosave.write_bytes(out.preset.read_bytes())
+        worker, send = self.worker(out)
+        library = {row.route[0]: row for row in saved_rows(worker.status) if row.route}
+        for key, row in worker.status.assignments.items():
+            recipe = row.prepared
+            if not recipe or recipe.id not in FX_INVESTIGATION_PROBES and not recipe.variable_fx:
+                continue
+            channel, controller, _ = route_address(key)
+            route = key, row.signature
+            with self.subTest(recipe=recipe.id):
+                self.assertEqual(library[key].fx_calibratable, recipe.identifier == "effect_scroll" and recipe.variable_fx)
+                worker.test_function(route)
+                send.assert_called_once_with(("control_change", {"channel": channel - 1, "control": controller,
+                                                                  "value": recipe.value}))
+                send.reset_mock()
+                worker.handle_command("test_fx_value", (route, 48))
+                if recipe.variable_fx:
+                    send.assert_called_once_with(("control_change", {"channel": channel - 1, "control": controller,
+                                                                      "value": 48}))
+                else:
+                    send.assert_not_called()
+                send.reset_mock()
+
     def test_explicit_value_and_relative_tests_send_one_cc_and_keep_baseline_values(self):
         out = create_prepared_preset(self.autosave, self.folder / "new", self.experimental, fx_selection=True)
         self.autosave.write_bytes(out.preset.read_bytes())
@@ -92,6 +149,9 @@ class FxSelectionTests(unittest.TestCase):
             send.assert_not_called()
             self.assertIsNone(worker.status.tested_fx)
             worker.test_function((key, row.signature))
+            if row.prepared.retired:
+                send.assert_not_called()
+                continue
             channel, controller, _ = route_address(key)
             send.assert_called_once_with(("control_change", {"channel": channel - 1, "control": controller,
                                                               "value": row.prepared.value}))

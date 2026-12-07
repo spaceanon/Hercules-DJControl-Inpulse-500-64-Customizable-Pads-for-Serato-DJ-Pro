@@ -295,7 +295,7 @@ class PreparedPresetTests(unittest.TestCase):
             self.assertFalse(worker.output.pending)
 
     def test_packaged_template_is_deterministic_and_has_only_reference_feedback(self):
-        template = Path(__file__).resolve().parents[1] / "mappings" / PRESET_NAME
+        template = Path(__file__).with_name(PRESET_NAME)
         self.assertEqual(template.read_bytes(), standalone_preset())
         root = ET.fromstring(standalone_preset())
         self.assertEqual(len(root.findall("control")), len(RECIPES))

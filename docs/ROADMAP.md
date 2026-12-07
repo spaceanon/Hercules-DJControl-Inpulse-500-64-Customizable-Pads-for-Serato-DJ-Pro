@@ -1,9 +1,31 @@
 # Inpulse Extended roadmap
 
-## v1.4.0
+## v1.5.2 follow-up
 
-- [x] Stage the Windows x64 source tree with separate source, tests, mappings, assets, screenshots, docs and licenses.
-- [ ] Finish the [hardware validation](HARDWARE_TEST.md) and the [third-party license review](RELEASE_LICENSE_REVIEW.md).
+- Verify the new Windows build, real setup wizard completion, and remaining experimental inputs on hardware.
+- Keep the five retired expansion inputs in research only; reconsider only with exact current-build evidence.
+- Resolve licensing before public distribution.
+
+## v1.5.1 follow-up
+
+- Obtain the Serato-saved copy from the reported 259-of-264 import and inspect the exact unmatched definitions. Complete physical verification of the full library.
+- Resolve licensing before public distribution.
+
+## v1.5.0 MIDI expansion
+
+- [x] Add source-pinned probes, reserve the retired FX addresses, and surface MIDI Learn targets and disposition evidence.
+- [ ] Confirm the reference-build import and practical behavior of the 28 additions. Measure direct FX, Depth and Beat Multiplier separately.
+- [ ] Preserve the 442 output variants for future feedback research. Macro sequencing, additional pad gestures and dynamic LEDs are later work. [Expansion scope](SERATO_MIDI_EXPANSION.md)
+
+## Serato MIDI discovery
+
+- [x] Inventory readable installation resources, validate the active MIDI baseline, and collect original public and officially documented MIDI evidence. [Catalog and results](SERATO_MIDI_DISCOVERY.md)
+- [ ] Capture ordinary, secondary and tertiary MIDI Learn in a separate preset. Compare definitions and verify one function cohort at a time against the pinned baseline. [Integration plan](SERATO_MIDI_DISCOVERY.md#integration-plan)
+
+## v1.4.1 local FX investigation
+
+- [ ] Load the separate 236-input preset. Measure the relative and absolute `effect_scroll` targets at XML slots 2 and 3 on both FX Units, using the first visible effect as the reference.
+- [ ] Capture ordinary MIDI Learn for each dropdown and the Beats controls. Confirm repeatable direct effect and beat values, independent slot calibration, and one-step Beats changes. [Test matrix](SERATO_FX_SLOT_INVESTIGATION.md)
 
 ## v1.3.0
 
@@ -99,3 +121,4 @@
 - [ ] Complete the combined Serato, controller and loopMIDI checks in [Hardware validation](HARDWARE_TEST.md).
 - [ ] Resolve the earlier access violation on a reproducible hardware run if it recurs.
 - [ ] Resolve the [licensing and runtime-filter questions](LICENSING.md) and obtain explicit owner approval before any public release.
+

@@ -35,6 +35,10 @@ class LibraryRow:
     fx_route: tuple | None = None
     fx_value: int | None = None
     experimental: bool = False
+    fx_calibratable: bool = False
+    holdable: bool = False
+    hardware_verified: bool = False
+    step_values: tuple = ()
 
 
 def saved_rows(state, is_verified=lambda _: False, is_captured=lambda _: False, fx_selections=None):
@@ -53,8 +57,11 @@ def saved_rows(state, is_verified=lambda _: False, is_captured=lambda _: False, 
         fx_route = None
         fx_value = None
         recipe = assignment.prepared
+        if recipe and recipe.retired:
+            continue
+        hardware_verified = bool(live and recipe and recipe.hardware_verified)
         experimental = captured or bool(recipe and recipe.experimental)
-        if recipe and recipe.absolute_fx:
+        if recipe and (recipe.adjustable_cc or recipe.step_values):
             parts = fx_selection_parts(note)
             anchor = parts[0] if parts else note
             fx_route = anchor, (available[anchor] if parts else assignment).signature
@@ -75,6 +82,8 @@ def saved_rows(state, is_verified=lambda _: False, is_captured=lambda _: False, 
                     reason = "Wait for a readable Serato MIDI snapshot."
                 else:
                     reason = "The current Serato snapshot has no matching input at this address."
+            elif hardware_verified:
+                status = " · Hardware Verified"
             elif verified:
                 status = " · Verified"
             elif experimental:
@@ -83,27 +92,35 @@ def saved_rows(state, is_verified=lambda _: False, is_captured=lambda _: False, 
                 status = " · Imported"
         elif captured:
             status = " · Verified" if verified else " · Experimental (Learned)"
+        cc_detail = (f" · CC {recipe.value} on press, {recipe.release_value} on release" if recipe and recipe.release_value is not None
+                     else f" · Press sends {recipe.value} once" if recipe and recipe.cc else " · Note On on press, Note Off on release")
+        slots = (frozenset({recipe.slot}) if recipe and recipe.identifier == "effect_scroll" and recipe.slot else
+                 frozenset(fn.slot for fn in assignment.functions if fn.slot is not None))
         rows.append(LibraryRow(
-            assignment.label + (f" · Slot {recipe.slot + 1}" if recipe and recipe.identifier == "effect_scroll" else "") + status,
+            assignment.label + status,
             tuple(dict.fromkeys(fn.category for fn in assignment.functions)),
             "\n".join(fn.details for fn in assignment.functions)
             + f"\nSaved input · {address_label(note)}"
-            + (f" · Press sends {assignment.prepared.value} once" if assignment.prepared and assignment.prepared.cc else
-               " · Note On on press, Note Off on release")
-            + ("\nImported input matches the export." if prepared and live is not None else "")
+            + cc_detail
+            + ("\nSaved input matches the local capture." if recipe and recipe.id.startswith("learned/") and live is not None else
+               "\nImported input matches the export." if prepared and live is not None else "")
             + (f"\n{reason}" if reason else ""),
             frozenset(fn.deck for fn in assignment.functions if fn.deck is not None),
-            frozenset(fn.slot for fn in assignment.functions if fn.slot is not None),
+            slots,
             (note, assignment.signature),
             prepared,
             verified,
             live is not None and live.library_ready,
-            live is not None,
+            live is not None and live.routable,
             reason,
             captured,
             fx_route,
             fx_value,
             experimental,
+            bool(recipe and recipe.absolute_fx),
+            not route_address(note)[2] or bool(recipe and recipe.release_value is not None),
+            hardware_verified,
+            recipe.step_values if recipe else (),
         ))
     for key, record in (fx_selections or {}).items():
         note = int(key)
@@ -113,7 +130,7 @@ def saved_rows(state, is_verified=lambda _: False, is_captured=lambda _: False, 
             rows.append(LibraryRow(f'Select FX · {record["name"]} · Unavailable', ("Effects",),
                                    f"{address_label(anchor)} · CC value {value}\n{reason}", frozenset(), frozenset(),
                                    (note, record["input"]), prepared=True, blocked_reason=reason,
-                                   fx_route=(anchor, record["input"]), fx_value=value))
+                                   fx_route=(anchor, record["input"]), fx_value=value, fx_calibratable=True))
     return rows
 
 
@@ -131,7 +148,7 @@ def reference_rows():
 class FunctionLibraryDialog(QDialog):
     def __init__(self, parent, pad, state, assign, learn, prepare, is_verified, mark_verified, test,
                  *, is_captured=lambda _: False, capture=None, learn_unknown=None, fx_selections=lambda: {},
-                 test_fx=None, save_fx=None, remove_fx=None):
+                 test_fx=None, save_fx=None, remove_fx=None, assign_value=None, research=None):
         super().__init__(parent)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         self.setAttribute(Qt.WidgetAttribute.WA_AlwaysShowToolTips)
@@ -147,6 +164,7 @@ class FunctionLibraryDialog(QDialog):
         self.send_fx = test_fx
         self.save_fx = save_fx
         self.remove_fx = remove_fx
+        self.assign_value = assign_value
         self.fx_row = None
         self.capture_notice = ""
         self.snapshot = state
@@ -217,6 +235,10 @@ class FunctionLibraryDialog(QDialog):
             learn_unknown_button.setToolTip("Find a free native note and open MIDI Learn for an undocumented function.")
             learn_unknown_button.clicked.connect(lambda: (self.close(), learn_unknown()))
             test_buttons.addWidget(learn_unknown_button)
+        if research is not None:
+            research_button = QPushButton("MIDI Research…")
+            research_button.clicked.connect(research)
+            test_buttons.addWidget(research_button)
         test_buttons.addStretch()
         layout.addLayout(test_buttons)
         self.fx_controls = QWidget()
@@ -232,7 +254,20 @@ class FunctionLibraryDialog(QDialog):
         self.store_fx.clicked.connect(self.save_fx_value)
         self.delete_fx = QPushButton("Remove FX Selection…")
         self.delete_fx.clicked.connect(self.remove_fx_value)
-        for control in (QLabel("FX CC value"), self.fx_value, self.test_fx, self.store_fx, self.delete_fx):
+        self.value_label = QLabel("CC value")
+        for control in (self.value_label, self.fx_value):
+            fx_controls.addWidget(control)
+        self.value_shortcuts = []
+        for label, value in (("Min", 0), ("Center", 64), ("Max", 127)):
+            shortcut = QPushButton(label)
+            shortcut.clicked.connect(lambda _checked=False, v=value: self.fx_value.setValue(v))
+            fx_controls.addWidget(shortcut)
+            self.value_shortcuts.append(shortcut)
+        self.direction = QComboBox()
+        self.direction.addItems(["Increase", "Decrease"])
+        self.direction.currentIndexChanged.connect(self.update_details)
+        fx_controls.addWidget(self.direction)
+        for control in (self.test_fx, self.store_fx, self.delete_fx):
             fx_controls.addWidget(control)
         fx_controls.addStretch()
         layout.addWidget(self.fx_controls)
@@ -250,6 +285,12 @@ class FunctionLibraryDialog(QDialog):
     def update_snapshot(self, state):
         self.snapshot = state
         self.bindings = saved_rows(state, self.is_verified, self.is_captured, self.fx_selections())
+        selected_category = self.category.currentText()
+        categories = sorted(set(CATALOG["categories"]) | {category for row in self.bindings for category in row.category})
+        with QSignalBlocker(self.category):
+            self.category.clear()
+            self.category.addItems(["All categories", *categories])
+            self.category.setCurrentIndex(max(0, self.category.findText(selected_category)))
         value = self.slot.currentData()
         with QSignalBlocker(self.slot):
             self.slot.clear()
@@ -309,11 +350,11 @@ class FunctionLibraryDialog(QDialog):
             test_reason = "Connect the virtual MIDI output port before testing."
         self.test.setEnabled(not test_reason)
         self.test.setToolTip(test_reason or "Send one MIDI test to Serato. Use disposable tracks for playback or cue changes.")
-        self.test_hold.setEnabled(not test_reason and not route_address(row.route[0])[2])
-        self.next_test.setEnabled(any(candidate.testable and candidate.experimental and not candidate.verified
+        self.test_hold.setEnabled(bool(row and row.holdable and not test_reason))
+        self.next_test.setEnabled(any(candidate.testable and candidate.experimental and not candidate.verified and not candidate.hardware_verified
                                       for candidate in self.shown_rows))
         self.save_learned.setVisible(bool(self.capture and row and row.testable and not row.prepared))
-        self.verify_button.setVisible(bool(row and (row.prepared or row.captured) and row.testable))
+        self.verify_button.setVisible(bool(row and (row.prepared or row.captured) and row.testable and not row.hardware_verified))
         self.verify_button.setEnabled(bool(row and (row.verified or row.route == self.snapshot.tested_route)))
         self.verify_button.setText("Clear Verification" if row and row.verified else "Mark Verified")
         self.verify_button.setToolTip("Mark verified only after observing the expected response in Serato."
@@ -326,19 +367,31 @@ class FunctionLibraryDialog(QDialog):
         if selection is None:
             self.fx_row = None
             return
-        calibrated = fx_selection_parts(selection) is not None
+        calibrated = row.fx_calibratable and fx_selection_parts(selection) is not None
         if selection != self.fx_row:
             self.fx_row = selection
             with QSignalBlocker(self.fx_value):
                 self.fx_value.setValue(row.fx_value)
-        value = self.fx_value.value()
+            if row.step_values:
+                with QSignalBlocker(self.direction):
+                    self.direction.setCurrentIndex(row.step_values.index(row.fx_value))
+        self.direction.setVisible(bool(row.step_values))
+        self.direction.setEnabled(row.testable)
+        self.fx_value.setVisible(not row.step_values)
+        self.value_label.setVisible(not row.step_values)
+        for shortcut in self.value_shortcuts:
+            shortcut.setVisible(not row.step_values)
+            shortcut.setEnabled(row.testable)
+        value = self.selected_value(row)
         self.fx_value.setEnabled(row.testable)
+        self.test_fx.setText("Test FX Value" if row.fx_calibratable else "Test Step" if row.step_values else "Test CC Value")
         self.test_fx.setEnabled(not test_reason)
         self.test_fx.setToolTip(test_reason or f"Send value {value} once on {address_label(row.fx_route[0])}.")
         rename_only = calibrated and value == row.fx_value
         tested = row.testable and self.snapshot.tested_fx == (*row.fx_route, value)
+        self.store_fx.setVisible(row.fx_calibratable)
         self.store_fx.setText("Edit FX Selection…" if calibrated else "Save FX Selection…")
-        self.store_fx.setEnabled(bool(self.save_fx and (rename_only or tested)))
+        self.store_fx.setEnabled(bool(row.fx_calibratable and self.save_fx and (rename_only or tested)))
         self.store_fx.setToolTip("Save the effect name and value locally." if self.store_fx.isEnabled() else
                                  "Use Test FX Value and observe the selected effect before saving.")
         self.delete_fx.setVisible(bool(calibrated and self.remove_fx))
@@ -348,7 +401,10 @@ class FunctionLibraryDialog(QDialog):
         if row and row.fx_route and self.test_fx.isEnabled():
             self.capture_notice = ""
             self.result.setText("Sending FX value…")
-            self.send_fx(row.fx_route, self.fx_value.value())
+            self.send_fx(row.fx_route, self.selected_value(row))
+
+    def selected_value(self, row):
+        return row.step_values[self.direction.currentIndex()] if row.step_values else self.fx_value.value()
 
     def save_fx_value(self):
         row = self.selected()
@@ -379,7 +435,7 @@ class FunctionLibraryDialog(QDialog):
         indices = tuple(range(index, len(self.shown_rows))) + tuple(range(index))
         next_index = next((i for i in indices if self.shown_rows[i].testable
                            and self.shown_rows[i].experimental
-                           and not self.shown_rows[i].verified), None)
+                           and not self.shown_rows[i].verified and not self.shown_rows[i].hardware_verified), None)
         if next_index is not None:
             self.entries.setCurrentRow(next_index)
 
@@ -392,5 +448,8 @@ class FunctionLibraryDialog(QDialog):
 
     def choose(self):
         row = self.selected()
-        if row and row.assignable and self.assign_route(row.route):
-            self.accept()
+        if row and row.assignable:
+            assign_value = self.assign_value and row.fx_route and not row.fx_calibratable
+            applied = self.assign_value(row.fx_route, self.selected_value(row)) if assign_value else self.assign_route(row.route)
+            if applied:
+                self.accept()

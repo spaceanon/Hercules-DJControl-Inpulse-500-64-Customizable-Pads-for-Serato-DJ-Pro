@@ -152,11 +152,11 @@ class ExtendedLibraryTests(unittest.TestCase):
                          ("beat_jump", "forward", "Experimental"))
 
     def test_shipped_candidate_manifest_tracks_template(self):
-        payload = json.loads((Path(__file__).resolve().parents[1] / "mappings" / "serato_midi_candidates.json").read_text(encoding="utf-8"))
+        payload = json.loads(Path(__file__).with_name("serato_midi_candidates.json").read_text(encoding="utf-8"))
         expected = json.loads(json.dumps([*prepared_entries(), *pending_entries()]))
         self.assertEqual(payload["candidates"], expected)
         self.assertEqual(len({entry["id"] for entry in expected}), len(expected))
-        self.assertEqual((Path(__file__).resolve().parents[1] / "mappings" / EXPERIMENTAL_NAME).read_bytes(),
+        self.assertEqual(Path(__file__).with_name(EXPERIMENTAL_NAME).read_bytes(),
                          standalone_preset(experimental=True))
 
 

@@ -20,7 +20,6 @@ from PySide6.QtWidgets import (
 )
 
 from app_icon import application_icon
-from app_paths import ASSETS_DIR, PROJECT_ROOT
 from help_dialog import HelpDialog, MAIN_HELP
 from library_dialog import FunctionLibraryDialog
 from loopmidi import DOWNLOAD_URL
@@ -28,11 +27,13 @@ from midi_address import address_label, fx_selection_key, fx_selection_parts
 from pad_management import PAD_FIELDS, Clipboard, bank_pads, deck_pads, mapping_fields
 from profiles import (
     COLORS, DEFAULT_PORT, HOLD_STEP_MS, MAX_HOLD_MS, MIN_HOLD_MS, PAD_TO_NOTE, PALETTE,
-    data_dir, file_revision, fx_selection_signature, load_profiles, pad_key, prepare_clear_preset, read_preset_xml,
+    cc_value_record, data_dir, file_revision, fx_selection_signature, load_profiles, pad_key, prepare_clear_preset, read_preset_xml,
     save_profiles,
 )
 from prepared_dialog import SetupWizard, library_imported
 from prepared_preset import nearby_manifests, scan_presets
+from research_capture import captured_files
+from research_dialog import ResearchDialog
 from serato_candidates import capture_note
 from service import Service
 from windows_prerequisites import HERCULES_URL, SERATO_URL, check_settings_writable, setup_status
@@ -40,8 +41,8 @@ from windows_shell import explorer_tray_available, set_process_app_id, tray_regi
 from windows_startup import launch_command, read_startup_command, set_startup_command
 
 
-VERSION = "1.4.0"
-RELEASE = "First Public Beta"
+VERSION = "1.5.2"
+RELEASE = "Full MIDI Function Library"
 SHUTDOWN_TIMEOUT = 30
 LOG = logging.getLogger("inpulse")
 MODE_NAMES = {9: "HOT CUE", 10: "LOOP", 11: "SLICER", 12: "SAMPLER"}
@@ -122,7 +123,7 @@ QScrollBar::handle { background: #7d8ba5; border-radius: 4px; min-height: 22px; 
 QScrollBar::handle:hover { background: #b7c9e8; }
 QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
 QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
-""".replace("@assets@", ASSETS_DIR.as_posix())
+""".replace("@assets@", Path(__file__).with_name("assets").resolve().as_posix())
 
 
 def add_action(menu, title, tip, callback):
@@ -154,7 +155,9 @@ class Window(QMainWindow):
         self.offered_setup = False
         self.setup_after = monotonic() + 3
         self.setup_dialog = self.assign_dialog = self.library_dialog = None
-        self.export_folder = PROJECT_ROOT / "MIDI Exports"
+        self.research_dialog = None
+        project = Path(sys.executable).resolve().parent.parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
+        self.export_folder = project / "MIDI Exports"
         self.pending_learn = {}
         self.mapping_clipboard = None
         self.selected_pads = set()
@@ -164,7 +167,7 @@ class Window(QMainWindow):
         known = [profile.prepared_manifest for profile in profiles.values()]
         known.extend(self.preferences.value(f"setup/{name.encode().hex()}/pending_manifest", "", type=str)
                      for name in profiles)
-        self.service = Service(profiles[active], nearby_manifests(self.export_folder, known))
+        self.service = Service(profiles[active], nearby_manifests(self.export_folder, known), self.learned_folder)
         self.setWindowTitle(f"Inpulse Extended {VERSION}")
         icon = QApplication.windowIcon()
         self.setWindowIcon(application_icon() if icon.isNull() else icon)
@@ -600,7 +603,8 @@ class Window(QMainWindow):
                                for path in (profile.preset,
                                             str(Path(profile.prepared_manifest).with_suffix(".xml"))
                                             if profile.prepared_manifest else "") if path),
-            reserved_routes=tuple(route[0] for profile in self.profiles.values() for route in profile.routes.values()),
+            reserved_routes=(*[route[0] for profile in self.profiles.values() for route in profile.routes.values()],
+                             *[record["key"] for _, record in captured_files(self.learned_folder)]),
         )
         wizard.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
 
@@ -649,7 +653,7 @@ class Window(QMainWindow):
             return
         ready = all(checked) and state.loopmidi_running and state.midi_ready and self.service.default_preset.parent.is_dir()
         completed_key = self.setup_key("completed")
-        if ready and library_imported(self.library_state()):
+        if ready and library_imported(self.library_state(), current=True):
             self.offered_setup = True
             if not self.preferences.value(completed_key, False, type=bool):
                 self.save_preference(completed_key, True)
@@ -745,9 +749,28 @@ class Window(QMainWindow):
             fx_selections=lambda: self.draft.fx_selections,
             test_fx=lambda route, value: self.service.command("test_fx_value", (route, value)),
             save_fx=self.save_fx_selection, remove_fx=self.remove_fx_selection,
+            assign_value=lambda route, value: self.set_cc_mapping(pad, route, value), research=self.show_research,
         )
         dialog.finished.connect(lambda: setattr(self, "library_dialog", None))
         dialog.show()
+
+    def show_research(self):
+        if self.research_dialog is None:
+            self.research_dialog = ResearchDialog(self)
+            self.research_dialog.finished.connect(lambda: setattr(self, "research_dialog", None))
+        self.research_dialog.show()
+        self.research_dialog.raise_()
+
+    def research_reservations(self):
+        state = self.library_state()
+        paths = [*self.service.default_preset.parent.glob("*.xml")]
+        if state.snapshot_path:
+            paths.append(Path(state.snapshot_path))
+        paths.extend(Path(profile.preset) for profile in self.profiles.values() if profile.preset)
+        known = (*self.service.known_manifests, *(p.prepared_manifest for p in self.profiles.values()))
+        paths.extend(path.with_suffix(".xml") for path in nearby_manifests(self.export_folder, known))
+        routes = [route[0] for profile in self.profiles.values() for route in profile.routes.values()]
+        return tuple(paths), tuple(routes)
 
     def save_fx_selection(self, route, value, previous):
         key = fx_selection_key(route[0], value)
@@ -1157,6 +1180,16 @@ class Window(QMainWindow):
             return False
         return self.save_pad_settings(**mapping_fields(self.draft, {pad: route}))
 
+    def set_cc_mapping(self, pad, route, value):
+        if not self.mapping_available(route):
+            return False
+        anchor = self.library_state().assignments[route[0]]
+        try:
+            key, row = cc_value_record(route[0], anchor, value)
+        except ValueError:
+            return False
+        return self.save_pad_settings(**mapping_fields(self.draft, {pad: (key, row.signature)}))
+
     def reset_pad(self, pad):
         key = pad_key(pad)
         defaults = {}
@@ -1248,6 +1281,8 @@ class Window(QMainWindow):
     def select_profile(self, name):
         if name == self.active:
             return
+        if self.research_dialog is not None:
+            self.research_dialog.close()
         if self.save() and self.persist(name, self.profiles):
             self.load_profile(self.profiles[name])
         else:
@@ -1439,6 +1474,8 @@ class Window(QMainWindow):
             self.timer.stop()
             if self.setup_dialog is not None:
                 self.setup_dialog.close()
+            if self.research_dialog is not None:
+                self.research_dialog.close()
             self.tray.hide()
             event.accept()
             self.finished.emit()

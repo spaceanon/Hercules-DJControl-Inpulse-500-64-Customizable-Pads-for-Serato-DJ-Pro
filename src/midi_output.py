@@ -61,34 +61,41 @@ class PadMidiOutput:
 
     def tap(self, pad):
         notes = self.pending.get(self.selected, {})
-        if not self.connected or pad in notes or PAD_TO_NOTE[pad] in notes.values():
+        if not self.connected or pad in notes or self.holds(PAD_TO_NOTE[pad]):
             return False
         self.press(pad, 100)
         self.lift(pad)
         return True
 
     def holds(self, key):
-        return key in self.pending.get(self.selected, {}).values()
+        address = route_address(key)
+        return any(route_address(note) == address for note, _ in self.pending.get(self.selected, {}).values())
 
-    def press(self, pad, velocity, note=None, cc_value=None):
+    def press(self, pad, velocity, note=None, cc_value=None, cc_release=None):
         if self.port is None:
             return
         if note is None:
             note = PAD_TO_NOTE[pad]
-        if cc_value is not None:
-            channel, controller, cc = route_address(note)
-            if not cc or not 0 <= cc_value <= 127 or controller >= 120:
-                raise ValueError("Invalid prepared CC message.")
-            self.port.send(self.message("control_change", channel=channel - 1, control=controller, value=cc_value))
+        if cc_value is not None and cc_release is None:
+            self.send_cc(note, cc_value)
             return
-        if route_address(note)[2]:
+        if cc_value is None and route_address(note)[2]:
             raise ValueError("A prepared CC is missing its value.")
         notes = self.pending.setdefault(self.selected, {})
         if pad not in notes:
-            already_held = note in notes.values()
-            notes[pad] = note
+            already_held = self.holds(note)
+            notes[pad] = note, cc_release
             if not already_held:
-                self.send("note_on", note, max(1, min(velocity, 127)))
+                if cc_value is None:
+                    self.send("note_on", note, max(1, min(velocity, 127)))
+                else:
+                    self.send_cc(note, cc_value)
+
+    def send_cc(self, key, value):
+        channel, controller, cc = route_address(key)
+        if not cc or type(value) is not int or not 0 <= value <= 127 or controller >= 120:
+            raise ValueError("Invalid prepared CC message.")
+        self.port.send(self.message("control_change", channel=channel - 1, control=controller, value=value))
 
     def send(self, kind, note, velocity):
         channel, number, _ = route_address(note)
@@ -97,9 +104,12 @@ class PadMidiOutput:
     def lift(self, pad):
         notes = self.pending.get(self.selected)
         if self.port is not None and notes is not None and pad in notes:
-            note = notes[pad]
-            if sum(held == note for held in notes.values()) == 1:
-                self.send("note_off", note, 0)
+            note, cc_release = notes[pad]
+            if sum(route_address(held) == route_address(note) for held, _ in notes.values()) == 1:
+                if cc_release is None:
+                    self.send("note_off", note, 0)
+                else:
+                    self.send_cc(note, cc_release)
             del notes[pad]
             if not notes:
                 del self.pending[self.selected]

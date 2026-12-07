@@ -1,23 +1,22 @@
-# Build Inpulse Extended on Windows x64
+# Build from the organized repository
 
-Use Windows x64, CPython 3.10 x64, Node.js, and the Windows .NET Framework C# compiler. Run the following PowerShell commands from the repository root.
+This repository groups the source in `src`, tests in `tests`, mapping data in
+`mappings`, and documentation in `docs`. The root build wrapper reconstructs
+the original flat source layout in a temporary directory, invokes the original
+build script, then removes the temporary directory. It does not modify Serato.
+
+Use Windows x64, CPython 3.10 x64, Node.js and the Windows .NET Framework C# compiler.
+From the repository root in PowerShell:
 
 ```powershell
 py -3.10 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r docs/requirements-build.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r docs/requirements-build.txt
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-The build checks dependency versions, runs Python and JavaScript regressions, validates the launcher, and prepares the One-Folder package and ZIP in `dist`. `-Python` and `-OutputRoot` allow an existing compatible environment and a separate output directory.
+For source development or direct execution, first reconstruct the flat layout
+in a **new** directory with `python src/stage_source.py <new-directory>`.
+The original build script and instructions are preserved in `src/build-flat.ps1`
+and `docs/BUILD-flat.md`. The output is placed in `dist` (or `-OutputRoot`).
 
-To run the regression suites without building the package, use these commands from the repository root.
-
-```powershell
-.\.venv\Scripts\python.exe -B -m unittest -v
-node tests/selftest.js
-node --check src/hooks.js
-```
-
-To start the app from source, run `.\.venv\Scripts\python.exe src/app.py`. The generated MIDI templates and registry live in [mappings/](../mappings/). After an approved recipe change, regenerate them with `.\.venv\Scripts\python.exe src/prepared_preset.py` and `.\.venv\Scripts\python.exe src/serato_candidates.py`.
-
-Review the [release license review](RELEASE_LICENSE_REVIEW.md) before sharing any source or binary package publicly.
+Review [release licensing](RELEASE_LICENSE_REVIEW.md) before distribution.

@@ -7,7 +7,8 @@ import sys
 
 import pefile
 
-from prepared_preset import FX_SELECTION_NAME, standalone_preset
+from prepared_preset import factory_bindings
+from prepared_functions import STANDARD_RECIPES
 
 from app_icon import ICON_SIZES, icon_frames
 
@@ -44,14 +45,16 @@ def audit_executable_icon(executable, frames):
         if tuple(sizes) != ICON_SIZES or embedded != frames:
             raise SystemExit(f"Icon resources in {executable.name} do not match inpulse.ico")
         versions = getattr(image, "VS_FIXEDFILEINFO", ())
-        if not versions or (versions[0].FileVersionMS, versions[0].FileVersionLS) != (0x10004, 0):
-            raise SystemExit(f"Missing or incorrect 1.4.0.0 version resource in {executable.name}")
+        if not versions or (versions[0].FileVersionMS, versions[0].FileVersionLS) != (0x10005, 0x20000):
+            raise SystemExit(f"Missing or incorrect 1.5.2.0 version resource in {executable.name}")
 
 
 def audit(package):
-    if (package / FX_SELECTION_NAME).read_bytes() != standalone_preset(fx_selection=True):
-        raise SystemExit("The packaged MIDI XML does not match the full Function Library.")
     root = package / "_app" / "_internal"
+    addresses = "SERATO_STANDARD_MIDI_ADDRESSES.json"
+    if ((root / addresses).read_bytes() != Path(__file__).with_name(addresses).read_bytes()
+            or factory_bindings().keys() != STANDARD_RECIPES.keys()):
+        raise SystemExit("The packaged MIDI addresses do not match the full Function Library.")
     required = (
         "base_library.zip", "python3.dll", "python310.dll", "libffi-7.dll",
         "PySide6/Qt6Core.dll", "PySide6/Qt6Gui.dll", "PySide6/Qt6Widgets.dll",
@@ -60,8 +63,8 @@ def audit(package):
         "shiboken6/Shiboken.pyd", "shiboken6/shiboken6.abi3.dll",
         "frida/_frida.pyd", "rtmidi/_rtmidi.cp310-win_amd64.pyd", "docs/licenses/CPython/LICENSE.txt",
         "hooks.js", "modes.js", "farben.json", "assets/inpulse.ico", "assets/inpulse.svg",
-        "SERATO_FUNCTION_CATALOG.json", "INPULSE_EXTENDED_HELP_EN.md", "LICENSE", "docs/README.md",
-        "docs/LICENSING.md",
+        "SERATO_FUNCTION_CATALOG.json", "SERATO_MIDI_DISCOVERY_CATALOG.json", "SERATO_MIDI_DISCOVERY_UI.json",
+        "INPULSE_EXTENDED_HELP_EN.md", "docs/LICENSING.md",
         "docs/THIRD_PARTY_NOTICES.md", "docs/RELEASE_LICENSE_REVIEW.md",
     )
     for path in (package / "Inpulse Extended.exe", root.parent / "Inpulse Extended Runtime.exe",

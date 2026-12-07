@@ -1,0 +1,794 @@
+[
+  {
+    "name": "Pitch Reset (Internal slider)",
+    "category": "Pitch and Tempo",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/224913767-Control-Click-Functionality"
+    ],
+    "evidence": "Official generic MIDI Assign example for the secondary pitch-slider action.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ],
+    "capture": "Ctrl+Click the Internal-mode pitch slider. Check original BPM after moving away from zero."
+  },
+  {
+    "name": "Fine Pitch Adjustment",
+    "category": "Pitch and Tempo",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/224913707-Assign-Other-Serato-DJ-Pro-Controls"
+    ],
+    "evidence": "Official Show MIDI Panel documentation names fine pitch control. Exact targets and XML need capture.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Cue Loop create and trigger",
+    "category": "Hot Cues and Cue Loops",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/18050017443087-Cue-Loops",
+      "https://serato.com/dj/pro/downloads/5.0.0"
+    ],
+    "evidence": "Desktop 5.0 Cue Loops share cue slots. Creating requires an enabled setting, active loop and a vacant cue slot. An independent MIDI target remains to be established.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ],
+    "capture": "Compare the same learned Hot Cue with a regular cue and a Cue Loop. Record create, retrigger, hold and deletion."
+  },
+  {
+    "name": "Cue Loop disable active loop",
+    "category": "Hot Cues and Cue Loops",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/18050017443087-Cue-Loops"
+    ],
+    "evidence": "The Cue Loop icon, Loops tab and native loop control are documented paths. Capture whether the Cue Loop icon exposes an independent input.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Loop Trigger / Reloop",
+    "category": "Loops",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/209377487-MIDI-mapping-with-Serato-DJ-Pro",
+      "https://support.serato.com/hc/en-us/articles/226383867-Managing-Loops"
+    ],
+    "evidence": "The official MIDI mapping overview identifies Ctrl+Click Loop Trigger as distinct from the ordinary Loop Toggle.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ],
+    "capture": "Compare normal click and Ctrl+Click on the same Loop button."
+  },
+  {
+    "name": "Saved Loop On/Off",
+    "category": "Loops",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/226383867-Managing-Loops",
+      "https://support.serato.com/hc/en-us/articles/226513188-Looping"
+    ],
+    "evidence": "The Loop Panel manages up to eight saved loops and presents an On/Off action.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Saved Loop Slot Add",
+    "category": "Loops",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/226383867-Managing-Loops",
+      "https://support.serato.com/hc/en-us/articles/226513188-Looping"
+    ],
+    "evidence": "The Loop Panel has a slot Add control.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Saved Loop Slot Delete",
+    "category": "Loops",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/226383867-Managing-Loops",
+      "https://support.serato.com/hc/en-us/articles/226513188-Looping"
+    ],
+    "evidence": "The Loop Panel has a slot Delete control. Use only a disposable track in verification.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Select Saved Loop Slot",
+    "category": "Loops",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/226383867-Managing-Loops",
+      "https://support.serato.com/hc/en-us/articles/17924955426319-SLAB-Quickstart-Guide-for-Serato-DJ-Pro"
+    ],
+    "evidence": "The Loop Panel exposes stored loops. Native SLAB controls document previous and next slot variants.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Individual Loop Roll Size",
+    "category": "Loop Roll",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/235208967-Loop-Roll",
+      "https://support.serato.com/hc/en-us/articles/224913767-Control-Click-Functionality"
+    ],
+    "evidence": "Serato documents ordinary MIDI Learn of individual momentary rolls via the tertiary gesture. An XML tag in older maps may cover the same family.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ],
+    "capture": "Alt+Click each size displayed in MIDI Assign mode. Capture size and hold/release independently."
+  },
+  {
+    "name": "Slip Mode",
+    "category": "Playback",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/14173738028175-Software-Overview-Serato-DJ-Pro-4-0",
+      "https://support.serato.com/hc/en-us/articles/223363407-DJ-Preferences"
+    ],
+    "evidence": "Desktop deck control and Slip Release preference are documented separately.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Playback Mode Select",
+    "category": "Playback",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/14173738028175-Software-Overview-Serato-DJ-Pro-4-0"
+    ],
+    "evidence": "Desktop deck mode selector exposes INT and applicable REL/ABS/WIR modes. REL and ABS are DVS modes, while WIR requires Phase.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent",
+      "License Dependent"
+    ]
+  },
+  {
+    "name": "Repeat Track",
+    "category": "Playback",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/14173738028175-Software-Overview-Serato-DJ-Pro-4-0"
+    ],
+    "evidence": "Desktop deck Repeat restarts a track when it reaches the end.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Link / Sync in Link Mode",
+    "category": "Playback",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/228009728-Using-Link"
+    ],
+    "evidence": "Desktop Link can change the Deck or Sampler Sync target by mode. The official workflow uses primary hardware and Sync/Beatgrid settings.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Grid Edit Mode",
+    "category": "Beatgrid",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/360001274936-Beatgrids"
+    ],
+    "evidence": "Desktop Grid Edit exposes a separate panel. The Alt+Space keyboard shortcut is distinct from MIDI Assign.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Beat Marker Set",
+    "category": "Beatgrid",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/360001274936-Beatgrids"
+    ],
+    "evidence": "Desktop Grid Edit exposes Set and documents the set-marker gesture.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Beat Marker Clear",
+    "category": "Beatgrid",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/360001274936-Beatgrids"
+    ],
+    "evidence": "Desktop Grid Edit exposes Clear for the nearest marker.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Beatgrid Clear All",
+    "category": "Beatgrid",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/360001274936-Beatgrids"
+    ],
+    "evidence": "The desktop keyboard gesture clears all markers. Verify whether an equivalent independent MIDI target appears.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Beatgrid Adjust",
+    "category": "Beatgrid",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/360001274936-Beatgrids"
+    ],
+    "evidence": "Desktop Grid Edit documents direction plus fine and large adjust steps. Adjust changes spacing/BPM.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Beatgrid Slip",
+    "category": "Beatgrid",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/360001274936-Beatgrids"
+    ],
+    "evidence": "Desktop Grid Edit documents direction plus fine and large slip steps. Slip moves the offset.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Beatgrid Save Changes",
+    "category": "Beatgrid",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/360001274936-Beatgrids"
+    ],
+    "evidence": "Desktop Grid Edit exposes Save and the Return shortcut. Perform only on a disposable track.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Lucid Beatgrid Generation",
+    "category": "Beatgrid",
+    "sources": [
+      "https://serato.com/dj/pro/downloads/5.0.0"
+    ],
+    "evidence": "Serato 5 adds automatic tempo tracking. This is feature evidence with generic MIDI eligibility undetermined.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Quantize Toggle",
+    "category": "Quantize",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/225122628-Quantize"
+    ],
+    "evidence": "The desktop button toggles snapping for cue and loop actions, when a Beatgrid is set and enabled.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Quantize Step Value",
+    "category": "Quantize",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/225122628-Quantize",
+      "https://support.serato.com/hc/en-us/articles/223363407-DJ-Preferences"
+    ],
+    "evidence": "Desktop DJ Preferences exposes the quantize interval. Capture a MIDI target only if Assign exposes it.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "FX Depth Reset to 50%",
+    "category": "Effects",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/224970027-Using-DJ-FX",
+      "https://support.serato.com/hc/en-us/articles/224913767-Control-Click-Functionality"
+    ],
+    "evidence": "Serato documents Ctrl/Command+Click as a mouse reset. A secondary MIDI target for this control requires capture.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Save Favorite FX Bank",
+    "category": "Effects",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/224970027-Using-DJ-FX"
+    ],
+    "evidence": "Desktop DJ-FX offers Save and a bank confirmation selection. Capture independently of bank recall.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Advanced FX Parameter Adjustment",
+    "category": "Effects",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/10326824275087-Advanced-FX-View"
+    ],
+    "evidence": "Advanced FX View exposes parameters that depend on the selected effect and entitlement.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "License Dependent"
+    ]
+  },
+  {
+    "name": "Save Advanced FX Preset",
+    "category": "Effects",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/10326824275087-Advanced-FX-View"
+    ],
+    "evidence": "Saving a custom effect preset is a separate action from saving the configuration to a favorite bank.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "License Dependent"
+    ]
+  },
+  {
+    "name": "Channel FX Availability and Depth",
+    "category": "Channel FX",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/224970027-Using-DJ-FX"
+    ],
+    "evidence": "The native filter or desktop Play panel controls depth where supported. Availability depends on primary hardware or Serato Play.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Acapella / Instrumental Toggle",
+    "category": "Stems",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/10173644318351-RANE-FOUR-Quickstart-Guide",
+      "https://support.serato.com/hc/en-us/articles/5732598890127-MIDI-mapping-Stems-with-Serato-DJ-Pro"
+    ],
+    "evidence": "Native RANE FOUR lists separate controls for Acapella and Instrumental. Serato documents generic Stems Learn, but these exact targets need capture.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Stems Echo Beat Value",
+    "category": "Stems",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/10173644318351-RANE-FOUR-Quickstart-Guide"
+    ],
+    "evidence": "Native RANE FOUR documents 1 and 1/2-beat variants. Generic MIDI input definition remains open.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Stem Split",
+    "category": "Stems",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/10173644318351-RANE-FOUR-Quickstart-Guide"
+    ],
+    "evidence": "Native RANE FOUR integration can split the Stems across channels. The manufacturer guide does not establish a generic route.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Sampler Master Mute (momentary)",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/227629848-Sampler-Main-Volume-Mute-and-Output-Selector",
+      "https://support.serato.com/hc/en-us/articles/224913767-Control-Click-Functionality"
+    ],
+    "evidence": "Serato explicitly documents the secondary button action for MIDI. It holds the inverted mute state until released.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ],
+    "capture": "Capture Ctrl+Click and a complete positive note/Note Off sequence."
+  },
+  {
+    "name": "Sampler Master Volume Reset",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/227629848-Sampler-Main-Volume-Mute-and-Output-Selector"
+    ],
+    "evidence": "Ctrl+Click the Master Volume knob to reset to full as a mouse action. Capture whether the secondary target is offered in Assign.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Sampler Trigger-mode Stop",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/227629728-Sampler-Play-Modes",
+      "https://support.serato.com/hc/en-us/articles/224913767-Control-Click-Functionality"
+    ],
+    "evidence": "Alt+Click the play button stops a sample in Trigger mode during ordinary operation. Confirm any tertiary assignment separately.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Sampler Slot Play Mode",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/227629728-Sampler-Play-Modes"
+    ],
+    "evidence": "Advanced sampler slots cycle Trigger, Hold and On/Off modes. Test independent targets or one enumerated selection.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Sampler Slot Repeat",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/sections/205186247-Sampler",
+      "https://support.serato.com/hc/en-us/articles/227629708-Sample-Player"
+    ],
+    "evidence": "Desktop Sampler documentation lists individual Repeat; the sampler requires appropriate connected hardware.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Sampler Slot Sync",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/sections/205186247-Sampler",
+      "https://support.serato.com/hc/en-us/articles/227629708-Sample-Player"
+    ],
+    "evidence": "Desktop advanced sampler documentation lists per-slot Sync.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Sampler Slot Pitch",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/sections/205186247-Sampler",
+      "https://support.serato.com/hc/en-us/articles/227629708-Sample-Player"
+    ],
+    "evidence": "Desktop advanced sampler documentation lists per-slot pitch controls.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Sampler Slot Play From",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/sections/205186247-Sampler",
+      "https://support.serato.com/hc/en-us/articles/227629708-Sample-Player"
+    ],
+    "evidence": "Advanced slot options expose a Play From selector.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Sampler Slot Gain",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/sections/205186247-Sampler",
+      "https://support.serato.com/hc/en-us/articles/234774728-Track-Gain-Adjust"
+    ],
+    "evidence": "Advanced slot options expose individual gain. Preserve distinction from slot volume.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Sampler Slot Volume",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/sections/205186247-Sampler",
+      "https://support.serato.com/hc/en-us/articles/227629708-Sample-Player"
+    ],
+    "evidence": "The desktop manual identifies individual sample volume controls.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Sampler Slot Mute",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/sections/205186247-Sampler",
+      "https://support.serato.com/hc/en-us/articles/227629708-Sample-Player"
+    ],
+    "evidence": "Advanced slot options expose individual mutes. Keep separate from master mute.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Sampler Output Select",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/227629848-Sampler-Main-Volume-Mute-and-Output-Selector"
+    ],
+    "evidence": "Official routing can expose 1–4, M, AUX or mixed routing depending on the device.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Sampler Instant Doubles",
+    "category": "Sampler",
+    "sources": [
+      "https://support.serato.com/hc/en-us/sections/205186247-Sampler"
+    ],
+    "evidence": "The desktop sampler manual documents the operation as a separate topic. Capture target if offered.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Track Gain Reset to 0 dB",
+    "category": "Mixer",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/234774728-Track-Gain-Adjust",
+      "https://support.serato.com/hc/en-us/articles/224913767-Control-Click-Functionality"
+    ],
+    "evidence": "Ctrl+Click on Track Gain resets to zero during normal operation. Capture if exposed as a secondary MIDI target.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Track Gain Restore Auto Gain",
+    "category": "Mixer",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/234774728-Track-Gain-Adjust",
+      "https://support.serato.com/hc/en-us/articles/224913767-Control-Click-Functionality"
+    ],
+    "evidence": "Alt+Click restores Auto Gain when enabled during normal operation. Capture any tertiary MIDI target.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Master Output Reset",
+    "category": "Mixer",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/224966287-Master-Output-Level",
+      "https://support.serato.com/hc/en-us/articles/224913767-Control-Click-Functionality"
+    ],
+    "evidence": "Alt+Click on Master Output returns to the documented +3 dB setting during normal operation. Confirm any separately mappable target.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Native Input-Switch Remapping",
+    "category": "Mixer",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/209377487-MIDI-mapping-with-Serato-DJ-Pro"
+    ],
+    "evidence": "Serato excludes hardware input switches from standard MIDI remapping. This scope is distinct from any software input selector.",
+    "classifications": [
+      "Unsupported",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Pitch Play Cue Selection",
+    "category": "Key and Key Sync",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/17616872214799-Hercules-DJControl-T10-Quickstart-Guide-for-Serato-DJ-Pro",
+      "https://support.serato.com/hc/en-us/articles/207748178-Key-Shift-and-Key-Sync-with-Pitch-n-Time-DJ"
+    ],
+    "evidence": "Serato documents native Cue Point selection in Pitch Play with Pitch 'n Time DJ enabled.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent",
+      "License Dependent"
+    ]
+  },
+  {
+    "name": "Pitch Play Key Range",
+    "category": "Key and Key Sync",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/17616872214799-Hercules-DJControl-T10-Quickstart-Guide-for-Serato-DJ-Pro",
+      "https://support.serato.com/hc/en-us/articles/207748178-Key-Shift-and-Key-Sync-with-Pitch-n-Time-DJ"
+    ],
+    "evidence": "Serato documents three native Pitch Play ranges and control dependence.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent",
+      "License Dependent"
+    ]
+  },
+  {
+    "name": "Search Library Focus",
+    "category": "Library and Crates",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/203015464-Sorting-and-browsing-your-library",
+      "https://support.serato.com/hc/en-us/articles/224913707-Assign-Other-Serato-DJ-Pro-Controls"
+    ],
+    "evidence": "Desktop documentation describes Ctrl+F as a normal keyboard shortcut. Find a separate generic MIDI target only if exposed.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Show Track in Crates",
+    "category": "Library and Crates",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/227561407-Crates-in-Serato-DJ-Pro-Serato-DJ-Lite-4-0"
+    ],
+    "evidence": "Desktop crate documentation identifies a contextual location command. Generic MIDI visibility remains open.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Library-row Track Preview",
+    "category": "Library and Crates",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/203015464-Sorting-and-browsing-your-library",
+      "https://serato.com/dj/pro/downloads/5.0.0"
+    ],
+    "evidence": "The cited desktop browsing documentation and 5.0.0 release were checked for a preview player independent of deck load. No control was evidenced there. This is an open coverage gap.",
+    "classifications": [
+      "Requires MIDI Learn"
+    ]
+  },
+  {
+    "name": "Flip Record",
+    "category": "Serato Flip",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/203157550-Serato-Flip-User-Guide"
+    ],
+    "evidence": "Activated Flip panel lists Record separately from playback.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "License Dependent"
+    ]
+  },
+  {
+    "name": "Flip Start",
+    "category": "Serato Flip",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/203157550-Serato-Flip-User-Guide"
+    ],
+    "evidence": "Activated Flip panel lists Start to start or retrigger a Flip.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "License Dependent"
+    ]
+  },
+  {
+    "name": "Flip On/Off",
+    "category": "Serato Flip",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/203157550-Serato-Flip-User-Guide"
+    ],
+    "evidence": "Activated Flip panel lists On separately from Start.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "License Dependent"
+    ]
+  },
+  {
+    "name": "Flip Loop",
+    "category": "Serato Flip",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/203157550-Serato-Flip-User-Guide"
+    ],
+    "evidence": "Activated Flip panel lists Loop as a separate toggle.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "License Dependent"
+    ]
+  },
+  {
+    "name": "Flip Save",
+    "category": "Serato Flip",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/203157550-Serato-Flip-User-Guide"
+    ],
+    "evidence": "Activated Flip panel documents saving to a Flip slot.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "License Dependent"
+    ]
+  },
+  {
+    "name": "Flip Loop Snap",
+    "category": "Serato Flip",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/203157550-Serato-Flip-User-Guide"
+    ],
+    "evidence": "Activated Flip panel lists Loop Snap separately from loop enable.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "License Dependent"
+    ]
+  },
+  {
+    "name": "Saved Flip Slot Recall",
+    "category": "Serato Flip",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/203157550-Serato-Flip-User-Guide"
+    ],
+    "evidence": "Serato documents saved Flips and compatible native controls. Capture per-slot MIDI evidence.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "License Dependent",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Hardware SHIFT Button Remapping",
+    "category": "Modifiers",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/209377487-MIDI-mapping-with-Serato-DJ-Pro"
+    ],
+    "evidence": "Serato excludes native SHIFT buttons from standard MIDI remapping. Experimental XML predicates are a separate topic.",
+    "classifications": [
+      "Unsupported",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Native Performance Pad Mode Button Remapping",
+    "category": "Modifiers",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/209377487-MIDI-mapping-with-Serato-DJ-Pro"
+    ],
+    "evidence": "Serato excludes hardware pad mode buttons from standard MIDI remapping.",
+    "classifications": [
+      "Unsupported",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Native Jogwheel and Platter Remapping",
+    "category": "Waveform and Track Navigation",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/209377487-MIDI-mapping-with-Serato-DJ-Pro"
+    ],
+    "evidence": "Serato excludes jogwheels/platters from standard MIDI remapping. Existing native device operation can be documented separately.",
+    "classifications": [
+      "Unsupported",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "MIDI Output Lighting",
+    "category": "Output and LED Feedback",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/223446808-MIDI",
+      "https://support.serato.com/hc/en-us/articles/225065628-Assigning-Controls"
+    ],
+    "evidence": "Serato documents output lighting for supported devices and features and per-assignment L toggling. Discover target-specific output XML separately.",
+    "classifications": [
+      "Output Only",
+      "Hardware Dependent"
+    ]
+  },
+  {
+    "name": "Recording Start/Stop",
+    "category": "Other Controls",
+    "sources": [
+      "https://support.serato.com/hc/en-us/articles/202304734-Recording-Your-Set-with-Serato-DJ-Pro"
+    ],
+    "evidence": "Desktop recording panel is documented, with device-dependent recording routing. Verify whether MIDI Assign exposes Record.",
+    "classifications": [
+      "Requires MIDI Learn",
+      "Hardware Dependent"
+    ]
+  }
+]

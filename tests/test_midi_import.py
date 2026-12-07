@@ -20,7 +20,7 @@ from profiles import (
     input_signature, mapping_signature, read_assignments, read_preset_xml,
 )
 from service import Service
-from .test_extended_library import MANUAL
+from test_extended_library import MANUAL
 
 
 class SeratoSaveTests(unittest.TestCase):
@@ -216,9 +216,9 @@ class SeratoSaveTests(unittest.TestCase):
         worker.update_status(loopmidi_installed=True, loopmidi_running=True, midi_ready=True)
         window.show_setup((True, True, True))
         self.assertIn("210/210 inputs imported", worker.status.preset)
-        self.assertEqual(window.setup_dialog.heading.text(), "Setup Complete")
+        self.assertEqual(window.setup_dialog.heading.text(), "2. Prepare the library")
         self.assertFalse(window.setup_dialog.source_conflict)
-        self.assertFalse(window.setup_dialog.prepare.isVisible())
+        self.assertTrue(window.setup_dialog.prepare.isVisible())
         self.assertFalse(window.setup_dialog.place.isVisible())
         window.show_library((1, 9, 1))
         self.assertEqual(sum(row.prepared for row in window.library_dialog.bindings), 210)
@@ -235,6 +235,6 @@ class SeratoSaveTests(unittest.TestCase):
             help_dialog.topics.setCurrentRow(i)
             contents.append(help_dialog.content.toPlainText())
         offline = "\n".join(contents)
-        for control in ("Upgrade to Full Library", "Test Function", "Test Hold", "Next Experimental",
+        for control in ("Upgrade to Full MIDI Library", "Test Function", "Test Hold", "Next Experimental",
                         "Mark Verified", "Learn with Spare Note", "Save Learned Candidate"):
             self.assertIn(control, offline)

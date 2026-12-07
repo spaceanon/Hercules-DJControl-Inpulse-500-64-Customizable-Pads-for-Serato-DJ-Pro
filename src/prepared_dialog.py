@@ -12,20 +12,22 @@ from PySide6.QtWidgets import (
 )
 
 from help_dialog import HelpDialog
-from midi_address import fx_selection_parts
 from prepared_preset import (
-    backup_for, compare_snapshot, create_prepared_preset, existing_export, find_exports, has_source_inputs,
+    backup_for, compare_snapshot, create_prepared_preset, existing_export, export_candidates, find_exports, has_source_inputs,
     mismatch_diagnostics, plan_preset_placement, publish_preset, snapshot_differences,
 )
-from profiles import FX_SELECTION_FORMAT, V130_FORMAT, file_revision, read_assignments
+from prepared_functions import STANDARD_RECIPES
+from profiles import EXPANSION_FORMAT, file_revision, read_assignments
 
 
 EXPORT_ERROR = (OSError, ValueError, KeyError, TypeError, ParseError, RecursionError)
 
 
-def library_imported(state):
-    return bool(state.preset_ready and state.prepared_candidates
-                and all(key in state.assignments for key in state.prepared_candidates))
+def library_imported(state, *, current=False):
+    candidates = state.prepared_candidates
+    return bool(state.preset_ready and candidates
+                and (not current or len(candidates) == len(STANDARD_RECIPES))
+                and all(key in state.assignments for key in candidates))
 
 
 class SetupWizard(QDialog):
@@ -56,7 +58,6 @@ class SetupWizard(QDialog):
         self.prerequisites_ready = not prerequisite_actions
         self.completed = self.manual_copy = self.adoption_attempted = False
         self.source_conflict = False
-        self.preparation_attempt = None
         self.live_state = None
         layout = QVBoxLayout(self)
         self.heading = QLabel("1. Check your setup")
@@ -119,9 +120,6 @@ class SetupWizard(QDialog):
         self.check.clicked.connect(self.check_saved_copy)
         self.restore_button = QPushButton("Restore Original…")
         self.restore_button.clicked.connect(self.restore)
-        self.upgrade = QPushButton("Upgrade to Full Library")
-        self.upgrade.setToolTip("Keep your saved mappings and add the remaining inputs in one preset.")
-        self.upgrade.clicked.connect(lambda: self.create(full=True))
         self.manual_copy_option = QPushButton("Use Manual Copy")
         self.manual_copy_option.clicked.connect(self.show_manual_copy)
         for index, (title, action) in enumerate((
@@ -136,7 +134,6 @@ class SetupWizard(QDialog):
             tools.addWidget(button, index // 3, index % 3)
         tools.addWidget(self.check, 1, 2)
         tools.addWidget(self.restore_button, 2, 0)
-        tools.addWidget(self.upgrade, 2, 1, 1, 2)
         tools.addWidget(self.manual_copy_option, 3, 0, 1, 3)
         advanced_layout.addLayout(tools)
         recovery = QHBoxLayout()
@@ -186,11 +183,13 @@ class SetupWizard(QDialog):
             try:
                 snapshot = Path(self.active_snapshot) if self.active_snapshot and str(path) == self.existing_manifest else self.autosave
                 matched = sum(state == "Matched input" for state, _ in snapshot_differences(
-                    snapshot, export
+                    snapshot, export, active=True
                 ).values())
             except EXPORT_ERROR:
                 matched = 0
-            full = matched == export.count
+            if not matched and str(path) not in (self.existing_manifest, self.pending_manifest):
+                continue
+            full = matched == export.active_count
             # Resume an explicit pending export. Otherwise prefer the largest confirmed library.
             score = (2 if full else int(path == Path(self.pending_manifest)), matched)
             if score > best_score:
@@ -200,7 +199,7 @@ class SetupWizard(QDialog):
                 break
         if best is not None:
             self.show_export(best)
-        elif not manifests:
+        else:
             self.import_status.setText("Waiting for a saved MIDI preset.")
 
     def update_prerequisites(self, state, checked, port):
@@ -261,27 +260,30 @@ class SetupWizard(QDialog):
         self.checklist.setVisible(not ready and bool(self.setup_actions))
         self.progress.setVisible(ready and self.export is not None)
         self.import_status.setVisible(ready and bool(self.import_status.text()))
-        preparing = self.export is None or self.source_conflict and not self.completed
+        upgrade = self.export is not None and self.export.format < EXPANSION_FORMAT
+        preparing = self.export is None or upgrade or self.source_conflict and not self.completed
         awaiting_placement = ready and not preparing and not self.deployed and not self.completed
         self.prepare.setVisible(ready and preparing)
-        self.prepare.setText("Prepare With Current Mappings" if self.source_conflict else "Prepare Function Library")
+        self.prepare.setText("Upgrade to Full MIDI Library" if upgrade else "Prepare Full MIDI Library")
         self.place.setVisible(awaiting_placement and not self.manual_copy)
         self.manual_button.setVisible(awaiting_placement and self.manual_copy)
         self.manual_copy_option.setVisible(awaiting_placement and not self.manual_copy)
-        self.use.setVisible(ready and self.export is not None and self.adoption_attempted and not self.completed)
+        self.use.setVisible(ready and not preparing and self.adoption_attempted and not self.completed)
         self.check.setEnabled(self.export is not None)
         self.restore_button.setEnabled(bool(self.existing_manifest or self.export))
-        self.upgrade.setVisible(ready and self.completed and self.export is not None
-                                and self.export.format < FX_SELECTION_FORMAT)
         if not ready:
             self.heading.setText("1. Check your setup")
-        elif self.completed:
+        elif self.completed and not upgrade:
             self.heading.setText("Setup Complete")
             self.message.setText("Right-click an extended pad and choose Assign Function.")
         elif preparing:
             self.heading.setText("2. Prepare the library")
-            if self.source_conflict:
-                self.message.setText("Prepare a new copy to include changes in your saved MIDI mappings.")
+            if upgrade:
+                self.message.setText("Prepare the full library with your existing MIDI assignments and addresses.")
+            elif self.source_conflict:
+                self.message.setText("Prepare a new copy with your current MIDI assignments.")
+            elif self.export is None:
+                self.message.setText("Prepare the full library from your current Serato MIDI settings.")
         elif self.deployed or self.manual_copy:
             self.heading.setText("3. Load the preset in Serato")
             filename = (self.deployed or self.export.preset).stem
@@ -300,17 +302,19 @@ class SetupWizard(QDialog):
                                                "Serato MIDI presets (*.xml)")
         if value:
             self.source.setText(value)
-            self.preparation_attempt = None
             self.create()
 
-    def create(self, *, automatic=False, full=False):
+    def create(self):
         source = self.source.text().strip()
         if not source:
             self.message.setText("Choose the saved Serato preset to back up.")
             return
         try:
-            fx_selection = full or self.export is None or self.export.format == FX_SELECTION_FORMAT
-            experimental = self.export is not None and self.export.format >= V130_FORMAT
+            if not Path(source).is_file():
+                files = list(self.serato_folder.glob("*.xml"))
+                if len(files) == 1 and not files[0].name.casefold().startswith("inpulse "):
+                    source = str(files[0])
+                    self.source.setText(source)
             if not Path(source).is_file() and not any(self.serato_folder.glob("*.xml")) and self.serato_folder.is_dir():
                 self.folder.mkdir(parents=True, exist_ok=True)
                 blank = self.folder / "Empty MIDI Source.xml"
@@ -322,14 +326,10 @@ class SetupWizard(QDialog):
                 source = str(blank)
             sources = (*self.serato_folder.glob("*.xml"), *self.preset_paths,
                        *(manifest.with_suffix(".xml") for manifest in find_exports(self.folder)))
-            self.show_export(create_prepared_preset(Path(source), self.folder, self.export, experimental=experimental,
-                                                    fx_selection=fx_selection,
+            self.show_export(create_prepared_preset(Path(source), self.folder, self.export, standard=True,
                                                     collision_sources=sources, reserved_routes=self.reserved_routes))
         except EXPORT_ERROR as error:
-            if automatic:
-                self.message.setText(f"Could not prepare the preset. {error}")
-            else:
-                QMessageBox.warning(self, "Could Not Prepare Preset", str(error))
+            QMessageBox.warning(self, "Could Not Prepare Preset", str(error))
 
     def resume(self):
         chosen, _ = QFileDialog.getOpenFileName(self, "Open a prepared export", str(self.folder),
@@ -364,7 +364,7 @@ class SetupWizard(QDialog):
             pass
         self.check_source_inputs()
         self.autosave_revision = None
-        self.progress.setRange(0, result.count)
+        self.progress.setRange(0, result.active_count)
         self.update_progress(0)
         self.refresh_autosave()
 
@@ -374,7 +374,10 @@ class SetupWizard(QDialog):
 
     def refresh_autosave(self):
         if self.export is None:
-            self.prepare_when_ready()
+            revision = file_revision(self.autosave)
+            if revision != self.autosave_revision:
+                self.autosave_revision = revision
+                self.discover()
             return
         try:
             revision = file_revision(self.autosave)
@@ -388,58 +391,37 @@ class SetupWizard(QDialog):
             self.completed = False
             self.update_progress(0)
             self.import_status.setText("Waiting for a saved Serato MIDI snapshot.")
-        if (self.live_state is not None and library_imported(self.live_state)
+        if (self.export.format >= EXPANSION_FORMAT and self.live_state is not None and library_imported(self.live_state, current=True)
                 and self.existing_manifest == str(self.export.manifest)
                 and (self.snapshot is None or self.live_state.snapshot_path == str(self.snapshot))
                 and (self.live_state.snapshot_path != str(self.autosave)
-                     or self.import_states.get("Matched input") == self.export.count)):
+                     or self.import_states.get("Matched input") == self.export.active_count)):
             self.complete(self.live_state.assignments)
-        elif self.prerequisites_ready and self.import_states.get("Matched input") == self.export.count and not self.adoption_attempted:
+        elif (self.export.format >= EXPANSION_FORMAT and self.prerequisites_ready
+              and self.import_states.get("Matched input") == self.export.active_count and not self.adoption_attempted):
             self.adopt(automatic=True)
         self.render()
 
     def read_import(self, path):
         self.manual_count = len(read_assignments(path))
-        self.import_states = Counter(state for state, _ in snapshot_differences(path, self.export).values())
+        self.import_states = Counter(state for state, _ in snapshot_differences(path, self.export, active=True).values())
         matched = self.import_states["Matched input"]
-        if matched < self.export.count:
+        if matched < self.export.active_count:
             self.completed = self.adoption_attempted = False
         self.check_source_inputs()
         self.update_progress(matched)
         self.import_status.setText(
             "If the count does not update after Load, save a copy in Serato and use Check Serato Saved Copy in Advanced."
-            if matched < self.export.count else ""
+            if matched < self.export.active_count else ""
         )
 
     def update_progress(self, matched):
         self.progress.setValue(matched)
         if self.export:
-            self.progress.setFormat(f"{matched}/{self.export.count} MIDI mappings imported")
-
-    def prepare_when_ready(self):
-        if not self.prerequisites_ready:
-            return
-        source = Path(self.source.text())
-        files = list(self.serato_folder.glob("*.xml"))
-        if (not source.is_file() and len(files) == 1
-                and not files[0].name.casefold().startswith("inpulse ")):
-            source = files[0]
-            self.source.setText(str(source))
-        if not source.is_file() and files:
-            self.message.setText("Save the current mappings in Serato, or choose the correct XML in Advanced.")
-            return
-        try:
-            attempt = (source, file_revision(source))
-        except EXPORT_ERROR as error:
-            self.message.setText(f"Could not read the current preset. {error}")
-            return
-        if attempt != self.preparation_attempt:
-            self.preparation_attempt = attempt
-            self.create(automatic=True)
-        self.render()
+            self.progress.setFormat(f"{matched}/{self.export.active_count} MIDI mappings imported")
 
     def place_preset(self):
-        if self.export is None:
+        if self.export is None or self.export.format < EXPANSION_FORMAT:
             return
         try:
             if self.check_source_inputs():
@@ -506,7 +488,7 @@ class SetupWizard(QDialog):
         mismatches = []
         if self.export and any(state != "Matched input" and count for state, count in self.import_states.items()):
             try:
-                mismatches = mismatch_diagnostics(self.snapshot or self.autosave, self.export)
+                mismatches = mismatch_diagnostics(self.snapshot or self.autosave, self.export, active=True)
             except EXPORT_ERROR as error:
                 summary += f"\n\nCould not read the saved definitions. {error}"
         HelpDialog(self, "MIDI Diagnostics", (
@@ -550,14 +532,15 @@ class SetupWizard(QDialog):
 
     def adopt(self, *, automatic=False):
         result = self.export
-        if result is None or not self.prerequisites_ready or self.import_states.get("Matched input") != result.count:
+        if (result is None or result.format < EXPANSION_FORMAT or not self.prerequisites_ready
+                or self.import_states.get("Matched input") != result.active_count):
             return
         self.adoption_attempted = True
         try:
             result = existing_export(result.preset)
             match_path = self.snapshot or self.autosave
-            matches = snapshot_differences(match_path, result)
-            if sum(state == "Matched input" for state, _ in matches.values()) != result.count:
+            matches = snapshot_differences(match_path, result, active=True)
+            if sum(state == "Matched input" for state, _ in matches.values()) != result.active_count:
                 raise ValueError("The saved import changed. Reload the preset and try again.")
             if self.existing_manifest != str(result.manifest) or self.snapshot is not None:
                 if not self.activate(result.preset, result.manifest, self.snapshot):
@@ -573,7 +556,8 @@ class SetupWizard(QDialog):
     def complete(self, assignments):
         if not self.prerequisites_ready or self.completed:
             return
-        rows = [row for key, row in assignments.items() if row.prepared is not None and fx_selection_parts(key) is None]
+        keys = export_candidates(self.export, active=True)
+        rows = [assignments[key] for key in keys if key in assignments and assignments[key].library_ready]
         verified = sum(row.signature in self.verified for row in rows)
         experimental = sum(row.prepared.experimental and row.signature not in self.verified for row in rows)
         self.update_progress(len(rows))

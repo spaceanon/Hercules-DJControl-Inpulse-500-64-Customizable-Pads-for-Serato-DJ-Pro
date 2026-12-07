@@ -11,18 +11,25 @@ from uuid import uuid4
 from xml.etree import ElementTree
 
 from function_library import Function, RESEARCH_ONLY, describe
-from midi_address import LEGACY_CHANNEL, control_address, fx_selection_parts, route_key, valid_prepared_key
-from prepared_functions import (EXTENDED_RECIPES, FX_SELECTION_RECIPES, LEGACY_RECIPES, RECIPES,
-                                V130_FX_ASSIGNMENTS, V130_RECIPES, Recipe)
+from midi_address import (LEGACY_CHANNEL, control_address, fx_selection_key, fx_selection_parts, route_address, route_key,
+                          valid_prepared_key)
+from prepared_functions import (EXPANSION_RECIPES, EXTENDED_RECIPES, FX_INVESTIGATION_RECIPES, FX_SELECTION_RECIPES,
+                                LEGACY_RECIPES, RECIPES, RETIRED_FX_ADDRESSES, STANDARD_RECIPES, V130_FX_ASSIGNMENTS,
+                                V130_RECIPES, V151_RECIPES, RETIRED_ADDRESSES, Recipe)
 
 
 PREPARED_FORMAT = 3
 V130_FORMAT = 4
 EXPERIMENTAL_FORMAT = 5
 FX_SELECTION_FORMAT = 6
+FX_INVESTIGATION_FORMAT = 7
+EXPANSION_FORMAT = 8
+V151_FORMAT = 9
+STANDARD_FORMAT = 10
 PREPARED_ROSTERS = {1: LEGACY_RECIPES, 2: LEGACY_RECIPES, PREPARED_FORMAT: RECIPES,
                     V130_FORMAT: V130_RECIPES, EXPERIMENTAL_FORMAT: EXTENDED_RECIPES,
-                    FX_SELECTION_FORMAT: FX_SELECTION_RECIPES}
+                    FX_SELECTION_FORMAT: FX_SELECTION_RECIPES, FX_INVESTIGATION_FORMAT: FX_INVESTIGATION_RECIPES,
+                    EXPANSION_FORMAT: EXPANSION_RECIPES, V151_FORMAT: V151_RECIPES, STANDARD_FORMAT: STANDARD_RECIPES}
 ABSOLUTE_7_DEFAULTS = frozenset({
     "deck_filter_auto", "effect_bank_beats_multiplier", "effect_level_1_slot_parameter_1",
     "effect_slot_parameter_1", "effect_slot_parameter_2", "effect_slot_parameter_3", "effect_scroll",
@@ -181,6 +188,9 @@ def prepared_bindings(manifest, *, saved=False):
             address = channel, number, recipe.cc
             if address in expected or recipe_id in ids or recipe.cc and number >= 120:
                 raise ValueError("Invalid prepared library address allocation.")
+            reserved = RETIRED_ADDRESSES if metadata["format"] >= STANDARD_FORMAT else RETIRED_FX_ADDRESSES
+            if metadata["format"] >= EXPANSION_FORMAT and address in reserved and not recipe.retired:
+                raise ValueError("The manifest reuses a retired MIDI address.")
             expected[address] = (key, recipe)
             ids.add(recipe_id)
         return expected
@@ -191,20 +201,32 @@ def prepared_bindings(manifest, *, saved=False):
 def prepared_record(key, recipe):
     def signature(definition):
         # Pin the signature to the full control and, for CC, the exact transmitted value.
-        return sha256(json.dumps((mapping_signature(definition.control(key)), definition.id, definition.value)).encode()).hexdigest()
+        parts = (mapping_signature(definition.control(key)), definition.id, definition.value)
+        if definition.release_value is not None:
+            parts += (definition.release_value,)
+        return sha256(json.dumps(parts).encode()).hexdigest()
 
     old = V130_FX_ASSIGNMENTS.get(recipe.id)
     legacy = (signature(old),) if old is not None and old.behaviour != recipe.behaviour else ()
+    effect = f" · Effect {recipe.slot}" if recipe.identifier == "effect_scroll" and recipe.slot in (1, 2, 3) else ""
+    evidence = ("Hardware Verified on the reference setup" if recipe.hardware_verified else
+                "Experimental input" if recipe.experimental else "Standard library input")
     info = Function(
-        recipe.identifier, recipe.title, recipe.caption,
-        f"{'Experimental input' if recipe.experimental else 'Standard library input'} based on {recipe.source}."
+        recipe.identifier, recipe.title + effect, recipe.caption,
+        f"{evidence} based on {recipe.source}."
         + (f" {recipe.expected}" if recipe.expected else ""),
-        recipe.category, recipe.deck, recipe.slot + 1, recipe.target_label, recipe.parameters,
+        recipe.category, recipe.deck, recipe.slot + 1 if recipe.slot is not None else None, recipe.target_label, recipe.parameters,
         recipe.scope in {"global", "fx", "sampler"}, recipe.deck is not None,
     )
     equivalence = recipe.id.replace(f"/{recipe.target}/", "/deck/", 1) if recipe.deck else ""
-    label = " · ".join(filter(None, (recipe.title, recipe.target_label)))
-    return MidiAssignment(label, signature(recipe), True, (info,), equivalence, prepared=recipe, legacy_signatures=legacy)
+    if recipe.deck and recipe.id.startswith(("expansion/", "learned/")):
+        control = recipe.control(key)
+        for field in ("channel", "control"):
+            del control.attrib[field]
+        del control.find("./userio/*").attrib["deck_id"]
+        equivalence = sha256(json.dumps((mapping_signature(control), recipe.value, recipe.release_value)).encode()).hexdigest()
+    label = " · ".join(filter(None, (recipe.title, recipe.target_label))) + effect
+    return MidiAssignment(label, signature(recipe), not recipe.retired, (info,), equivalence, prepared=recipe, legacy_signatures=legacy)
 
 
 def fx_selection_signature(key, input_signature):
@@ -223,6 +245,37 @@ def calibrated_fx(selections, assignments):
                          caption=details["name"], value=value, source="Local calibration",
                          expected="Select the effect observed when calibrating this value.")
         rows[key] = replace(prepared_record(key, recipe), signature=fx_selection_signature(key, anchor.signature))
+    return rows
+
+
+def cc_value_record(key, anchor, value):
+    recipe = anchor.prepared
+    if (not anchor.library_ready or not recipe or not recipe.accepts_cc_value(value) or recipe.absolute_fx
+            or fx_selection_parts(key) is not None):
+        raise ValueError("Choose an imported CC input and a parameter supported by that definition.")
+    if value == recipe.value:
+        return key, anchor
+    route = fx_selection_key(key, value)
+    parameter = ("Increase" if value == recipe.step_values[0] else "Decrease") if recipe.step_values else f"Value {value}"
+    adjusted = replace(recipe, title=f"{recipe.title} · {parameter}", value=value)
+    row = prepared_record(route, adjusted)
+    return route, replace(row, signature=fx_selection_signature(route, anchor.signature),
+                          equivalence=f"{row.equivalence}/cc/{value}" if row.equivalence else "")
+
+
+def assigned_cc_values(routes, assignments):
+    rows = {}
+    for key, signature in routes.values():
+        parts = fx_selection_parts(key)
+        if parts is None or key in assignments:
+            continue
+        address, value = parts
+        anchor = assignments.get(address)
+        if (anchor is not None and anchor.library_ready and anchor.prepared and not anchor.prepared.absolute_fx
+                and anchor.prepared.accepts_cc_value(value)):
+            route, row = cc_value_record(address, anchor, value)
+            if route == key and row.matches_signature(signature):
+                rows[route] = row
     return rows
 
 
@@ -410,6 +463,9 @@ class Profile:
         assignment = assignments.get(note)
         if assignment is not None and assignment.library_ready and assignment.matches_signature(signature):
             return note
+        if ((assignment is not None and assignment.prepared and assignment.prepared.retired)
+                or route_address(note) in RETIRED_ADDRESSES):
+            return None
         # A newly learned native note can take over a pad whose prepared route
         # no longer has evidence. Never retarget a saved manual alias.
         native = assignments.get(PAD_TO_NOTE[pad])

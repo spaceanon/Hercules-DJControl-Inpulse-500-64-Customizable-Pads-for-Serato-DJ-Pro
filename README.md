@@ -4,7 +4,7 @@
 
 **More control. More creativity. Same hardware.**
 
-`v1.4.0 Beta` · `Windows x64` · `Serato DJ Pro` · 
+`v1.4.0 Beta` · `Windows x64` · `Serato DJ Pro`
 
 ## 🚀 About
 
@@ -161,7 +161,9 @@ Create separate profiles for Beat Jump, FX, sampling, live mixing or your own in
 
 ## 📸 Screenshots
 
-Application screenshots showcase the performance pad editor, Function Library, FX selection, Setup Wizard and integrated help. [Screenshot gallery](screenshots/)
+Application screenshots showcase the performance pad editor, Function Library, FX selection, Setup Wizard and integrated help.
+
+[Screenshot gallery](screenshots/)
 
 ---
 
@@ -224,6 +226,122 @@ The Setup Wizard automatically detects missing prerequisites.
 
 ---
 
+## 🔧 Troubleshooting & Recovery
+
+If Inpulse Extended fails to initialize, does not detect all MIDI mappings, displays an incomplete Function Library or encounters problems after an update, follow the recovery instructions below.
+
+### 1. Basic Troubleshooting
+
+Before resetting the application, verify the following:
+
+- The Hercules DJControl Inpulse 500 is connected.
+- The correct Hercules driver is installed.
+- loopMIDI is running.
+- The virtual MIDI port named `Inpulse Extended` exists.
+- Inpulse Extended is started before Serato DJ Pro.
+- Enable Output Lighting is disabled for the virtual Inpulse Extended MIDI device in Serato.
+- The complete portable archive has been extracted.
+- The executable and `_app` folder are located together.
+
+If the problem persists, continue with the following recovery steps.
+
+### 2. Reset Inpulse Extended AppData
+
+Old or incompatible local configuration files may cause initialization problems, incomplete MIDI installations or Function Library loading errors.
+
+1. Close Inpulse Extended completely, including its system tray instance.
+2. Close Serato DJ Pro.
+3. Press `Win + R`.
+4. Enter:
+
+   `%LOCALAPPDATA%`
+
+5. Locate the `Inpulse Extended` folder.
+6. Back up the entire folder.
+7. Delete the `Inpulse Extended` folder.
+8. Restart `Inpulse Extended.exe`.
+9. Complete the Setup Wizard again.
+
+Full application data path:
+
+`%LOCALAPPDATA%\Inpulse Extended\`
+
+The application will recreate its local configuration during startup and allow the Function Library to be initialized again.
+
+**Warning:** Deleting this folder resets locally stored settings, profiles, custom pad assignments, pad names, colors and FX calibrations. Always create a backup before performing this procedure.
+
+### 3. Reset the Serato MIDI XML Files
+
+If the Function Library still cannot be imported correctly, outdated or conflicting Serato MIDI XML files may be responsible.
+
+1. Close Inpulse Extended and Serato DJ Pro completely.
+2. Press `Win + R`.
+3. Open the following directory:
+
+   `%USERPROFILE%\Music\_Serato_\MIDI\xml`
+
+4. Back up the existing MIDI XML files.
+5. Locate outdated Inpulse Extended Function Library XML files.
+6. Remove the affected Inpulse Extended XML presets.
+7. If the problem persists, back up and remove `AUTO_SAVE.xml` as a last resort.
+8. Restart Inpulse Extended.
+9. Follow the Setup Wizard to reinstall and validate the Function Library.
+10. Start Serato DJ Pro as instructed by the wizard.
+
+If necessary, combine this procedure with the AppData reset described above.
+
+The MIDI directory may be located elsewhere if your Windows Music folder has been redirected.
+
+**Warning:** Removing `AUTO_SAVE.xml` may also remove other saved MIDI mappings. Do not delete unrelated MIDI presets unless necessary.
+
+**Important:** Never delete the entire `_Serato_` directory, music files, crates, library databases or original MIDI configuration backups.
+
+### 4. Function Library Import Problems
+
+If the Setup Wizard reports missing or incomplete MIDI mappings:
+
+- Ensure that the correct Function Library is being imported.
+- Remove outdated Inpulse Extended presets after creating a backup.
+- Reset the Inpulse Extended AppData folder if necessary.
+- Restart Inpulse Extended.
+- Run the Setup Wizard again.
+- Verify that all required MIDI mappings have been detected.
+
+Do not consider the installation complete until all required mappings are available.
+
+### 5. Recovery After Updating
+
+When upgrading from an older Inpulse Extended version, existing configuration files or outdated MIDI presets may occasionally cause compatibility issues.
+
+If an update does not work correctly:
+
+1. Back up your profiles and MIDI configuration.
+2. Close Inpulse Extended and Serato DJ Pro.
+3. Extract the new release into a clean directory.
+4. Reset the Inpulse Extended AppData folder if necessary.
+5. Remove outdated Inpulse Extended MIDI XML files if necessary.
+6. Start the new version of Inpulse Extended.
+7. Complete the Setup Wizard.
+8. Verify the complete Function Library.
+
+Avoid mixing application files from different versions.
+
+### 6. Verify the Installation
+
+After completing the recovery process, ensure that:
+
+- All required MIDI mappings are detected.
+- The Function Library is fully available.
+- The virtual Inpulse Extended MIDI port is connected.
+- Enable Output Lighting is disabled for the virtual MIDI device in Serato.
+- Original controller functions work correctly.
+- Extended performance pad banks work correctly.
+- MIDI commands and pad lighting respond as expected.
+
+Always verify your configuration before using it during a live performance.
+
+---
+
 ## 🛠️ Technology
 
 Built using Python, PySide6 / Qt, Frida, Mido, RtMidi and Windows Multimedia MIDI APIs.
@@ -271,15 +389,21 @@ Community contributions are welcome.
 
 Please include your Windows version, Serato version, controller firmware and Inpulse Extended version when reporting issues.
 
+If you experience installation or Function Library problems, please also include the Setup Wizard status, detected MIDI mapping count and relevant diagnostic information.
+
 ---
 
 ## 📄 License
 
 The project's original source code is available under the [MIT License](LICENSE).
 
-Third-party components remain subject to their respective licenses. [Third-party notices](docs/THIRD_PARTY_NOTICES.md) · [License texts](licenses/)
+Third-party components remain subject to their respective licenses.
 
-The portable package and any new publication still require clearance of the outstanding third-party obligations and owner approval. [Licensing](docs/LICENSING.md) · [Release license review](docs/RELEASE_LICENSE_REVIEW.md)
+[Third-party notices](docs/THIRD_PARTY_NOTICES.md) · [License texts](licenses/)
+
+The portable package and any new publication still require clearance of the outstanding third-party obligations and owner approval.
+
+[Licensing](docs/LICENSING.md) · [Release license review](docs/RELEASE_LICENSE_REVIEW.md)
 
 ---
 
@@ -290,6 +414,8 @@ Inpulse Extended is an independent community project and is not affiliated with 
 The application uses runtime instrumentation and is currently unsigned. Antivirus or Windows SmartScreen warnings may occur.
 
 Future Serato updates may affect compatibility. Always test your configuration before using it during a live performance.
+
+Always back up your application settings and MIDI configuration before performing recovery procedures.
 
 ---
 

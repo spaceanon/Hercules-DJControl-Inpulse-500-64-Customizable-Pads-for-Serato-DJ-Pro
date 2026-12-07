@@ -4,7 +4,7 @@
 
 **More control. More creativity. Same hardware.**
 
-`v1.4.0 Beta` · `Windows x64` · `Serato DJ Pro`
+`v1.5.2 Beta` · `Windows x64` · `Serato DJ Pro`
 
 ## 🚀 About
 
